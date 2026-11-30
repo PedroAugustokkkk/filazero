@@ -29,12 +29,15 @@ export default function Celular() {
   const [enviando, setEnviando] = useState(false);
   const avisou = useRef({ perto: false, chamada: false });
   const [push, setPush] = useState(permissaoAtual);   // 'ativo', 'default', 'denied', 'sem-suporte', 'erro'
+  const [erroPush, setErroPush] = useState(null);
 
   async function ligarPush(id) {
     try {
       setPush(await ativarPush(id));
-    } catch {
+      setErroPush(null);
+    } catch (e) {
       setPush('erro');
+      setErroPush(e.message);
     }
   }
 
@@ -158,7 +161,7 @@ export default function Celular() {
           <p className="pequeno" style={{ margin: 0 }}>Sua senha é chamada no <b>{guichesDaSenha.join(' ou ')}</b>.</p>
         )}
         {senha.aviso && <div className="faixa aviso">{senha.aviso}</div>}
-        <AvisoPush estado={push} aoAtivar={avisarComNotificacao} />
+        <AvisoPush estado={push} erro={erroPush} aoAtivar={avisarComNotificacao} />
         <div className="linha-botoes">
           <Botao variante="secundario" onClick={recarregar}>Atualizar</Botao>
           <Botao variante="secundario" onClick={esquecer}>Desistir da senha</Botao>
@@ -203,7 +206,7 @@ export default function Celular() {
   );
 }
 
-function AvisoPush({ estado, aoAtivar }) {
+function AvisoPush({ estado, erro, aoAtivar }) {
   const [teste, setTeste] = useState(null);
   async function testar() {
     setTeste('Enviando…');
@@ -235,7 +238,15 @@ function AvisoPush({ estado, aoAtivar }) {
     return <p className="apagado pequeno" style={{ margin: 0 }}>No iPhone, toque em Compartilhar e em “Adicionar à Tela de Início”. Abrindo o FilaZero por lá, dá para receber o aviso com o app fechado.</p>;
   }
   if (estado === 'erro') {
-    return <p className="apagado pequeno" style={{ margin: 0 }}>Não consegui ligar a notificação. Deixe esta página aberta para ver a sua vez.</p>;
+    return (
+      <>
+        <p className="apagado pequeno" style={{ margin: 0 }}>Não consegui ligar a notificação ({erro}). Deixe esta página aberta para ver a sua vez.</p>
+        <Botao largo variante="secundario" onClick={aoAtivar}>Tentar ligar a notificação de novo</Botao>
+      </>
+    );
+  }
+  if (estado === 'sem-suporte') {
+    return <p className="apagado pequeno" style={{ margin: 0 }}>Este navegador não aceita notificação. Abra o link no Chrome, e não pelo leitor de QR code, para ser avisado com a página fechada.</p>;
   }
   return null;
 }

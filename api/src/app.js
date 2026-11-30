@@ -183,7 +183,13 @@ export function criarApp({ estado, agora = () => new Date(), aoSalvar = () => {}
 
   app.get('/api/push/status', (req, res) => {
     if (!notificador) return erro(res, 503, 'notificações desligadas');
-    res.json({ inscritos: notificador.inscritos, envios: notificador.historico });
+    res.json({ inscritos: notificador.inscritos, envios: notificador.historico, celulares: notificador.relatos });
+  });
+
+  app.post('/api/push/relato', (req, res) => {
+    if (!notificador) return erro(res, 503, 'notificações desligadas');
+    notificador.relatar(req.body ?? {});
+    res.status(204).end();
   });
 
   app.post('/api/push/teste', async (req, res) => {

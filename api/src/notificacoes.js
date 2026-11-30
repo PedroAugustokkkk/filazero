@@ -9,6 +9,7 @@ export class Notificador {
   #chaves;
   #enviar;
   #historico = [];           // últimos envios, para diagnóstico (sem o endereço do celular)
+  #relatos = [];             // o que os celulares contaram ao tentar se inscrever
 
   // Sem chaves no ambiente, gera um par na subida. As inscrições também vivem só
   // na memória, então as duas coisas somem juntas quando a API reinicia, e o
@@ -43,6 +44,19 @@ export class Notificador {
 
   get historico() {
     return [...this.#historico];
+  }
+
+  get relatos() {
+    return [...this.#relatos];
+  }
+
+  relatar({ etapa, erro, permissao, suporte, navegador } = {}) {
+    const corta = (v, n) => (v == null ? null : String(v).slice(0, n));
+    this.#relatos.unshift({
+      em: new Date().toISOString(), etapa: corta(etapa, 40), erro: corta(erro, 300),
+      permissao: corta(permissao, 20), suporte: corta(JSON.stringify(suporte ?? null), 120), navegador: corta(navegador, 200),
+    });
+    this.#relatos.length = Math.min(this.#relatos.length, 20);
   }
 
   // Manda direto para uma inscrição e devolve o resultado do serviço de push.
