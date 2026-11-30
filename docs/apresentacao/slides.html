@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>FilaZero · Apresentação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap">
+<style>
+/* tokens do tema "clínica", o padrão do FilaZero (web/src/temas.css) */
+:root {
+  --bg: #f3f7fa; --card: #ffffff; --fg: #16324f; --muted: #6b7f93;
+  --accent: #0b7285; --accent2: #22b8cf; --line: #dce6ee; --onaccent: #ffffff;
+  --ok: #15803d; --ok-bg: #e6f6ea; --aviso: #b45309; --aviso-bg: #fff4e0; --perigo: #b91c1c; --perigo-bg: #fdecec;
+  --radius: 14px; --sombra: 0 6px 20px rgba(22, 50, 79, 0.08);
+  --fonte: "Source Sans 3", system-ui, sans-serif;
+}
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #c9d3dc; }
+body { font-family: var(--fonte); color: var(--fg); -webkit-font-smoothing: antialiased; }
+
+.slide {
+  width: 1280px; height: 720px; background: var(--bg); position: relative; overflow: hidden;
+  display: flex; flex-direction: column; page-break-after: always; break-after: page;
+}
+.slide:last-child { page-break-after: auto; break-after: auto; }
+
+/* cabeçalho igual ao do app */
+.cab {
+  height: 64px; flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; background: var(--card); border-bottom: 1px solid var(--line);
+}
+.cab-esq { display: flex; align-items: baseline; gap: 16px; }
+.marca { font-weight: 800; font-size: 24px; }
+.cab-titulo { font-weight: 700; font-size: 18px; }
+.cab-sub { color: var(--muted); font-size: 16px; }
+.cab-dir { display: flex; align-items: center; gap: 14px; color: var(--muted); font-weight: 600; font-size: 15px; }
+.ponto { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); display: inline-block; }
+
+.corpo { flex: 1; padding: 30px 40px 26px; display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+h1 { margin: 0; font-size: 40px; font-weight: 800; line-height: 1.1; }
+h2 { margin: 0; font-size: 25px; font-weight: 700; }
+p { margin: 0; }
+.lead { font-size: 21px; color: var(--muted); line-height: 1.4; max-width: 1060px; }
+.rotulo { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+
+.cartao.centro { display: flex; flex-direction: column; justify-content: center; }
+.cartao { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--sombra); padding: 20px 22px; }
+.grade { display: grid; gap: 18px; flex: 1; min-height: 0; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+
+ul { margin: 8px 0 0; padding-left: 20px; }
+li { font-size: 21px; line-height: 1.4; margin-bottom: 10px; }
+li::marker { color: var(--accent); }
+.cartao p { font-size: 21px; line-height: 1.42; }
+b { font-weight: 700; }
+
+.etiqueta { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); }
+.etiqueta.ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+.etiqueta.aviso { background: var(--aviso-bg); color: var(--aviso); border-color: transparent; }
+.etiqueta.perigo { background: var(--perigo-bg); color: var(--perigo); border-color: transparent; }
+.etiqueta.acc { background: #e3f3f6; color: var(--accent); border-color: transparent; }
+
+.faixa { padding: 12px 16px; border-radius: 9px; font-weight: 600; font-size: 17px; }
+.faixa.aviso { background: var(--aviso-bg); color: var(--aviso); }
+.faixa.ok { background: var(--ok-bg); color: var(--ok); }
+
+.num { font-weight: 800; color: var(--accent); line-height: 1; font-size: 50px; white-space: nowrap; }
+.num small { font-size: 22px; font-weight: 700; }
+.num-leg { font-size: 18px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+
+.rodape { position: absolute; left: 40px; right: 40px; bottom: 14px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+
+/* capa e fim */
+.capa { background: var(--fg); color: #fff; }
+.capa .cab { background: transparent; border-bottom-color: rgba(255,255,255,0.12); color: #fff; }
+.capa .cab-sub, .capa .cab-dir { color: #9fb6c9; }
+.capa-corpo { flex: 1; display: grid; grid-template-columns: 1fr 380px; gap: 50px; align-items: center; padding: 0 70px; }
+.capa h1 { font-size: 88px; color: #fff; }
+.capa .lead { color: #cfe9ef; margin-top: 18px; font-size: 24px; }
+.capa .nomes { margin-top: 38px; font-size: 18px; color: #9fb6c9; line-height: 1.55; }
+.capa .nomes b { color: #fff; }
+.senha-card { background: var(--card); color: var(--fg); border-radius: var(--radius); padding: 30px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+.senha-card .cod { font-size: 96px; font-weight: 800; color: var(--accent); line-height: 1; margin: 12px 0 8px; }
+.senha-card .det { color: var(--muted); font-size: 17px; }
+.barra { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 18px; }
+.barra i { display: block; height: 100%; width: 70%; background: var(--accent); }
+
+/* fluxo */
+.fluxo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; align-items: stretch; }
+.passo { position: relative; padding: 0 12px; }
+.passo .cartao { height: 100%; padding: 18px; }
+.passo .n { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 17px; margin-bottom: 10px; }
+.passo h2 { font-size: 20px; margin-bottom: 6px; }
+.passo p { font-size: 18px !important; color: var(--fg); line-height: 1.35; }
+.passo:not(:last-child)::after { content: ""; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; border-top: 3px solid var(--accent); border-right: 3px solid var(--accent); transform: translateY(-50%) rotate(45deg); z-index: 2; }
+
+.formula { font-size: 26px; font-weight: 700; background: #e3f3f6; color: var(--fg); border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+.formula span { color: var(--accent); }
+
+.capturas { display: flex; gap: 16px; align-items: flex-end; justify-content: center; flex: 1; min-height: 0; }
+.capturas figure { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0; }
+.capturas img { flex: 1; min-height: 0; width: auto; max-width: 100%; object-fit: contain; }
+.capturas figcaption { font-size: 14px; color: var(--muted); font-weight: 600; }
+.compacto li { font-size: 18px; margin-bottom: 4px; }
+.compacto .cartao { padding: 16px 20px; }
+.exemplo { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line); }
+.exemplo table { font-size: 19px; margin-top: 4px; }
+.exemplo td { padding: 8px 4px; }
+.exemplo p { font-size: 18px !important; }
+.g2 > .cartao { display: flex; flex-direction: column; }
+.vant { border-left: 6px solid var(--ok); }
+.vant h2 { font-size: 26px; }
+.lim li { margin-bottom: 16px; }
+.shot { border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--sombra); display: block; background: #fff; }
+
+table { border-collapse: collapse; width: 100%; font-size: 19px; }
+th { text-align: left; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--line); }
+td { padding: 14px 10px; border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.nosso td { background: #e3f3f6; font-weight: 700; }
+
+.agenda { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.agenda .cartao { padding: 26px 22px 30px; }
+.agenda .min { font-size: 40px; line-height: 1; margin-bottom: 10px; font-weight: 700; color: var(--accent); }
+.agenda h2 { font-size: 22px; margin: 4px 0 6px; }
+.agenda p { font-size: 18px !important; color: var(--muted); }
+
+ol.roteiro { margin: 0; padding: 0; list-style: none; counter-reset: r; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 30px; height: 100%; align-content: space-evenly; }
+ol.roteiro li { counter-increment: r; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; font-size: 20px; margin: 0; }
+ol.roteiro li::before { content: counter(r); width: 32px; height: 32px; border-radius: 50%; background: var(--card); border: 2px solid var(--accent); color: var(--accent); font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.88em; background: #e8eef3; padding: 1px 6px; border-radius: 5px; }
+
+.pergunta { font-weight: 700; font-size: 23px; }
+.pergunta::before { content: "?"; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #e3f3f6; color: var(--accent); font-weight: 800; margin-bottom: 14px; }
+.resposta { font-size: 20px !important; color: var(--fg); margin-top: 6px !important; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- 1 · capa -->
+<section class="slide capa">
+  <header class="cab">
+    <div class="cab-esq"><span class="marca">FilaZero</span><span class="cab-sub">Sistema de atendimento e senhas</span></div>
+    <div class="cab-dir"><span class="ponto"></span>A3 · Equipe 10 · Tema 4</div>
+  </header>
+  <div class="capa-corpo">
+    <div>
+      <div class="rotulo" style="color:#9fb6c9">Apresentação final da A3</div>
+      <h1 style="margin-top:12px">FilaZero</h1>
+      <p class="lead" style="font-size:30px; color:#fff; margin-top:10px">Sistema de Atendimento e Senhas</p>
+      <p class="nomes"><b>Pedro Augusto Santos Magalhães</b> · <b>Israel Pereira da Silva Alcantara</b><br>
+        Programação de Soluções Computacionais · UNIFACS 2026.2<br>
+        Profs. Enderson Nobre Santos e Robson Silva</p>
+    </div>
+    <div class="senha-card">
+      <div class="rotulo">Sua senha</div>
+      <div class="cod">CP-001</div>
+      <div class="det">Caixa · prioritária</div>
+      <div class="barra"><i></i></div>
+      <div class="det" style="margin-top:12px"><b style="color:var(--fg)">1º na fila</b> · ~4 min</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · roteiro -->
+<section class="slide">
+  <header class="cab">
+    <div class="cab-esq"><span class="marca">FilaZero</span><span class="cab-titulo">Roteiro</span></div>
+    <div class="cab-dir"><span class="ponto"></span>2 / 12</div>
+  </header>
+  <div class="corpo">
+    <h1>Roteiro da apresentação</h1>
+    <div class="agenda" style="margin: auto 0; align-items: stretch;">
+      <div class="cartao"><div class="min">01</div><h2>Problema</h2><p>Fila em pé, ninguém sabe quanto falta e a prioridade trava a fila comum.</p></div>
+      <div class="cartao"><div class="min">02</div><h2>Solução</h2><p>As telas do sistema, o caminho da senha e a regra de pontuação.</p></div>
+      <div class="cartao" style="border-color:var(--accent); box-shadow: 0 0 0 2px var(--accent) inset, var(--sombra);"><div class="min">03</div><h2>Demonstração</h2><p>O sistema funcionando: celular, guichê, painel com voz e gestor.</p></div>
+      <div class="cartao"><div class="min">04</div><h2>Resultados</h2><p>Simulação, testes, vantagens e limitações.</p></div>
+      <div class="cartao"><div class="min">05</div><h2>Conclusão</h2><p>O que foi alcançado e os próximos passos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · o que fizemos -->
+<section class="slide">
+  <header class="cab">
+    <div class="cab-esq"><span class="marca">FilaZero</span><span class="cab-titulo">Visão geral</span></div>
+    <div class="cab-dir"><span class="ponto"></span>3 / 12</div>
+  </header>
+  <div class="corpo">
+    <h1>Visão geral do sistema</h1>
+    <div class="grade g3 compacto" style="flex:none">
+      <div class="cartao">
+        <div class="rotulo">Seis telas</div>
+        <ul>
+          <li><b>Totem</b> na entrada</li>
+          <li><b>Celular</b> pelo QR code</li>
+          <li><b>Guichê</b> do atendente</li>
+          <li><b>Painel</b> da TV, com voz</li>
+          <li><b>Gestor</b> com tempos e alerta</li>
+          <li><b>Início</b> com os atalhos</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <div class="rotulo">Por baixo</div>
+        <ul>
+          <li>API em <b>Node + Express</b>, estado num arquivo JSON</li>
+          <li>Front em <b>React + Vite</b></li>
+          <li>Tempo real por <b>SSE</b>; se cair, a tela consulta a cada 5 s</li>
+          <li>Voz pelo <b>Web Speech</b> do navegador</li>
+          <li><b>Classes</b> para tipos de senha, fila e média</li>
+          <li><b>10 temas</b> trocáveis; este é o “Clínica”</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <div class="rotulo">Entregue</div>
+        <ul>
+          <li>5 documentos no padrão ABNT</li>
+          <li>Pseudocódigo em Portugol e 4 fluxogramas</li>
+          <li>31 testes automáticos da API</li>
+          <li>Simulação comparando 4 regras de fila</li>
+          <li>Código público no GitHub e versão online</li>
+        </ul>
+      </div>
+    </div>
+    <div class="capturas">
+      <figure><img class="shot" src="../capturas/totem-servico.png" alt=""><figcaption>Totem</figcaption></figure>
+      <figure><img class="shot" src="../capturas/celular-aguardando.png" alt=""><figcaption>Celular</figcaption></figure>
+      <figure><img class="shot" src="../capturas/painel.png" alt=""><figcaption>Painel</figcaption></figure>
+      <figure><img class="shot" src="../capturas/gestor.png" alt=""><figcaption>Gestor</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · como funciona -->
+<section class="slide">
+  <header class="cab">
+    <div class="cab-esq"><span class="marca">FilaZero</span><span class="cab-titulo">Como funciona</span></div>
+    <div class="cab-dir"><span class="ponto"></span>4 / 12</div>
+  </header>
+  <div class="corpo">
+    <h1>O caminho de uma senha</h1>
+    <div class="fluxo">
+      <div class="passo"><div class="cartao"><div class="n">1</div><h2>Tira a senha</h2><p>No totem ou no celular. Escolhe o serviço e se é normal ou prioritária.</p></div></div>
+      <div class="passo"><div class="cartao"><div class="n">2</div><h2>Entra na fila</h2><p>Uma fila por serviço. A ordem sai da pontuação, não só da chegada.</p></div></div>
+      <div class="passo"><div class="cartao"><div class="n">3</div><h2>Guichê chama</h2><p>Pega a maior pontuação entre os serviços que aquele guichê atende.</p></div></div>
+      <div class="passo"><div class="cartao"><div class="n">4</div><h2>Painel fala</h2><p>A TV pisca e anuncia a senha e o guichê. O celular vibra.</p></div></div>
+      <div class="passo"><div class="cartao"><div class="n">5</div><h2>Gestor vê</h2><p>Tempo médio, espera atual e alerta quando alguém passa de 20 min.</p></div></div>
+    </div>
+    <div class="grade g2" style="flex:none">
+      <div class="faixa ok">Tudo atualiza sozinho em todas as telas abertas, sem apertar F5.</div>
+      <div class="faixa aviso">Cada guichê atende só os serviços escolhidos ao abrir.</div>
+    </div>
+    <div class="capturas">
+      <figure><img class="shot" src="../capturas/totem-tipo.png" alt=""><figcaption>1 · totem</figcaption></figure>
+      <figure><img class="shot" src="../capturas/guiche1-chamando.png" alt=""><figcaption>3 · guichê</figcaption></figure>
+      <figure><img class="shot" src="../capturas/painel.png" alt=""><figcaption>4 · painel</figcaption></figure>
+      <figure><img class="shot" src="../capturas/celular-chamada.png" alt=""><figcaption>4 · celular</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · algoritmo -->
+<section class="slide">
+  <header class="cab">
+    <div class="cab-esq"><span class="marca">FilaZero</span><span class="cab-titulo">O algoritmo</span></div>
+    <div class="cab-dir"><span class="ponto"></span>5 / 12</div>
+  </header>
+  <div class="corpo">
+    <h1>Prioridade sem esquecer a fila comum</h1>
+    <div class="grade g2">
+      <div class="cartao">
+        <div class="rotulo">Quem é chamado</div>
+        <div class="formula">pontuação = <span>minutos esperando</span> + <span>15</span> se prioritária</div>
+        <p>A prioritária entra como se tivesse chegado 15 minutos antes. Passa na frente de quem acabou de chegar, mas uma normal que espera muito sobe sozinha e não fica para trás o dia todo.</p>
+        <p style="margin-top:10px; color:var(--muted)">Isso é envelhecimento (<i>aging</i>). Os 15 min são uma constante em <code>config.js</code>.</p>
+        <div class="exemplo">
+          <div class="rotulo">Exemplo</div>
+          <table>
+            <tr><td>CN-004 · normal, esperando 22 min</td><td class="n"><b>22 pts</b></td></tr>
+            <tr><td>CP-002 · prioritária, chegou há 3 min</td><td class="n">3 + 15 = <b>18 pts</b></td></tr>
+          </table>
+          <p style="margin-top:8px">Chama a <b>CN-004</b>. Se as duas tivessem chegado juntas, iria a prioritária.</p>
+        </div>
+      </div>
+      <div class="cartao">
+        <div class="rotulo">Quanto falta</div>
+        <div class="formula">previsão = <span>posição</span> × <span>média</span> ÷ <span>guichês abertos</span></div>
+        <p>A média de cada serviço é móvel: cada atendimento finalizado pesa 30% e o histórico pesa 70%. O sistema aprende o ritmo do dia sem ninguém configurar.</p>
+        <p style="margin-top:10px; color:var(--muted)">Atendimento com menos de 12 segundos é tratado como clique errado e fica fora da média.</p>
+        <div class="exemplo">
+          <div class="rotulo">Exemplo</div>
+          <table>
+            <tr><td>3º na fila do Caixa, média de 5 min</td><td class="n">3 × 5 = 15</td></tr>
+            <tr><td>2 guichês de Caixa abertos</td><td class="n">15 ÷ 2 ≈ <b>8 min</b></td></tr>
+          </table>
+          <p style="margin-top:8px">É o mesmo caso de um dos testes automáticos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · resultados -->
+<section class="slide">
+  <header class="cab">
+    <div class="cab-esq"><span class="marca">FilaZero</span><span class="cab-titulo">Resultados</span></div>
+    <div class="cab-dir"><span class="ponto"></span>6 / 12</div>
+  </header>
+  <div class="corpo">
+    <h1>O que os números mostraram</h1>
+    <div class="grade g2" style="grid-template-columns: 1.35fr 1fr;">
+      <div class="cartao">
+        <div class="rotulo">Simulação de um dia pesado · 123 senhas, metade prioritária, 3 guichês</div>
+        <table style="margin-top:10px">
+          <tr><th>Regra</th><th class="n">Pior espera normal</th><th class="n">Pior espera prior.</th></tr>
+          <tr><td>Ordem de chegada</td><td class="n">25,1 min</td><td class="n">25,2 min</td></tr>
+          <tr><td>Prioritária sempre primeiro</td><td class="n">42,2 min</td><td class="n">8,4 min</td></tr>
+          <tr><td>Alterna 2 prior. : 1 normal</td><td class="n">42,7 min</td><td class="n">15,4 min</td></tr>
+          <tr class="nosso"><td>Envelhecimento (FilaZero)</td><td class="n">30,0 min</td><td class="n">14,4 min</td></tr>
+        </table>
+        <p style="margin-top:16px; font-size:19px; color:var(--muted)">Ordem de chegada tem a menor espera máxima, mas ignora a lei da prioridade. Entre as regras que respeitam a prioridade, a nossa é a que menos castiga a fila comum.</p>
+        <div class="faixa ok" style="margin-top:auto">Num dia normal (30% prioritárias), a pior espera ficou abaixo de 16 min em todas as regras.</div>
+      </div>
+      <div class="grade" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;">
+        <div class="cartao centro"><div class="num">42→30<small> min</small></div><div class="num-leg">pior espera da fila comum, contra “prioritária sempre primeiro”</div></div>
+        <div class="cartao centro"><div class="num">31</div><div class="num-leg">testes automáticos da API, todos passando</div></div>
+        <div class="cartao centro"><div class="num">6</div><div class="num-leg">telas ligadas em tempo real</div></div>
+        <div class="cartao centro"><div class="num">0</div><div class="num-leg">instalações para usar a versão online</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · vantagens -->
+<section class="slide">
+  <header class="cab">
+    <div class="cab-esq"><span class="marca">FilaZero</span><span class="cab-titulo">Vantagens</span></div>
+    <div class="cab-dir"><span class="etiqueta ok">o que deu certo</span><span class="ponto"></span>7 / 12</div>
+  </header>
+  <div class="corpo">
+    <h1>Vantagens</h1>
+    <div class="grade g3">
+      <div class="cartao centro vant"><h2>Ninguém preso na sala</h2><p style="margin-top:8px">A pessoa espera onde quiser. O celular mostra a posição, a previsão e vibra quando faltam duas.</p></div>
+      <div class="cartao centro vant"><h2>Prioridade justa</h2><p style="margin-top:8px">Cumpre a lei e ainda segura a pior espera da fila comum. Está medido na simulação, não só no discurso.</p></div>
+      <div class="cartao centro vant"><h2>Previsão que aprende</h2><p style="margin-top:8px">A média se ajusta a cada atendimento. Em dia lento ou corrido, a estimativa acompanha.</p></div>
+      <div class="cartao centro vant"><h2>Simples de rodar</h2><p style="margin-top:8px">Só precisa de Node. Sem banco de dados para instalar. A versão online abre direto no navegador.</p></div>
+      <div class="cartao centro vant"><h2>Acessível</h2><p style="margin-top:8px">Painel que fala a senha, tema de alto contraste e telas que funcionam no celular.</p></div>
+      <div class="cartao centro vant"><h2>Fácil de mudar</h2><p style="margin-top:8px">API e front separados. As regras ficam em <code>fila.js</code>, sem Express, e por isso são fáceis de testar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · desvantagens -->
+<section class="slide">
+  <header class="cab">
+    <div class="cab-esq"><span class="marca">FilaZero</span><span class="cab-titulo">Desvantagens</span></div>
+    <div class="cab-dir"><span class="etiqueta perigo">o que ficou de fora</span><span class="ponto"></span>8 / 12</div>
+  </header>
+  <div class="corpo">
+    <h1>Desvantagens e limitações</h1>
+    <div class="grade g2 lim">
+      <div class="cartao">
+        <div class="rotulo" style="color:var(--perigo)">Escolhas de escopo</div>
+        <ul>
+          <li><b>Sem login.</b> Quem tem o endereço do guichê ou do gestor usa a tela.</li>
+          <li><b>Arquivo JSON em vez de banco.</b> Um estabelecimento, um dia, sem histórico.</li>
+          <li><b>Sem impressora.</b> O totem mostra a senha na tela por 6 segundos.</li>
+          <li><b>Não dá para cancelar a senha.</b> Quem desiste vira “ausente”.</li>
+          <li><b>A voz depende do navegador</b> ter voz em português.</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <div class="rotulo" style="color:var(--perigo)">O que apareceu com o sistema no ar</div>
+        <ul>
+          <li><b>A API gratuita dorme</b> depois de 15 min parada e leva cerca de 1 min para acordar.</li>
+          <li><b>A fila zera quando a API reinicia</b>, porque o disco do servidor gratuito não guarda o arquivo.</li>
+          <li><b>Guichê por serviço confundiu.</b> A senha de Informações não aparecia no Guichê 1, que só atende Caixa.</li>
+          <li><b>A previsão é estimativa.</b> Supõe guichês iguais dentro do mesmo serviço.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="faixa aviso" style="font-size:19px">Para cada limitação existe uma melhoria prevista, apresentada na conclusão.</div>
+  </div>
+</section>
+
+<!-- 8 · ajustes depois dos testes -->
+<section class="slide">
+  <header class="cab">
+    <div class="cab-esq"><span class="marca">FilaZero</span><span class="cab-titulo">Ajustes depois dos testes</span></div>
+    <div class="cab-dir"><span class="ponto"></span>9 / 12</div>
+  </header>
+  <div class="corpo">
+    <h1>Ajustes após os testes com o sistema online</h1>
+    <div class="grade g2" style="grid-template-columns: 1fr 1.25fr; align-items: center;">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="cartao">
+          <span class="etiqueta perigo">problema</span>
+          <p style="margin-top:8px">Senha finalizada continuava em destaque no painel.</p>
+          <span class="etiqueta ok" style="margin-top:10px">correção</span>
+          <p style="margin-top:8px">O destaque mostra só quem ainda está no guichê. O resto vai para o histórico.</p>
+        </div>
+        <div class="cartao">
+          <span class="etiqueta perigo">problema</span>
+          <p style="margin-top:8px">Senha tirada pelo QR “sumia”: estava num serviço que o guichê aberto não atendia.</p>
+          <span class="etiqueta ok" style="margin-top:10px">correção</span>
+          <p style="margin-top:8px">O atendente escolhe os serviços ao abrir o guichê. O guichê avisa quem está esperando em outro serviço, e o celular diz em qual guichê a senha vai ser chamada.</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; min-height:0;">
+        <img class="shot" src="../capturas/guiche-aviso-servico.png" alt="Guichê 1 avisando que há senha de Informações esperando" style="width:100%; height:auto;">
+        <p style="font-size:14px; color:var(--muted); text-align:center">Guichê 1 avisando a senha de outro serviço, com o botão para assumir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 10 · roteiro da demo -->
+<section class="slide">
+  <header class="cab">
+    <div class="cab-esq"><span class="marca">FilaZero</span><span class="cab-titulo">Demonstração</span></div>
+    <div class="cab-dir"><span class="ponto"></span>10 / 12</div>
+  </header>
+  <div class="corpo">
+    <h1>Demonstração</h1>
+    <div class="grade" style="grid-template-columns: 1fr auto;">
+      <div class="cartao">
+        <ol class="roteiro">
+          <li><span><b>Painel</b> na TV, anunciando as senhas por voz.</span></li>
+          <li><span>No <b>totem</b>, uma senha <b>Normal</b> do Caixa.</span></li>
+          <li><span>Pelo <b>QR code</b>, uma senha <b>Prioritária</b> no celular, com posição e previsão.</span></li>
+          <li><span>No <b>Guichê 1</b>, “Chamar próxima”: vem a prioritária. O painel fala e o celular mostra “Vá ao Guichê 1”.</span></li>
+          <li><span>A lista “Próximas na fila” com as pontuações.</span></li>
+          <li><span>Atendimento finalizado; a próxima chamada traz a normal.</span></li>
+          <li><span>O <b>Gestor</b>: totais, tempo médio e alerta.</span></li>
+          <li><span>Troca de <b>tema</b> (Banco, LED): o mesmo sistema em outro ambiente.</span></li>
+        </ol>
+      </div>
+      <img class="shot" src="../capturas/celular-chamada.png" alt="Celular mostrando a chamada" style="height:100%; width:auto; max-height:540px;">
+    </div>
+  </div>
+</section>
+
+<!-- 11 · conclusão -->
+<section class="slide">
+  <header class="cab">
+    <div class="cab-esq"><span class="marca">FilaZero</span><span class="cab-titulo">Conclusão</span></div>
+    <div class="cab-dir"><span class="ponto"></span>11 / 12</div>
+  </header>
+  <div class="corpo">
+    <h1>Conclusão</h1>
+    <div class="grade g2" style="flex:none; margin: auto 0;">
+      <div class="cartao" style="padding:28px 30px">
+        <div class="rotulo">O que foi alcançado</div>
+        <ul>
+          <li>Senha pelo celular, com posição e previsão de espera.</li>
+          <li>Prioridade garantida por lei sem travar a fila comum, medida na simulação.</li>
+          <li>Painel em tempo real com voz e gestor com alerta de espera.</li>
+          <li>Sistema testado automaticamente e disponível online.</li>
+        </ul>
+      </div>
+      <div class="cartao" style="padding:28px 30px">
+        <div class="rotulo">Próximos passos</div>
+        <ul>
+          <li>Login por perfil para atendente e gestor.</li>
+          <li>Banco de dados com histórico por dia.</li>
+          <li>Aviso por WhatsApp quando a vez estiver chegando.</li>
+          <li>Impressora térmica no totem.</li>
+          <li>Bônus de prioridade ajustado pelos dados reais.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 12 · fim -->
+<section class="slide capa">
+  <header class="cab">
+    <div class="cab-esq"><span class="marca">FilaZero</span><span class="cab-sub">Sistema de atendimento e senhas</span></div>
+    <div class="cab-dir"><span class="ponto"></span>12 / 12</div>
+  </header>
+  <div class="capa-corpo">
+    <div>
+      <h1>Obrigado</h1>
+      <p class="lead">Teste agora: <b style="color:#fff">pedroaugustokkkk.github.io/filazero</b></p>
+      <p class="lead" style="margin-top:8px; font-size:20px">Código, testes e documentos: github.com/PedroAugustokkkk/filazero</p>
+      <p class="nomes">Pedro Augusto Santos Magalhães · Israel Pereira da Silva Alcantara<br>Equipe 10 · UNIFACS · 2026</p>
+    </div>
+    <div class="senha-card">
+      <div class="rotulo">Painel</div>
+      <div class="cod" style="font-size:80px">AN-042</div>
+      <div class="det">Guichê 4 · perguntas</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
