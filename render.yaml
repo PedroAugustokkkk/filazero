@@ -1,0 +1,11 @@
+# Blueprint do Render: cria a API como serviço gratuito a partir deste repositório.
+services:
+  - type: web
+    name: filazero-api
+    runtime: node
+    rootDir: api
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/saude
+    autoDeploy: true

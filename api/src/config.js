@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-export const PORTA = Number(process.env.PORTA) || 3200;
+// Render e outras hospedagens definem PORT; localmente fica 3200.
+export const PORTA = Number(process.env.PORT || process.env.PORTA) || 3200;
 
 // Uma senha prioritária entra na fila como se tivesse chegado este tanto de minutos antes.
 export const BONUS_PRIORIDADE_MIN = 15;

@@ -50,3 +50,12 @@ Os dados ficam em memória e são gravados em `api/data/estado.json` a cada muda
 ## Temas
 
 O visual padrão é o de clínica. No canto de qualquer tela há um seletor com dez temas (banco, serviço público, aeroporto, LED e outros) para mostrar o mesmo sistema em outros tipos de estabelecimento. A escolha fica salva no navegador.
+
+## Hospedagem gratuita
+
+O repositório já vem preparado para subir de graça:
+
+- **API no Render** (`render.yaml`): crie a conta com o GitHub, escolha *New > Blueprint*, aponte para este repositório e aguarde. A API fica em um endereço `https://filazero-api-....onrender.com`. No plano gratuito ela dorme depois de 15 minutos sem uso e leva cerca de um minuto para acordar; abra a URL antes de apresentar.
+- **Front no GitHub Pages** (`.github/workflows/pages.yml`): em *Settings > Pages* escolha *Source: GitHub Actions*; em *Settings > Secrets and variables > Actions > Variables* crie `VITE_API_URL` com a URL da API no Render; depois rode a action "Publicar front no GitHub Pages". O site fica em `https://pedroaugustokkkk.github.io/filazero/`.
+
+O front descobre a API por `VITE_API_URL` quando essa variável existe no build; sem ela, usa o mesmo nome de máquina da página na porta 3200 (uso local).
