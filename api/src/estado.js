@@ -54,20 +54,28 @@ export function resetarEstado(estado, agora = () => new Date()) {
   return estado;
 }
 
-export function criarPersistencia(arquivo) {
-  let temporizador = null;
+// Grava o estado em arquivo. `salvar` e `salvarAgora` são campos-seta porque a
+// API recebe `persistencia.salvar` solto, como callback, e o `this` precisa ir junto.
+export class Persistencia {
+  #temporizador = null;
 
-  function salvarAgora(estado) {
-    fs.mkdirSync(path.dirname(arquivo), { recursive: true });
-    fs.writeFileSync(arquivo, JSON.stringify(estado, null, 2));
+  constructor(arquivo) {
+    this.arquivo = arquivo;
   }
+
+  salvarAgora = (estado) => {
+    fs.mkdirSync(path.dirname(this.arquivo), { recursive: true });
+    fs.writeFileSync(this.arquivo, JSON.stringify(estado, null, 2));
+  };
 
   // Junta várias alterações seguidas numa gravação só.
-  function salvar(estado) {
-    clearTimeout(temporizador);
-    temporizador = setTimeout(() => salvarAgora(estado), 200);
-    temporizador.unref?.();
-  }
+  salvar = (estado) => {
+    clearTimeout(this.#temporizador);
+    this.#temporizador = setTimeout(() => this.salvarAgora(estado), 200);
+    this.#temporizador.unref?.();
+  };
+}
 
-  return { salvar, salvarAgora, arquivo };
+export function criarPersistencia(arquivo) {
+  return new Persistencia(arquivo);
 }

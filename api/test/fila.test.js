@@ -2,6 +2,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   atualizarMedia, calcularPontuacao, calcularPosicaoEPrevisao, escolherProxima, proximoCodigo,
+  FilaDoGuiche, MediaMovel, TipoDeSenha, TipoNormal, TipoPrioritario, tipoDaSenha,
 } from '../src/fila.js';
 import { criarEstadoInicial } from '../src/estado.js';
 
@@ -85,5 +86,36 @@ describe('posição e previsão', () => {
     r = calcularPosicaoEPrevisao(estado.senhas[1], estado, agora);
     assert.equal(r.previsaoMin, 8);          // 3 * 5 / 2 = 7,5 arredonda para 8
     assert.equal(r.aviso, null);
+  });
+});
+
+describe('classes da fila', () => {
+  test('tipo prioritário herda de TipoDeSenha e só muda o bônus', () => {
+    const prior = tipoDaSenha('prioritaria');
+    assert.ok(prior instanceof TipoPrioritario && prior instanceof TipoDeSenha);
+    assert.ok(tipoDaSenha('normal') instanceof TipoNormal);
+    assert.equal(tipoDaSenha('vip').id, 'normal');   // desconhecido conta como normal
+    assert.equal(new TipoPrioritario(30).bonusMin(), 30);
+
+    const s = { criadaEm: T0.toISOString(), tipo: 'prioritaria' };
+    const dez = new Date(T0.getTime() + 10 * 60000);
+    assert.equal(prior.pontuacao(s, dez), 25);
+    assert.equal(calcularPontuacao(s, dez), 25);
+  });
+
+  test('FilaDoGuiche só vê os serviços do guichê e devolve a maior pontuação', () => {
+    const senhas = [
+      { id: 'a', servicoId: 'caixa', tipo: 'normal', status: 'aguardando', criadaEm: T0.toISOString() },
+      { id: 'b', servicoId: 'atendimento', tipo: 'prioritaria', status: 'aguardando', criadaEm: T0.toISOString() },
+      { id: 'c', servicoId: 'caixa', tipo: 'prioritaria', status: 'aguardando', criadaEm: T0.toISOString() },
+    ];
+    const fila = new FilaDoGuiche(senhas, { servicos: ['caixa'] });
+    assert.deepEqual(fila.candidatas().map((s) => s.id), ['a', 'c']);
+    assert.equal(fila.proxima(T0).id, 'c');
+  });
+
+  test('MediaMovel com outro alfa', () => {
+    assert.equal(new MediaMovel(0.5).atualizar(4, 8), 6);
+    assert.equal(new MediaMovel(0.5).atualizar(4, 0.1), 4);  // clique errado não entra
   });
 });

@@ -1,13 +1,20 @@
 // Server-Sent Events: cada tela do front abre uma conexão e recebe as mudanças.
-export function criarBarramento() {
-  const clientes = new Set();
+export class Barramento {
+  #clientes = new Set();
+  #ping;
 
-  const ping = setInterval(() => {
-    for (const res of clientes) res.write(': ping\n\n');
-  }, 25000);
-  ping.unref?.();
+  constructor(intervaloPingMs = 25000) {
+    this.#ping = setInterval(() => {
+      for (const res of this.#clientes) res.write(': ping\n\n');
+    }, intervaloPingMs);
+    this.#ping.unref?.();
+  }
 
-  function conectar(req, res, estadoInicial) {
+  get conectados() {
+    return this.#clientes.size;
+  }
+
+  conectar(req, res, estadoInicial) {
     res.writeHead(200, {
       'Content-Type': 'text/event-stream; charset=utf-8',
       'Cache-Control': 'no-cache',
@@ -15,20 +22,22 @@ export function criarBarramento() {
       'Access-Control-Allow-Origin': '*',
     });
     res.write(`event: estado\ndata: ${JSON.stringify(estadoInicial)}\n\n`);
-    clientes.add(res);
-    req.on('close', () => clientes.delete(res));
+    this.#clientes.add(res);
+    req.on('close', () => this.#clientes.delete(res));
   }
 
-  function emitir(nome, dados) {
+  emitir(nome, dados) {
     const mensagem = `event: ${nome}\ndata: ${JSON.stringify(dados)}\n\n`;
-    for (const res of clientes) res.write(mensagem);
+    for (const res of this.#clientes) res.write(mensagem);
   }
 
-  function fechar() {
-    clearInterval(ping);
-    for (const res of clientes) res.end();
-    clientes.clear();
+  fechar() {
+    clearInterval(this.#ping);
+    for (const res of this.#clientes) res.end();
+    this.#clientes.clear();
   }
+}
 
-  return { conectar, emitir, fechar, get conectados() { return clientes.size; } };
+export function criarBarramento() {
+  return new Barramento();
 }
