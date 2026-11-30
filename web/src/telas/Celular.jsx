@@ -56,7 +56,7 @@ export default function Celular() {
   // vibra uma vez quando chega perto e outra quando é chamada
   useEffect(() => {
     if (!senha) return;
-    if (senha.status === 'aguardando' && senha.posicao <= 2 && !avisou.current.perto) {
+    if (senha.status === 'aguardando' && senha.posicao <= 2 && senha.guichesAbertos > 0 && !avisou.current.perto) {
       avisou.current.perto = true;
       navigator.vibrate?.([200, 100, 200]);
     }
@@ -117,7 +117,7 @@ export default function Celular() {
   } else if (!senha) {
     corpo = <div className="cartao apagado">Carregando sua senha…</div>;
   } else if (senha.status === 'aguardando') {
-    const perto = senha.posicao <= 2;
+    const perto = senha.posicao <= 2 && senha.guichesAbertos > 0;
     corpo = (
       <>
         <CartaoSenha codigo={senha.codigo} detalhe={`${senha.servicoNome} · tirada às ${formatarHora(senha.criadaEm)}`} />

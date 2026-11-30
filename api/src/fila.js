@@ -52,7 +52,9 @@ export function calcularPosicaoEPrevisao(senha, estado, agora) {
     posicao,
     previsaoMin,
     guichesAbertos,
-    aviso: guichesAbertos === 0 ? 'nenhum guichê aberto para este serviço' : null,
+    aviso: guichesAbertos === 0
+      ? 'Nenhum guichê atendendo este serviço agora. Sua senha está guardada e entra na vez assim que um guichê abrir.'
+      : null,
   };
 }
 

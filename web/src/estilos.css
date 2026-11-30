@@ -147,6 +147,7 @@ table.tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tab
 /* ---------- celular ---------- */
 .celular { max-width: 520px; margin: 0 auto; display: grid; gap: 14px; align-content: start; }
 .celular .faixa { margin-bottom: 0; }
+.faixa-acao { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .cartao-senha { text-align: center; padding: 22px 16px; }
 .cartao-senha .codigo-grande { font-size: clamp(3.2rem, 18vw, 5.5rem); margin: 4px 0; }
 .celular-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

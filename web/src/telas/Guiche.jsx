@@ -10,6 +10,7 @@ export default function Guiche({ id }) {
   const [fila, setFila] = useState([]);
   const [erro, setErro] = useState(null);
   const [nome, setNome] = useState('');
+  const [marcados, setMarcados] = useState(null); // null = os serviços que o guichê já tem
   const [ocupado, setOcupado] = useState(false);
   const agora = useRelogio(1000);
 
@@ -46,17 +47,31 @@ export default function Guiche({ id }) {
 
   const senha = guiche.senhaAtual;
   const atende = guiche.servicos.map(nomeServico).join(', ');
+  const escolhidos = marcados ?? guiche.servicos;
+  const alternar = (sid) => setMarcados(escolhidos.includes(sid) ? escolhidos.filter((x) => x !== sid) : [...escolhidos, sid]);
+  // senhas esperando num serviço que nenhum guichê aberto atende
+  const semGuiche = servicos.filter((s) => s.aguardando > 0 && s.guichesAbertos === 0 && !guiche.servicos.includes(s.id));
 
   let principal;
   if (guiche.status === 'fechado') {
     principal = (
       <div className="cartao" style={{ maxWidth: 420 }}>
         <h2 style={{ marginBottom: 6 }}>Guichê fechado</h2>
-        <p className="apagado" style={{ marginTop: 0 }}>Diga quem está atendendo para abrir.</p>
-        <form onSubmit={(e) => { e.preventDefault(); agir('abrir', { atendente: nome }); }} className="campo">
+        <p className="apagado" style={{ marginTop: 0 }}>Diga quem está atendendo e quais serviços este guichê vai atender.</p>
+        <form onSubmit={(e) => { e.preventDefault(); agir('abrir', { atendente: nome, servicos: escolhidos }); }} className="campo">
           <label htmlFor="atendente">Seu nome</label>
           <input id="atendente" value={nome} onChange={(e) => setNome(e.target.value)} placeholder="ex.: Marina" autoComplete="off" />
-          <Botao grande type="submit" disabled={!nome.trim() || ocupado}>Abrir guichê</Botao>
+          <div className="rotulo" style={{ marginTop: 6 }}>Serviços</div>
+          <div className="opcoes">
+            {servicos.map((s) => (
+              <button type="button" key={s.id} aria-pressed={escolhidos.includes(s.id)}
+                className={`opcao ${escolhidos.includes(s.id) ? 'ativa' : ''}`} onClick={() => alternar(s.id)}>
+                <span className="letra">{escolhidos.includes(s.id) ? '✓' : s.letra}</span>
+                <span><b>{s.nome}</b><small>{s.aguardando} na fila</small></span>
+              </button>
+            ))}
+          </div>
+          <Botao grande type="submit" disabled={!nome.trim() || !escolhidos.length || ocupado}>Abrir guichê</Botao>
         </form>
       </div>
     );
@@ -125,6 +140,15 @@ export default function Guiche({ id }) {
         acoes={<span className={`etiqueta ${guiche.status}`}>{STATUS_GUICHE[guiche.status]}</span>} />
       <main className="conteudo">
         {erro && <div className="faixa erro">{erro}</div>}
+        {guiche.status !== 'fechado' && semGuiche.map((s) => (
+          <div className="faixa aviso faixa-acao" key={s.id}>
+            <span>{s.aguardando} {s.aguardando === 1 ? 'senha' : 'senhas'} de {s.nome} esperando e nenhum guichê aberto atende esse serviço.</span>
+            <Botao variante="secundario" disabled={ocupado}
+              onClick={() => agir('abrir', { atendente: guiche.atendente, servicos: [...guiche.servicos, s.id] })}>
+              Atender {s.nome} aqui
+            </Botao>
+          </div>
+        ))}
         {principal}
         {guiche.status !== 'fechado' && (
           <div className="guiche-rodape">

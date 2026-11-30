@@ -155,9 +155,16 @@ export function criarApp({ estado, agora = () => new Date(), aoSalvar = () => {}
     });
   }
 
+  // Também serve para mudar o atendente ou os serviços de um guichê já aberto.
+  // `servicos` é opcional; sem ele, o guichê continua com os serviços que já tinha.
   acaoDeGuiche('abrir', (guiche, corpo) => {
     const atendente = String(corpo.atendente ?? '').trim();
     if (!atendente) return { erro: [400, 'informe o nome do atendente'] };
+    if (corpo.servicos !== undefined) {
+      const lista = Array.isArray(corpo.servicos) ? [...new Set(corpo.servicos)] : [];
+      if (!lista.length || !lista.every(servicoPorId)) return { erro: [400, 'escolha ao menos um serviço válido'] };
+      guiche.servicos = lista;
+    }
     guiche.atendente = atendente;
     if (guiche.status === 'fechado') guiche.status = 'livre';
     mudou('guiche_alterado', { guiche: visaoGuiche(guiche) });

@@ -211,6 +211,29 @@ describe('9. rechamar e ausente', () => {
   });
 });
 
+describe('9b. serviços do guichê', () => {
+  test('senha tirada antes de abrir o guichê entra na fila dele; abrir pode escolher os serviços', async (t) => {
+    const { senha, abrir, acao, api } = await subir(t);
+    const minha = (await senha('atendimento', 'normal', 'celular')).corpo;
+    assert.match(minha.aviso, /guardada/);
+
+    await abrir('g1');                       // g1 atende só caixa: a senha não aparece
+    assert.equal((await api('GET', '/api/guiches/g1/fila')).corpo.length, 0);
+
+    const r = await api('POST', '/api/guiches/g1/abrir', { atendente: 'Ana', servicos: ['caixa', 'atendimento'] });
+    assert.deepEqual(r.corpo.servicos, ['caixa', 'atendimento']);
+    assert.equal((await api('GET', '/api/guiches/g1/fila')).corpo[0].id, minha.id);
+    assert.equal((await api('GET', `/api/senhas/${minha.id}`)).corpo.aviso, null);
+    assert.equal((await acao('g1', 'chamar')).corpo.senha.id, minha.id);
+  });
+
+  test('lista de serviços vazia ou com serviço inexistente dá 400', async (t) => {
+    const { api } = await subir(t);
+    assert.equal((await api('POST', '/api/guiches/g1/abrir', { atendente: 'Ana', servicos: [] })).status, 400);
+    assert.equal((await api('POST', '/api/guiches/g1/abrir', { atendente: 'Ana', servicos: ['rx'] })).status, 400);
+  });
+});
+
 describe('10. persistência e reset', () => {
   test('estado gravado em arquivo volta ao recarregar; reset zera tudo', async (t) => {
     const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'filazero-'));
