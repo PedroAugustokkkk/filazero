@@ -1,12 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { GUICHES_PADRAO, SERVICOS_PADRAO } from './config.js';
+import { FUSO, GUICHES_PADRAO, HORA_VIRADA, SERVICOS_PADRAO } from './config.js';
 
-export function diaDe(data) {
-  const d = new Date(data);
-  const mes = String(d.getMonth() + 1).padStart(2, '0');
-  const dia = String(d.getDate()).padStart(2, '0');
-  return `${d.getFullYear()}-${mes}-${dia}`;
+// Data e hora no fuso do estabelecimento, qualquer que seja o fuso do servidor.
+function partesNoFuso(data, fuso) {
+  const partes = new Intl.DateTimeFormat('en-CA', {
+    timeZone: fuso, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date(data));
+  const p = Object.fromEntries(partes.map((x) => [x.type, Number(x.value)]));
+  return { ano: p.year, mes: p.month, dia: p.day, hora: p.hour };
+}
+
+// Dia do atendimento. Com a virada às 22h, 21h59 do dia 30 ainda é dia 30 e 22h00 já é dia 1º.
+export function diaDe(data, { fuso = FUSO, horaVirada = HORA_VIRADA } = {}) {
+  const { ano, mes, dia, hora } = partesNoFuso(data, fuso);
+  const virou = horaVirada > 0 && hora >= horaVirada;
+  return new Date(Date.UTC(ano, mes - 1, dia + (virou ? 1 : 0))).toISOString().slice(0, 10);
 }
 
 export function criarEstadoInicial(dia, mediaAnterior = null) {
@@ -47,6 +56,15 @@ export function carregarEstado(arquivo, agora = () => new Date()) {
   if (!estadoValido(gravado)) return criarEstadoInicial(hoje);
   if (gravado.dia !== hoje) return criarEstadoInicial(hoje, gravado.mediaServico);
   return gravado;
+}
+
+// Com a API ligada: se passou da hora da virada, começa o dia novo no mesmo objeto.
+// Igual à virada na subida, as médias aprendidas ficam. Devolve true se virou.
+export function virarDiaSePreciso(estado, agora = () => new Date()) {
+  const hoje = diaDe(agora());
+  if (estado.dia === hoje) return false;
+  Object.assign(estado, criarEstadoInicial(hoje, estado.mediaServico));
+  return true;
 }
 
 export function resetarEstado(estado, agora = () => new Date()) {

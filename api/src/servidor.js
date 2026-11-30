@@ -13,6 +13,8 @@ const notificador = new Notificador({
 });
 const app = criarApp({ estado, agora, aoSalvar: persistencia.salvar, notificador });
 
+setInterval(app.locals.conferirVirada, 60000).unref();
+
 const servidor = app.listen(PORTA, () => {
   console.log(`FilaZero API ouvindo em http://localhost:${PORTA} (dia ${estado.dia}, ${estado.senhas.length} senhas carregadas)`);
 });

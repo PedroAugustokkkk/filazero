@@ -6,7 +6,7 @@ import {
   atualizarMedia, calcularPosicaoEPrevisao, calcularPontuacao, candidatasDoGuiche,
   contarGuichesAbertos, escolherProxima, minutosEntre, ordenarFila, proximoCodigo,
 } from './fila.js';
-import { resetarEstado } from './estado.js';
+import { resetarEstado, virarDiaSePreciso } from './estado.js';
 import { criarBarramento } from './eventos.js';
 import { montarRelatorio } from './relatorio.js';
 
@@ -22,6 +22,13 @@ export function criarApp({ estado, agora = () => new Date(), aoSalvar = () => {}
   const barramento = criarBarramento();
   app.use(cors());
   app.use(express.json());
+
+  // Virada do dia (22h): a primeira requisição depois dela zera o atendimento.
+  // O servidor também chama isto a cada minuto, para as telas abertas zerarem sozinhas.
+  function conferirVirada() {
+    if (virarDiaSePreciso(estado, agora)) mudou('reset', { dia: estado.dia, virada: true });
+  }
+  app.use('/api', (req, res, next) => { conferirVirada(); next(); });
 
   const servicoPorId = (id) => estado.servicos.find((s) => s.id === id);
   const guichePorId = (id) => estado.guiches.find((g) => g.id === id);
@@ -320,6 +327,7 @@ export function criarApp({ estado, agora = () => new Date(), aoSalvar = () => {}
   app.use('/api', (req, res) => erro(res, 404, 'rota não encontrada'));
 
   app.locals.barramento = barramento;
+  app.locals.conferirVirada = conferirVirada;
   app.locals.calcularPontuacao = (senha) => calcularPontuacao(senha, agora());
   return app;
 }

@@ -303,6 +303,47 @@ describe('9c. notificação no celular (push)', () => {
   });
 });
 
+describe('10b. virada do dia às 22h', () => {
+  test('dia do atendimento no fuso de Salvador, qualquer que seja o fuso do servidor', () => {
+    assert.equal(diaDe('2026-11-30T21:59:00-03:00'), '2026-11-30');
+    assert.equal(diaDe('2026-11-30T22:00:00-03:00'), '2026-12-01');
+    assert.equal(diaDe('2026-11-30T23:30:00Z'), '2026-11-30');      // 20h30 em Salvador
+    assert.equal(diaDe('2026-12-01T01:30:00Z'), '2026-12-01');      // 22h30 em Salvador
+    assert.equal(diaDe('2026-12-31T22:10:00-03:00'), '2027-01-01');
+    assert.equal(diaDe('2026-11-30T22:10:00-03:00', { horaVirada: 0 }), '2026-11-30');
+  });
+
+  test('com a API ligada, às 22h a fila zera, as telas recebem reset e a média fica', async (t) => {
+    const relogio = criarRelogio('2026-11-30T21:40:00-03:00');
+    const estado = criarEstadoInicial(diaDe(relogio.agora()));
+    const app = criarApp({ estado, agora: relogio.agora });
+    const servidor = await new Promise((ok) => { const s = app.listen(0, '127.0.0.1', () => ok(s)); });
+    t.after(() => new Promise((ok) => { app.locals.barramento.fechar(); servidor.close(ok); }));
+    const base = `http://127.0.0.1:${servidor.address().port}`;
+    const post = (r, b) => fetch(base + r, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b ?? {}) });
+
+    await post('/api/senhas', { servicoId: 'caixa' });
+    await post('/api/guiches/g1/abrir', { atendente: 'Ana' });
+    estado.mediaServico.caixa = 7.5;
+    relogio.avancar(15);                                               // 21h55
+    assert.equal((await (await fetch(base + '/api/saude')).json()).dia, '2026-11-30');
+    assert.equal(estado.senhas.length, 1);
+
+    const eventos = [];
+    app.locals.barramento.emitir = (nome, dados) => eventos.push({ nome, dados });
+    relogio.avancar(10);                                               // 22h05
+    app.locals.conferirVirada();                                       // o que o servidor faz a cada minuto
+    assert.equal(estado.dia, '2026-12-01');
+    assert.equal(estado.senhas.length, 0);
+    assert.equal(estado.guiches[0].status, 'fechado');
+    assert.equal(estado.mediaServico.caixa, 7.5);
+    assert.equal(eventos[0].nome, 'reset');
+
+    const nova = await (await post('/api/senhas', { servicoId: 'caixa' })).json();
+    assert.equal(nova.codigo, 'CN-001');
+  });
+});
+
 describe('10. persistência e reset', () => {
   test('estado gravado em arquivo volta ao recarregar; reset zera tudo', async (t) => {
     const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'filazero-'));

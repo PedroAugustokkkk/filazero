@@ -17,6 +17,11 @@ export const ALFA = 0.3;
 
 export const MAX_CHAMADAS = 3;
 
+// Virada do atendimento: a partir desta hora começa o dia seguinte (senhas zeram, médias ficam).
+// O fuso é fixo porque o servidor do Render roda em UTC. HORA_VIRADA=0 volta para a meia-noite.
+export const FUSO = process.env.FUSO || 'America/Bahia';
+export const HORA_VIRADA = Number(process.env.HORA_VIRADA ?? 22);
+
 export const ARQUIVO_ESTADO = process.env.ARQUIVO_ESTADO || path.join(RAIZ, 'data', 'estado.json');
 
 export const SERVICOS_PADRAO = [
