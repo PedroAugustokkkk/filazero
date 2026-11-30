@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Guia de estudo FilaZero</title><style>
+@font-face{font-family:"Nunito";src:url(fonts/Nunito.ttf);font-weight:200 1000}
+@font-face{font-family:"Nunito";src:url(fonts/Nunito-Italic.ttf);font-style:italic;font-weight:200 1000}
+@font-face{font-family:"Poppins";src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:"Poppins";src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:"Poppins";src:url(fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:"JB";src:url(fonts/JetBrainsMono.ttf);font-weight:100 800}
+:root{
+  --tinta:#16324f; --suave:#5c6b7a; --linha:#dce6ee;
+  --azul:#1d4ed8; --azul-l:#e0ebff; --ciano:#0b7285; --ciano-l:#d9f3f7;
+  --roxo:#7c3aed; --roxo-l:#eee5ff; --rosa:#db2777; --rosa-l:#fde4f1;
+  --laranja:#ea580c; --laranja-l:#ffebdc; --amarelo:#ca8a04; --amarelo-l:#fef6c7;
+  --verde:#059669; --verde-l:#d7f7ea; --verm:#dc2626; --verm-l:#ffe1e1; --term:#0f1f2e;
+}
+@page{ size:A5; margin:13mm 11mm 14mm 11mm;
+  @bottom-left{content:"Guia de estudo · FilaZero · A3 Programação";font:600 6.5pt "Poppins";color:#9aa8b8}
+  @bottom-right{content:counter(page);font:700 7.5pt "Poppins";color:#fff;background:linear-gradient(90deg,#0b7285,#22b8cf);border-radius:3mm;padding:0 2.2mm;height:5mm;margin-top:4mm;vertical-align:middle}
+}
+@page capa{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+html{font-family:"Nunito","DejaVu Sans",sans-serif;font-size:8.9pt;line-height:1.45;color:var(--tinta)}
+body{margin:0}
+h1,h2,h3,h4{font-family:"Poppins","DejaVu Sans",sans-serif;line-height:1.2;margin:0}
+h2{font-size:13pt;font-weight:800;margin:5mm 0 2mm;color:var(--tinta);break-after:avoid}
+h3{font-size:10.5pt;font-weight:700;margin:4mm 0 1.5mm;break-after:avoid;color:#0b7285}
+h4{font-size:9pt;font-weight:700;margin:0 0 1mm}
+p{margin:0 0 2mm}
+ul,ol{margin:0 0 2mm;padding-left:5mm}
+li{margin-bottom:.8mm}
+b,strong{font-weight:800}
+code,.mono{font-family:"JB","DejaVu Sans Mono",monospace;font-size:7.9pt}
+code{background:#eef2f7;border-radius:1mm;padding:0 .8mm}
+.quebra{break-before:page}
+.mant{break-inside:avoid}
+.capa{page:capa;width:148mm;height:210mm;position:relative;color:#fff;background:linear-gradient(155deg,#16324f 0%,#0b7285 55%,#22b8cf 100%);overflow:hidden}
+.capa .bola1{position:absolute;width:95mm;height:95mm;border-radius:50%;background:#22b8cf;opacity:.35;right:-30mm;top:-25mm}
+.capa .bola2{position:absolute;width:70mm;height:70mm;border-radius:50%;background:#ffd60a;opacity:.35;left:-22mm;bottom:-18mm}
+.capa .bola3{position:absolute;width:30mm;height:30mm;border-radius:50%;background:#fff;opacity:.18;right:18mm;bottom:40mm}
+.capa .miolo{position:absolute;left:13mm;right:13mm;top:30mm}
+.capa .tag{display:inline-block;font:700 7pt "Poppins";letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.18);border:.3mm solid rgba(255,255,255,.55);border-radius:10mm;padding:1mm 3mm}
+.capa h1{font-size:32pt;font-weight:800;line-height:1.02;margin:6mm 0 3mm}
+.capa h1 span{color:#ffd60a}
+.capa .sub{font-size:11pt;line-height:1.4;max-width:110mm;opacity:.95}
+.capa .senha{margin-top:8mm;display:inline-block;background:#fff;color:#0b7285;border-radius:3mm;padding:3mm 6mm;font:800 22pt "Poppins";letter-spacing:.04em}
+.capa .senha small{display:block;font:700 7pt "Poppins";letter-spacing:.14em;color:#5c6b7a}
+.capa .chips{margin-top:7mm}
+.capa .chip{display:inline-block;background:rgba(255,255,255,.92);color:#16324f;font:700 7.3pt "Poppins";border-radius:10mm;padding:1.2mm 3.2mm;margin:0 1.5mm 2mm 0}
+.capa .rodape{position:absolute;left:13mm;right:13mm;bottom:12mm;font:600 7.5pt "Poppins";opacity:.9;line-height:1.5}
+.parte{border-radius:4mm;padding:5mm 6mm;color:#fff;margin-bottom:4mm}
+.parte .n{font:800 30pt/1 "Poppins";opacity:.35;float:right}
+.parte .k{font:700 7pt "Poppins";letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.parte h1{font-size:17pt;font-weight:800;margin:1mm 0 1.5mm}
+.parte p{margin:0;font-size:9pt;opacity:.95}
+.p1{background:linear-gradient(120deg,#1d4ed8,#0b7285)} .p2{background:linear-gradient(120deg,#7c3aed,#db2777)}
+.p3{background:linear-gradient(120deg,#059669,#0b7285)} .p4{background:linear-gradient(120deg,#ea580c,#db2777)}
+.p5{background:linear-gradient(120deg,#ca8a04,#ea580c)} .p6{background:linear-gradient(120deg,#db2777,#7c3aed)}
+.p7{background:linear-gradient(120deg,#16324f,#1d4ed8)}
+.box{border-radius:3mm;padding:3mm 3.5mm;margin:2.5mm 0;break-inside:avoid}
+.box > h4{margin-bottom:1.2mm}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.azul{background:var(--azul-l)} .azul>h4{color:var(--azul)}
+.ciano{background:var(--ciano-l)} .ciano>h4{color:#0b7285}
+.roxo{background:var(--roxo-l)} .roxo>h4{color:var(--roxo)}
+.rosa{background:var(--rosa-l)} .rosa>h4{color:#be185d}
+.laranja{background:var(--laranja-l)} .laranja>h4{color:#c2410c}
+.amarelo{background:var(--amarelo-l)} .amarelo>h4{color:#a16207}
+.verde{background:var(--verde-l)} .verde>h4{color:#047857}
+.verm{background:var(--verm-l)} .verm>h4{color:#b91c1c}
+.frase{font:700 10.5pt/1.35 "Poppins";color:#fff;background:linear-gradient(120deg,#0b7285,#1d4ed8);border-radius:3mm;padding:4mm 4.5mm;margin:3mm 0;break-inside:avoid}
+.formula{font:700 11pt "JB",monospace;color:#16324f;background:#eef2f7;border-left:1.6mm solid #0b7285;border-radius:0 2.5mm 2.5mm 0;padding:2.5mm 3.5mm;margin:2.5mm 0;break-inside:avoid}
+.formula small{display:block;font:500 7.8pt "Nunito";color:var(--suave);margin-top:1mm}
+.termo{break-inside:avoid;border-left:1.6mm solid var(--c,#0b7285);background:#f6f8fb;border-radius:0 2.5mm 2.5mm 0;padding:2mm 3mm;margin:0 0 2mm}
+.termo h4{font-size:9.2pt;color:var(--c,#0b7285);margin:0 0 .6mm}
+.termo p{margin:0}
+table.t{width:100%;border-collapse:collapse;margin:2mm 0 3mm;font-size:8pt;break-inside:avoid}
+table.t th{font:700 7.1pt "Poppins";text-align:left;color:#fff;background:var(--th,#0b7285);padding:1.5mm 1.8mm}
+table.t th:first-child{border-radius:2mm 0 0 0} table.t th:last-child{border-radius:0 2mm 0 0}
+table.t td{padding:1.4mm 1.8mm;border-bottom:.3mm solid var(--linha);vertical-align:top}
+table.t tr:nth-child(even) td{background:#f6f8fb}
+table.t td.num,table.t th.num{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:#047857;font-weight:800} .no{color:#dc2626;font-weight:800} .dest{color:#0b7285;font-weight:800}
+.term{background:var(--term);color:#dde9f3;border-radius:2.5mm;padding:2.6mm 3mm;font:500 7.1pt/1.5 "JB","DejaVu Sans Mono",monospace;white-space:pre-wrap;margin:2mm 0;break-inside:avoid}
+.term .rot{font:700 6.5pt "Poppins";color:#7fc8d8;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1mm}
+.cmd{background:var(--term);color:#fff;border-radius:2.5mm;padding:2.2mm 3mm;font:700 8.2pt "JB",monospace;margin:2mm 0;break-inside:avoid;white-space:pre-wrap}
+.cmd::before{content:"$ ";color:#7fc8d8}
+.passo{break-inside:avoid;position:relative;padding-left:9mm;margin:0 0 2.6mm}
+.passo .bol{position:absolute;left:0;top:0;width:6.5mm;height:6.5mm;border-radius:50%;color:#fff;font:800 8.5pt/6.5mm "Poppins";text-align:center;background:var(--c,#0b7285)}
+.passo h4{margin:0 0 .6mm;font-size:9.2pt}
+.passo p{margin:0 0 1mm}
+figure{margin:2.5mm 0;break-inside:avoid}
+figure img{display:block;margin:0 auto;border-radius:2.5mm;border:.4mm solid #d6dde6;max-width:100%}
+figcaption{text-align:center;font-size:7.6pt;color:var(--suave);margin-top:1mm}
+.duas{display:flex;gap:3mm;align-items:flex-start}
+.duas figure{flex:1;margin:0}
+.qa{break-inside:avoid;margin:0 0 2.4mm;border-radius:3mm;overflow:hidden;border:.4mm solid #c9dfe6}
+.qa .q{background:linear-gradient(90deg,#0b7285,#1d4ed8);color:#fff;font:700 8.4pt "Poppins";padding:1.8mm 3mm}
+.qa .r{padding:2mm 3mm;background:#f6fbfc}
+.qa .r p:last-child{margin:0}
+.check li{list-style:none;margin-left:-5mm;padding-left:6mm;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:.9mm;width:3mm;height:3mm;border:.45mm solid var(--verde);border-radius:.8mm}
+.sumario{width:100%;border-collapse:collapse}
+.sumario td{padding:1.3mm 0;border-bottom:.3mm dashed #d6dde6;font-size:8.6pt}
+.sumario td.pg{text-align:right;font:700 8.6pt "Poppins";color:#0b7285;width:9mm}
+.sumario a{color:inherit;text-decoration:none}
+.sumario a.pn::after{content:target-counter(attr(href),page)}
+.sumario .cab td{font:800 9.2pt "Poppins";color:#fff;background:var(--c);border-radius:2mm;padding:1.5mm 3mm;border:0}
+.quiz li{margin-bottom:2mm}
+.quiz ol.alt{list-style:lower-alpha;margin-top:.8mm}
+.gab p{break-inside:avoid;margin:0 0 1.5mm}
+.slot{break-inside:avoid;display:block;margin:0 0 1.8mm;border-radius:2.5mm;padding:2mm 3mm;background:#f6f8fb}
+.slot .tempo{font:800 7.8pt "Poppins";color:#fff;background:var(--c,#0b7285);border-radius:1.5mm;padding:.3mm 1.8mm;margin-right:1.5mm}
+.slot .quem{font:700 7.8pt "Poppins";color:#0b7285;margin-right:1.5mm}
+.slot .clique{display:block;font-size:8pt;color:#c2410c;margin-top:.8mm}
+.slot .clique::before{content:"👆 "}
+.slot.demo{background:var(--verde-l);border:.5mm dashed #059669}
+.estado{display:inline-block;font:700 7.3pt "JB",monospace;color:#fff;background:var(--c,#0b7285);border-radius:1.5mm;padding:.3mm 1.6mm}
+.mapa td b{font-family:"JB",monospace;font-size:7.6pt;font-weight:600}
+table.t.mapa{break-inside:auto} table.t.mapa tr{break-inside:avoid}
+</style></head>
+<body>
+<section class="capa">
+  <div class="bola1"></div><div class="bola2"></div><div class="bola3"></div>
+  <div class="miolo">
+    <span class="tag">A3 · Programação de Soluções Computacionais · Equipe 10</span>
+    <h1>FilaZero<br><span>guia de estudo</span></h1>
+    <p class="sub">Tudo o que você precisa saber e falar: o problema, a regra da fila, o código, como rodar, como subir na internet e como apresentar com o celular na mão.</p>
+    <div class="senha"><small>SUA SENHA</small>CP-007</div>
+    <div class="chips"><span class="chip">O assunto</span><span class="chip">Como fizemos</span><span class="chip">O código</span><span class="chip">Rodar e subir</span><span class="chip">Apresentação</span><span class="chip">Perguntas + quiz</span></div>
+  </div>
+  <div class="rodape">Pedro Augusto Santos Magalhães · Israel Pereira da Silva Alcantara<br>Profs. Enderson Nobre Santos e Robson Silva · UNIFACS · 30/11/2026</div>
+</section>
+
+<section>
+  <h2>Como usar este guia</h2>
+  <p>Este guia é seu, não do professor. Ele explica o trabalho de trás para frente: primeiro o assunto (para você entender de verdade), depois como a gente fez, depois o código linha a linha, e no fim a apresentação pronta para falar. Cada caixa tem um papel:</p>
+  <div class="box rosa"><h4>🗣 Para falar</h4><p>Uma frase pronta para dizer na apresentação. Decore a ideia, não a frase.</p></div>
+  <div class="box roxo"><h4>❓ Se perguntarem</h4><p>Pergunta que o professor pode fazer e a resposta curta.</p></div>
+  <div class="box verm"><h4>⚠ Cuidado</h4><p>Erro comum, coisa que trava a demo ou confusão de conceito.</p></div>
+  <div class="box azul"><h4>⌨ No código</h4><p>Em que arquivo e função está a ideia que acabou de ser explicada.</p></div>
+  <div class="frase">O trabalho em uma frase: um sistema de senhas em que a prioritária passa na frente, mas quem já esperou muito sobe sozinho na fila; e a senha fica no celular, com posição e previsão.</div>
+  <div class="box amarelo"><h4>Se o tempo estiver curto</h4><p>Leia as seções 1, 2 e 3 da Parte 1, a tabela "conceito → código" da Parte 3, a Parte 5 inteira (roteiro da apresentação) e as 20 perguntas da Parte 6. O resto é reforço.</p></div>
+
+  <h2>Sumário</h2>
+  <table class="sumario">
+    <tr class="cab" style="--c:#1d4ed8"><td colspan="2">Parte 1 · O assunto</td></tr>
+    <tr><td><a href="#s1">1 O problema</a></td><td class="pg"><a class="pn" href="#s1"></a></td></tr>
+    <tr><td><a href="#s2">2 Fila, prioridade, inanição e envelhecimento</a></td><td class="pg"><a class="pn" href="#s2"></a></td></tr>
+    <tr><td><a href="#s3">3 Previsão de espera e média móvel</a></td><td class="pg"><a class="pn" href="#s3"></a></td></tr>
+    <tr><td><a href="#s4">4 Estados da senha e ciclo do guichê</a></td><td class="pg"><a class="pn" href="#s4"></a></td></tr>
+    <tr><td><a href="#s5">5 A parte web, do zero</a></td><td class="pg"><a class="pn" href="#s5"></a></td></tr>
+    <tr><td><a href="#s6">6 Persistência: memória + arquivo JSON</a></td><td class="pg"><a class="pn" href="#s6"></a></td></tr>
+    <tr><td><a href="#s7">7 Testes</a></td><td class="pg"><a class="pn" href="#s7"></a></td></tr>
+    <tr><td><a href="#s8">8 A simulação</a></td><td class="pg"><a class="pn" href="#s8"></a></td></tr>
+    <tr class="cab" style="--c:#7c3aed"><td colspan="2">Parte 2 · Como fizemos o trabalho</td></tr>
+    <tr><td><a href="#s9">9 As cinco etapas e as decisões</a></td><td class="pg"><a class="pn" href="#s9"></a></td></tr>
+    <tr class="cab" style="--c:#059669"><td colspan="2">Parte 3 · O código, arquivo por arquivo</td></tr>
+    <tr><td><a href="#s10">10 A API</a></td><td class="pg"><a class="pn" href="#s10"></a></td></tr>
+    <tr><td><a href="#s11">11 O front</a></td><td class="pg"><a class="pn" href="#s11"></a></td></tr>
+    <tr><td><a href="#s12">12 Conceito → onde está no código</a></td><td class="pg"><a class="pn" href="#s12"></a></td></tr>
+    <tr class="cab" style="--c:#ea580c"><td colspan="2">Parte 4 · Como rodar e como subir</td></tr>
+    <tr><td><a href="#s13">13 Rodar no notebook e no celular</a></td><td class="pg"><a class="pn" href="#s13"></a></td></tr>
+    <tr><td><a href="#s14">14 Subir na internet de graça</a></td><td class="pg"><a class="pn" href="#s14"></a></td></tr>
+    <tr class="cab" style="--c:#ca8a04"><td colspan="2">Parte 5 · Modelo de apresentação</td></tr>
+    <tr><td><a href="#s15">15 Roteiro de 9 minutos, checklist e plano B</a></td><td class="pg"><a class="pn" href="#s15"></a></td></tr>
+    <tr class="cab" style="--c:#db2777"><td colspan="2">Parte 6 · Perguntas prováveis</td></tr>
+    <tr><td><a href="#s16">16 Vinte perguntas com resposta curta</a></td><td class="pg"><a class="pn" href="#s16"></a></td></tr>
+    <tr class="cab" style="--c:#16324f"><td colspan="2">Parte 7 · Quiz e glossário</td></tr>
+    <tr><td><a href="#s17">17 Quiz de fixação (15 questões)</a></td><td class="pg"><a class="pn" href="#s17"></a></td></tr>
+    <tr><td><a href="#s18">18 Gabarito comentado</a></td><td class="pg"><a class="pn" href="#s18"></a></td></tr>
+    <tr><td><a href="#s19">19 Glossário</a></td><td class="pg"><a class="pn" href="#s19"></a></td></tr>
+  </table>
+</section>
+<section class="quebra" id="p1"><div class="parte p1"><span class="n">1</span><span class="k">Parte 1</span><h1>O assunto</h1><p>Entender a fila de senhas como um problema de computação, e a regra que resolve o conflito entre prioridade e espera.</p></div><h2 id="s1">1 O problema</h2>
+<p>Todo lugar em que chega mais gente do que o balcão consegue atender organiza a espera com senha: clínica, cartório, banco, loja de operadora, Detran, secretaria da faculdade. O modelo é sempre o mesmo. A pessoa aperta um botão, pega um papel com um número, senta e fica olhando um painel.</p>
+<p>Três pessoas sofrem com isso:</p>
+<ul>
+<li><b>Quem espera</b> não sabe se vai levar 5 ou 40 minutos, não pode sair da sala e, se o painel só apita, perde a chamada olhando o celular.</li>
+<li><b>Quem tem prioridade por lei</b> precisa ser chamado antes. A <b>Lei 10.048/2000</b> garante atendimento prioritário a pessoas com deficiência, idosos (60+), gestantes, lactantes, pessoas com criança de colo e obesos.</li>
+<li><b>Quem gerencia</b> não enxerga a fila. Descobre que faltou guichê quando a sala já está cheia.</li>
+</ul>
+<h3>1.1 Por que isso é um problema computacional</h3>
+<p>Porque dá para escrever o que entra, o que sai e qual decisão precisa ser tomada no meio:</p>
+<table class="t" style="--th:#0b7285"><tr><th>Entradas</th><th>Decisão/cálculo</th><th>Saídas</th></tr><tr><td>serviço e tipo da senha; horário de chegada; ações do atendente (abrir, chamar, iniciar, finalizar, ausente)</td><td>qual senha chamar agora em cada guichê; quanto tempo cada pessoa ainda vai esperar; quais tempos médios o dia está tendo</td><td>a senha (código); posição e previsão no celular; a chamada no painel (tela + voz); o relatório e o alerta do gestor</td></tr></table>
+<h3>1.2 O efeito colateral das regras simples</h3>
+<p>A regra mais usada é <b>"prioritária sempre primeiro"</b>. Ela cumpre a lei, mas num dia cheio a fila comum trava: se chega um prioritário a cada 3 minutos e cada atendimento leva 5, quem tirou senha normal às 9h pode estar lá às 11h. Para contornar, muitos lugares usam uma <b>alternância fixa</b>, tipo "duas prioritárias, depois uma normal". Funciona, mas é cega: não olha há quanto tempo cada pessoa espera, e pode chamar uma normal que chegou há 1 minuto na frente de uma idosa que acabou de chegar.</p>
+<div class="box rosa"><h4>🗣 Para falar</h4><p>"A gente queria uma regra que fizesse as duas coisas ao mesmo tempo: prioritário passa na frente, como a lei manda, mas quem já esperou muito sobe sozinho. É isso que o envelhecimento faz."</p></div><div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>Por que vocês escolheram esse tema?</b></p><p>Porque junta um problema que todo mundo já viveu com uma decisão de algoritmo de verdade: quem chamar agora. E porque dava para fazer uma coisa que os sistemas comerciais não fazem bem, a senha no celular com previsão.</p></div><h2 id="s2">2 Fila, prioridade, inanição e envelhecimento</h2>
+<h3>2.1 Três jeitos de ordenar uma fila</h3>
+<div class="termo" style="--c:#1d4ed8"><h4>FIFO (first in, first out)</h4><p>Quem chega primeiro é atendido primeiro. É a fila do pão. Justa no sentido de ordem de chegada, mas ignora a lei.</p></div>
+<div class="termo" style="--c:#7c3aed"><h4>Fila com prioridade</h4><p>Cada item tem uma prioridade; o de maior prioridade sai primeiro. Com "prioritária sempre primeiro", o tipo da senha é a prioridade inteira.</p></div>
+<div class="termo" style="--c:#dc2626"><h4>Inanição (starvation)</h4><p>Quando um item de prioridade baixa nunca é atendido porque sempre chega alguém de prioridade maior. É exatamente a fila comum travada do item 1.2. O nome vem dos sistemas operacionais: um processo de prioridade baixa "morre de fome" de CPU.</p></div>
+<div class="termo" style="--c:#059669"><h4>Envelhecimento (aging)</h4><p>A solução clássica para a inanição nos escalonadores de SO: a prioridade de quem espera <b>cresce com o tempo</b>. Cedo ou tarde o item antigo passa na frente dos novos. O FilaZero faz isso com pessoas em vez de processos.</p></div>
+<div class="box rosa"><h4>🗣 Para falar</h4><p>"O termo é emprestado dos sistemas operacionais. Um escalonador com prioridade fixa deixa processo de prioridade baixa sem CPU para sempre; a correção é o aging, a prioridade sobe com a espera. A gente fez o mesmo com as senhas."</p></div>
+<h3>2.2 A pontuação</h3>
+<div class="formula">pontuação = espera + bônus<small>espera = minutos desde que a senha foi tirada · bônus = 15 se prioritária, 0 se normal</small></div>
+<p>O guichê chama a senha de <b>maior pontuação</b> entre as que ele atende. Lê-se assim: <b>uma senha prioritária entra na fila como se tivesse chegado 15 minutos antes</b>. Isso dá três consequências, e as três são testadas:</p>
+<ul>
+<li>Prioritária recém-chegada (0 + 15 = 15) passa na frente de qualquer normal com menos de 15 min de espera.</li>
+<li>Normal com 20 min (20) passa na frente de prioritária com 4 min (4 + 15 = 19). <b>20 &gt; 19</b>: ninguém fica preso.</li>
+<li>Empate (por exemplo normal com 30 e prioritária com 15 + 15): a mais antiga primeiro.</li>
+</ul>
+<h3>2.3 Por que somar e não multiplicar</h3>
+<p>Testamos a ideia "pontuação = espera × peso" (peso 3 para prioritária). O problema: uma prioritária que acabou de chegar tem 0 × 3 = 0 e perde para qualquer normal com 1 minuto de fila. Multiplicar só começa a ajudar depois de um tempo. Somar um bônus dá vantagem imediata e, ao mesmo tempo, limita essa vantagem a um número de minutos que dá para explicar e ajustar: 15 é uma constante (<code>BONUS_PRIORIDADE_MIN</code>) e pode ser 10 num posto de saúde ou 25 num banco.</p>
+<div class="box azul"><h4>⌨ No código</h4><p><code>api/src/fila.js</code>, função <code>calcularPontuacao(senha, agora)</code>. A constante está em <code>api/src/config.js</code>.</p></div><div class="term"><div class="rot">api/src/fila.js</div>export function calcularPontuacao(senha, agora) {
+  const espera = minutosEntre(senha.criadaEm, agora);
+  const bonus = senha.tipo === &#x27;prioritaria&#x27; ? BONUS_PRIORIDADE_MIN : 0;
+  return espera + bonus;
+}</div>
+<h3>2.4 Teste de mesa completo</h3>
+<p>Quatro senhas do Caixa. Um guichê livre às 10h20 e, para o exercício, cada atendimento dura 1 minuto (o guichê fica livre de novo a cada minuto).</p>
+<table class="t" style="--th:#1d4ed8"><tr><th>Senha</th><th>Tipo</th><th>Tirada às</th></tr><tr><td>CN-001</td><td>normal</td><td>10:00</td></tr><tr><td>CP-001</td><td>prioritária</td><td>10:12</td></tr><tr><td>CN-002</td><td>normal</td><td>10:14</td></tr><tr><td>CP-002</td><td>prioritária</td><td>10:17</td></tr></table><p><b>Às 10:20</b> (guichê livre):</p><table class="t" style="--th:#0b7285"><tr><th>Senha</th><th class=num>Espera</th><th class=num>Bônus</th><th class=num>Pontuação</th></tr><tr><td>CN-001</td><td class=num>20 min</td><td class=num>0</td><td class=num>20</td></tr><tr><td>CP-001</td><td class=num>8 min</td><td class=num>15</td><td class=num><span class="dest">23 ← chamada</span></td></tr><tr><td>CN-002</td><td class=num>6 min</td><td class=num>0</td><td class=num>6</td></tr><tr><td>CP-002</td><td class=num>3 min</td><td class=num>15</td><td class=num>18</td></tr></table><p>Repare: CP-001 passou na frente de CN-001 (23 &gt; 20), mas CP-002 (18) <b>não</b> passou. CN-001 já esperou demais.</p><p><b>Às 10:21</b>:</p><table class="t" style="--th:#0b7285"><tr><th>Senha</th><th class=num>Espera</th><th class=num>Bônus</th><th class=num>Pontuação</th></tr><tr><td>CN-001</td><td class=num>21 min</td><td class=num>0</td><td class=num><span class="dest">21 ← chamada</span></td></tr><tr><td>CN-002</td><td class=num>7 min</td><td class=num>0</td><td class=num>7</td></tr><tr><td>CP-002</td><td class=num>4 min</td><td class=num>15</td><td class=num>19</td></tr></table><p><b>Às 10:22</b>: CN-002 = 8, CP-002 = 5 + 15 = <span class="dest">20 ← chamada</span>. <b>Às 10:23</b>: só sobrou CN-002 (9), chamada.</p><table class="t" style="--th:#7c3aed"><tr><th>Regra</th><th>Ordem de atendimento</th></tr><tr><td>Envelhecimento (FilaZero)</td><td>CP-001, CN-001, CP-002, CN-002</td></tr><tr><td>Prioritária sempre primeiro</td><td>CP-001, CP-002, CN-001, CN-002 (CN-001 espera as duas e qualquer outra que chegar)</td></tr><tr><td>Ordem de chegada</td><td>CN-001, CP-001, CN-002, CP-002 (a gestante das 10:17 espera três pessoas)</td></tr></table><div class="box rosa"><h4>🗣 Para falar</h4><p>"Dez e vinte menos dez e doze são 8 minutos, mais 15 de bônus, 23. A normal das dez horas tem 20. Vinte e três ganha. Um minuto depois a normal tem 21 e a outra prioritária só 19: agora a normal vai."</p></div><div class="box verm"><h4>⚠ Cuidado</h4><p>Na apresentação, não diga que a pontuação "é o tempo de espera". É o tempo de espera <b>mais o bônus</b>. Sem o bônus seria FIFO; só com o bônus e sem a espera seria prioridade absoluta.</p></div><div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>Por que 15 minutos?</b></p><p>É o máximo de "vantagem" que uma prioritária ganha sobre quem já está na fila. Testamos 10 e 20 no teste de mesa: com 10 a prioritária perde cedo demais; com 25 a fila comum volta a travar em dia cheio. É um parâmetro do estabelecimento, não um número mágico.</p></div><div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>E se duas senhas empatarem?</b></p><p>A mais antiga primeiro. No código, o <code>sort</code> compara a pontuação e, se der igual, compara o horário de criação.</p></div><h2 id="s3">3 Previsão de espera e média móvel</h2>
+<p>O número que aparece no celular ("~12 min") é uma conta simples feita em cima de duas coisas: a posição da pessoa e o tempo médio de atendimento daquele serviço.</p>
+<div class="formula">posição = 1 + quantas senhas do mesmo serviço têm pontuação maior<br>previsão = posição × média do serviço ÷ guichês abertos<small>média em minutos; guichês abertos = os que atendem aquele serviço e não estão fechados (mínimo 1 na conta)</small></div>
+<p>Exemplo: 4º na fila, média 6 min, 2 guichês abertos → 4 × 6 ÷ 2 = <b>12 min</b>. Na captura do totem deste guia, "6º da fila, previsão ~30 min" é 6 × 5 ÷ 1: só um guichê do Caixa estava aberto e a média ainda era a inicial de 5 min.</p>
+<h3>3.1 A média aprende</h3>
+<p>Cada serviço começa com uma média chute (<code>tempoMedioMin</code>: Caixa 5, Atendimento 8, Informações 3). A cada atendimento finalizado, a média é atualizada por uma <b>média móvel exponencial</b>:</p>
+<div class="formula">média = 0,3 × duração + 0,7 × média anterior<small>α = 0,3 (constante ALFA). Duração = fim − início do atendimento, em minutos.</small></div>
+<table class="t" style="--th:#059669"><tr><th>Atendimento</th><th class=num>Duração</th><th>Conta</th><th class=num>Nova média</th></tr><tr><td>inicial</td><td class=num>—</td><td>—</td><td class=num>5,00</td></tr><tr><td>1º</td><td class=num>10 min</td><td>0,3 × 10 + 0,7 × 5,00</td><td class=num>6,50</td></tr><tr><td>2º</td><td class=num>10 min</td><td>0,3 × 10 + 0,7 × 6,50</td><td class=num>7,55</td></tr><tr><td>3º</td><td class=num>3 min</td><td>0,3 × 3 + 0,7 × 7,55</td><td class=num>6,19</td></tr></table>
+<p>Por que móvel e não média simples de tudo? Porque o dia muda: se um atendente mais lento assume o guichê às 14h, a média simples de 200 atendimentos quase não mexe; a móvel sente em 3 ou 4 atendimentos. E não precisa guardar histórico: um número por serviço.</p>
+<p>Atendimentos com menos de 0,2 min (12 segundos) são ignorados: foi clique errado no "finalizar", não atendimento.</p>
+<p>Se <b>nenhum guichê</b> atende aquele serviço, a conta usa 1 para não dividir por zero e a resposta traz um aviso ("nenhum guichê aberto para este serviço"), que o celular mostra em vez de inventar um número.</p>
+<div class="box azul"><h4>⌨ No código</h4><p><code>api/src/fila.js</code>: <code>calcularPosicaoEPrevisao(senha, estado, agora)</code> e <code>atualizarMedia(mediaAtual, duracaoMin)</code>. A média é guardada em <code>estado.mediaServico[servicoId]</code> e atualizada na rota <code>finalizar</code> em <code>app.js</code>.</p></div><div class="term"><div class="rot">api/src/fila.js</div>export function atualizarMedia(mediaAtual, duracaoMin) {
+  if (duracaoMin &lt; 0.2) return mediaAtual;
+  return ALFA * duracaoMin + (1 - ALFA) * mediaAtual;
+}</div><div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>A previsão é exata?</b></p><p>Não, e a gente diz isso no documento. Ela supõe que todos os guichês do serviço têm o mesmo ritmo e que ninguém vai furar a fila (uma prioritária que chegue depois muda a posição). É uma estimativa que melhora a cada evento, recalculada e enviada ao celular em tempo real.</p></div><h2 id="s4">4 Estados da senha e ciclo do guichê</h2><figure><img src="img/estados.png" style="width:100mm"><figcaption>Ciclo de estados da senha (figura da entrega 2).</figcaption></figure>
+<p>Uma senha nasce <span class="estado" style="--c:#1d4ed8">aguardando</span>. Quando o guichê clica em "chamar", vira <span class="estado" style="--c:#ea580c">chamada</span>. Se a pessoa aparece, "iniciar" leva a <span class="estado" style="--c:#7c3aed">em_atendimento</span> e "finalizar" a <span class="estado" style="--c:#059669">finalizada</span>. Se ninguém aparece, "ausente" leva a <span class="estado" style="--c:#dc2626">ausente</span> (só a partir de chamada). "Rechamar" repete a chamada sem mudar o estado, no máximo 3 vezes; na 4ª a API devolve 409 e sugere marcar ausente.</p>
+<p>O guichê tem o ciclo espelhado: <span class="estado" style="--c:#5c6b7a">fechado</span> → <span class="estado" style="--c:#059669">livre</span> → <span class="estado" style="--c:#ea580c">chamando</span> → <span class="estado" style="--c:#7c3aed">atendendo</span> → livre. Só um guichê <b>livre</b> pode chamar; "fechar" só funciona sem senha em andamento.</p>
+<table class="t" style="--th:#ea580c"><tr><th>Ação no guichê</th><th>Senha precisa estar</th><th>Senha vai para</th><th>Guichê vai para</th></tr><tr><td>abrir (com nome)</td><td>—</td><td>—</td><td>livre</td></tr><tr><td>chamar</td><td>alguma aguardando</td><td>chamada</td><td>chamando</td></tr><tr><td>rechamar (até 3×)</td><td>chamada</td><td>chamada</td><td>chamando</td></tr><tr><td>iniciar</td><td>chamada</td><td>em_atendimento</td><td>atendendo</td></tr><tr><td>finalizar</td><td>em_atendimento</td><td>finalizada</td><td>livre</td></tr><tr><td>ausente</td><td>chamada</td><td>ausente</td><td>livre</td></tr><tr><td>fechar</td><td>nenhuma em andamento</td><td>—</td><td>fechado</td></tr></table><div class="box rosa"><h4>🗣 Para falar</h4><p>"Cada botão do guichê é uma transição de estado. O sistema não deixa clicar fora de ordem: finalizar sem iniciar dá erro 409, e o botão nem aparece na tela."</p></div><div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>O que acontece se a pessoa não aparece?</b></p><p>O atendente rechama até três vezes; o painel repete e fala de novo. Depois marca ausente, o guichê fica livre e a pessoa pode tirar outra senha.</p></div><h2 id="s5">5 A parte web, do zero</h2>
+<p>O FilaZero é dois programas: a <b>API</b> (o servidor, que guarda o estado e aplica as regras) e o <b>front</b> (as telas, que rodam no navegador de cada aparelho). Eles conversam por HTTP. Esta seção explica cada termo como se você nunca tivesse visto.</p>
+<h3>5.1 API, REST, JSON</h3>
+<div class="termo"><h4>API</h4><p>Um programa que atende pedidos de outros programas em vez de mostrar tela. A nossa responde em <code>http://&lt;ip&gt;:3200/api/...</code>.</p></div>
+<div class="termo"><h4>REST</h4><p>Um jeito de organizar a API em <b>rotas</b> (endereços) e <b>verbos</b> HTTP. <code>GET</code> lê sem mudar nada (<code>GET /api/painel</code>); <code>POST</code> cria ou executa uma ação (<code>POST /api/senhas</code>, <code>POST /api/guiches/g1/chamar</code>).</p></div>
+<div class="termo"><h4>JSON</h4><p>O formato de texto em que os dados viajam: <code>{"codigo":"CP-007","tipo":"prioritaria"}</code>. É o mesmo formato do arquivo <code>estado.json</code>.</p></div>
+<h3>5.2 Os códigos de resposta que o FilaZero usa</h3>
+<table class="t" style="--th:#1d4ed8"><tr><th>Código</th><th>Significa</th><th>Quando aparece no FilaZero</th></tr><tr><td>200</td><td>deu certo</td><td>qualquer leitura ou ação válida</td></tr><tr><td>201</td><td>criado</td><td>senha nova em <code>POST /api/senhas</code></td></tr><tr><td>400</td><td>pedido mal feito</td><td>tipo "vip"; abrir guichê sem nome</td></tr><tr><td>404</td><td>não existe</td><td>serviço, senha ou guichê inexistente; rota errada</td></tr><tr><td>409</td><td>conflito com o estado atual</td><td>chamar com fila vazia, guichê fechado ou ocupado; 4ª rechamada; fechar com senha em andamento</td></tr></table><div class="box rosa"><h4>🗣 Para falar</h4><p>"Usamos 409 para erro de regra de negócio: o pedido está bem formado, mas o estado não permite. Chamar com a fila vazia é um 409, não um 400."</p></div>
+<h3>5.3 CORS</h3>
+<p>O navegador, por segurança, não deixa uma página em <code>localhost:5200</code> chamar um servidor em <code>localhost:3200</code> a não ser que o servidor diga "pode". É o cabeçalho <code>Access-Control-Allow-Origin</code>. A API usa o pacote <code>cors</code> com tudo liberado (<code>app.use(cors())</code>), porque o front roda em outra porta e, na demonstração, em outros aparelhos.</p>
+<h3>5.4 Tempo real: polling, SSE ou WebSocket?</h3>
+<table class="t" style="--th:#0b7285"><tr><th>Técnica</th><th>Como funciona</th><th>Por que (não) usamos</th></tr><tr><td>Polling</td><td>a tela pergunta de tanto em tanto tempo ("mudou algo?")</td><td>simples, mas atrasa e gasta pedido à toa; ficou como reserva (a cada 5 s se o SSE cair)</td></tr><tr><td>SSE</td><td>a tela abre uma conexão e o servidor <b>empurra</b> eventos de texto por ela</td><td>é o que usamos: só o servidor precisa falar, o navegador reconecta sozinho e é só HTTP</td></tr><tr><td>WebSocket</td><td>canal de mão dupla</td><td>mais do que precisamos; nenhuma tela manda dado por ele</td></tr></table><p>O formato do SSE é texto puro, uma mensagem por bloco:</p><div class="term"><div class="rot">o que passa na conexão /api/eventos</div>event: senha_chamada
+data: {&quot;senha&quot;:{&quot;codigo&quot;:&quot;CP-007&quot;,...},&quot;guiche&quot;:{...},&quot;painel&quot;:{...}}
+
+: ping</div>
+<p>Ao conectar, a API manda um evento <code>estado</code> com o painel, os guichês e os serviços. Depois, a cada mudança, manda <code>senha_criada</code>, <code>senha_chamada</code>, <code>senha_iniciada</code>, <code>senha_finalizada</code>, <code>senha_ausente</code>, <code>guiche_alterado</code> ou <code>reset</code>, sempre com o painel atualizado junto. A linha <code>: ping</code> a cada 25 s é só para a conexão não ser derrubada por inatividade.</p>
+<div class="box azul"><h4>⌨ No código</h4><p>Servidor: <code>api/src/eventos.js</code> (<code>criarBarramento</code>: conectar, emitir, ping). Cliente: <code>web/src/api.js</code> (<code>conectarEventos</code> com <code>EventSource</code> e o polling de reserva).</p></div>
+<h3>5.5 O front: SPA, rota por hash, React, Vite</h3>
+<div class="termo" style="--c:#7c3aed"><h4>SPA (single page application)</h4><p>Uma única página HTML que troca o conteúdo por JavaScript. O FilaZero é uma SPA com seis "telas".</p></div>
+<div class="termo" style="--c:#7c3aed"><h4>Rota por hash</h4><p>A parte da URL depois do <code>#</code> (<code>#/guiche/g1</code>) escolhe a tela. O navegador não recarrega a página ao mudar o hash, e o servidor nem fica sabendo; por isso funciona em qualquer hospedagem estática. Fizemos à mão em <code>rota.js</code>, sem biblioteca: é só ouvir o evento <code>hashchange</code>.</p></div>
+<div class="termo" style="--c:#7c3aed"><h4>React: componente, estado, hook</h4><p>Um <b>componente</b> é uma função que devolve HTML (<code>Painel()</code>, <code>Guiche({ id })</code>). <b>Estado</b> é um dado que, quando muda, faz o componente desenhar de novo (<code>useState</code>). <b>Hook</b> é uma função que começa com <code>use</code> e dá superpoderes ao componente: <code>useEffect</code> roda algo quando a tela monta (abrir o SSE) e <code>useEstadoAoVivo()</code> é um hook nosso que entrega painel, guichês e serviços sempre atualizados.</p></div>
+<div class="termo" style="--c:#7c3aed"><h4>Vite</h4><p>A ferramenta que roda o front em desenvolvimento (<code>npm run dev</code>, porta 5200) e gera os arquivos finais (<code>npm run build</code> → pasta <code>dist/</code>).</p></div>
+<div class="termo" style="--c:#7c3aed"><h4>Node e Express</h4><p>Node roda JavaScript fora do navegador. Express é a biblioteca que transforma "quando chegar POST em /api/senhas, rode esta função" em três linhas.</p></div>
+<h3>5.6 As coisas de navegador que a demo usa</h3>
+<div class="termo" style="--c:#ea580c"><h4>Web Speech API</h4><p><code>speechSynthesis.speak(...)</code> faz o navegador falar. Só funciona depois de um clique do usuário na página (política dos navegadores contra som automático). Por isso o painel tem o botão <b>"Ativar som"</b>. A voz soletra o código: "C P, zero zero sete" (senão ela lê "cêpê-sete").</p></div>
+<div class="termo" style="--c:#ea580c"><h4>QR code</h4><p>A tela inicial gera um QR (pacote <code>qrcode</code>) com a URL <code>…/#/celular</code>. O celular lê, abre a tela e tira a senha.</p></div>
+<div class="termo" style="--c:#ea580c"><h4>localStorage</h4><p>Memória do navegador que sobrevive a recarregar a página. O celular guarda o id da senha (<code>filazero.senha</code>) e todo aparelho guarda o tema escolhido (<code>filazero.tema</code>).</p></div>
+<div class="termo" style="--c:#ea580c"><h4>navigator.vibrate</h4><p>Vibra o celular (só Android e só em alguns navegadores). O celular vibra uma vez quando a posição chega a 2 e outra quando a senha é chamada. Se o aparelho não suporta, nada acontece (<code>?.</code>).</p></div>
+<div class="box verm"><h4>⚠ Cuidado</h4><p>Sem clicar em "Ativar som" o painel não fala, e não aparece erro nenhum. É o primeiro item do checklist da apresentação.</p></div><h2 id="s6">6 Persistência: memória + arquivo JSON</h2>
+<p>Todo o estado do dia é <b>um objeto JavaScript</b> na memória da API: <code>{ dia, sequencias, servicos, senhas, guiches, chamadas, mediaServico }</code>. Cada rota mexe nele e chama <code>mudou(...)</code>, que faz duas coisas: pede para gravar e emite o evento SSE.</p>
+<p>Gravar é escrever o objeto inteiro em <code>api/data/estado.json</code>. Para não gravar dez vezes em dez cliques seguidos, existe um <b>debounce</b> de 200 ms: cada pedido de gravação cancela o anterior e agenda um novo; só o último de uma rajada grava de fato.</p>
+<div class="term"><div class="rot">api/src/estado.js</div>function salvar(estado) {
+  clearTimeout(temporizador);
+  temporizador = setTimeout(() =&gt; salvarAgora(estado), 200);
+  temporizador.unref?.();
+}</div>
+<p>Na subida, <code>carregarEstado</code> lê o arquivo. Três situações: arquivo não existe ou está corrompido → dia novo; o <code>dia</code> gravado é diferente de hoje → dia novo, mas <b>as médias aprendidas ficam</b>; mesmo dia → continua de onde parou (senhas, guichês abertos, histórico). O botão "Zerar o dia" do gestor (<code>POST /api/reset</code>) zera tudo, inclusive as médias, e fecha os guichês.</p>
+<h3>6.1 Por que não um banco de dados</h3>
+<p>Porque o escopo é um estabelecimento, um dia, poucas centenas de senhas. Um objeto na memória resolve, e o arquivo JSON dá a sobrevivência a uma queda do servidor. Sem banco, o sistema roda em qualquer máquina só com o Node instalado, sem instalar nem configurar nada. A limitação é clara e está no documento: dois estabelecimentos ou histórico de meses pedem um banco.</p>
+<div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>E se o servidor cair no meio do dia?</b></p><p>Ao subir de novo ele lê o estado.json e continua: as senhas aguardando, os guichês abertos e o histórico voltam. No máximo se perde a última alteração dos 200 ms anteriores à queda.</p></div><div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>E à meia-noite?</b></p><p>A troca de dia só é verificada na subida do servidor. Um servidor que fica ligado atravessando a meia-noite não zera sozinho; isso está listado como limitação. O gestor pode usar "Zerar o dia".</p></div><h2 id="s7">7 Testes</h2>
+<p>São <b>25 testes automatizados</b>, rodando com <code>npm test</code> em 0,6 s, sem instalar biblioteca de teste: usamos o <code>node:test</code> e o <code>node:assert</code> que já vêm no Node 20. Dois arquivos:</p>
+<ul>
+<li><code>test/fila.test.js</code> (11 testes): as <b>regras puras</b>. Chama <code>escolherProxima</code>, <code>atualizarMedia</code> etc. direto, sem servidor.</li>
+<li><code>test/api.test.js</code> (14 testes): as <b>rotas de verdade</b>. Sobe o Express numa porta efêmera e bate nele com <code>fetch</code>.</li>
+</ul>
+<h3>7.1 O truque do relógio injetado</h3>
+<p>Para testar "normal com 20 minutos passa na frente", ninguém espera 20 minutos. A função que diz "que horas são" é passada de fora (<code>criarApp({ estado, agora })</code>). No teste, <code>agora</code> é um relógio de mentira que a gente avança:</p>
+<div class="term"><div class="rot">api/test/api.test.js</div>// Relógio de mentira: os testes avançam o tempo em vez de esperar.
+function criarRelogio(inicio = &#x27;2026-11-30T09:00:00&#x27;) {
+  let t = new Date(inicio).getTime();
+  return { agora: () =&gt; new Date(t),
+           avancar: (min) =&gt; { t += min * 60000; } };
+}</div><div class="term"><div class="rot">trecho do teste &quot;prioritária recém-chegada passa na frente&quot;</div>await abrir(&#x27;g1&#x27;);
+await senha(&#x27;caixa&#x27;, &#x27;normal&#x27;);
+relogio.avancar(5);
+await senha(&#x27;caixa&#x27;, &#x27;prioritaria&#x27;);
+const r = await acao(&#x27;g1&#x27;, &#x27;chamar&#x27;);
+assert.equal(r.corpo.senha.codigo, &#x27;CP-001&#x27;);</div>
+<p><b>Porta efêmera</b>: <code>app.listen(0)</code> pede ao sistema qualquer porta livre, então os testes não brigam com a API que pode estar rodando na 3200. <b>mkdtemp</b>: o teste de persistência grava num diretório temporário criado na hora e apagado no fim, sem tocar no <code>data/estado.json</code> real.</p>
+<h3>7.2 O que cada grupo garante</h3>
+<table class="t" style="--th:#059669"><tr><th>Grupo</th><th class=num>Testes</th><th>Garante que</th></tr><tr><td>numeração e validação</td><td class=num>3</td><td>CN-001, CN-002, CP-001, AN-001; 404 para serviço inexistente, 400 para tipo inválido</td></tr><tr><td>prioridade com envelhecimento</td><td class=num>8</td><td>prioritária nova passa de normal com 5 min; normal com 20 passa de prioritária com 4; empate pela mais antiga; só serviços do guichê</td></tr><tr><td>quem pode chamar</td><td class=num>4</td><td>fila vazia 409; guichê fechado/ocupado 409; abrir sem nome 400</td></tr><tr><td>ciclo do guichê</td><td class=num>4</td><td>chamar→iniciar→finalizar libera o guichê e a média vai de 5 para 6,5; rechamar 3× ok e 4ª 409; ausente libera</td></tr><tr><td>posição e previsão</td><td class=num>2</td><td>posição conta quem tem pontuação maior; previsão cai pela metade com o 2º guichê</td></tr><tr><td>persistência e reset</td><td class=num>2</td><td>arquivo volta ao recarregar; dia diferente zera senhas e mantém médias; reset zera tudo; arquivo corrompido não derruba</td></tr><tr><td>relatório e alertas</td><td class=num>1</td><td>emitidas = finalizadas + ausentes + aguardando + no guichê; alerta acima de 20 min</td></tr><tr><td>SSE</td><td class=num>1</td><td>ao conectar recebe estado; ao criar senha recebe senha_criada</td></tr></table>
+<h3>7.3 O bug que os testes acharam</h3>
+<p>No teste da previsão, duas senhas criadas no mesmo milissegundo tinham o mesmo <code>criadaEm</code> e a mesma pontuação. A posição de cada uma saía errada (as duas achavam que estavam na frente). A correção foi desempatar pela <b>ordem de emissão</b> no vetor de senhas:</p>
+<div class="term"><div class="rot">api/src/fila.js, dentro de calcularPosicaoEPrevisao</div>const chegouAntes = (outra, ordem) =&gt;
+  outra.criadaEm &lt; senha.criadaEm ||
+  (outra.criadaEm === senha.criadaEm &amp;&amp; ordem &lt; minhaOrdem);</div><div class="box rosa"><h4>🗣 Para falar</h4><p>"Os testes acharam um bug que a gente nunca veria clicando: duas senhas no mesmo milissegundo. Na vida real isso não acontece, mas no teste, que cria senhas em sequência, acontece sempre."</p></div><div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>Qual a diferença de testar a regra pura e testar a rota?</b></p><p>A regra pura (fila.test.js) testa a matemática: dado um vetor de senhas e uma hora, qual sai. A rota (api.test.js) testa o caminho inteiro: JSON de entrada, validação, estado, código HTTP e evento SSE. Os dois juntos dão confiança de que a conta está certa e de que ela é chamada do jeito certo.</p></div><h2 id="s8">8 A simulação</h2>
+<p>Testes dizem que o código faz o que mandamos. Não dizem se a <b>regra é boa</b>. Para isso escrevemos <code>api/scripts/simular.js</code>: gera uma manhã de chegadas com números aleatórios de semente fixa (o resultado é sempre o mesmo) e passa <b>a mesma manhã</b> por quatro regras de chamada, com 3 guichês e atendimentos de 3 a 7 minutos. A regra do FilaZero usa a função <code>calcularPontuacao</code> de verdade, importada de <code>fila.js</code>.</p>
+<p>As quatro regras: ordem de chegada (FIFO); prioritária sempre primeiro; alternância de duas prioritárias para uma normal; envelhecimento. Dois cenários:</p>
+<h3>Cenário A: dia normal (104 senhas em 3 h, 35 prioritárias)</h3>
+<table class="t" style="--th:#1d4ed8"><tr><th>Regra</th><th class=num>Espera média normal</th><th class=num>Espera média prior.</th><th class=num>Pior espera normal</th><th class=num>Pior espera prior.</th></tr><tr><td>FIFO</td><td class=num>3,3</td><td class=num>3,3</td><td class=num>11,8</td><td class=num>10,4</td></tr><tr><td>Prioritária primeiro</td><td class=num>4,0</td><td class=num>1,5</td><td class=num>15,9</td><td class=num>5,8</td></tr><tr><td>Alternância 2:1</td><td class=num>3,9</td><td class=num>2,1</td><td class=num>13,7</td><td class=num>8,8</td></tr><tr><td><b>Envelhecimento</b></td><td class=num><b>4,0</b></td><td class=num><b>1,5</b></td><td class=num><b>15,9</b></td><td class=num><b>5,8</b></td></tr></table><h3>Cenário B: dia pesado (123 senhas em 3 h, 64 prioritárias; 3 guichês não dão conta)</h3><table class="t" style="--th:#dc2626"><tr><th>Regra</th><th class=num>Espera média normal</th><th class=num>Espera média prior.</th><th class=num>Pior espera normal</th><th class=num>Normais &gt; 20 min</th></tr><tr><td>FIFO</td><td class=num>9,5</td><td class=num>10,6</td><td class=num>25,1</td><td class=num>7%</td></tr><tr><td>Prioritária primeiro</td><td class=num>18,3</td><td class=num>2,0</td><td class=num><span class="no">42,2</span></td><td class=num>53%</td></tr><tr><td>Alternância 2:1</td><td class=num>16,0</td><td class=num>4,5</td><td class=num><span class="no">42,7</span></td><td class=num>44%</td></tr><tr><td><b>Envelhecimento</b></td><td class=num><b>15,1</b></td><td class=num><b>4,9</b></td><td class=num><span class="ok">30,0</span></td><td class=num>47%</td></tr></table>
+<h3>8.1 A leitura honesta</h3>
+<ul>
+<li><b>Em dia normal a regra quase não importa.</b> Ninguém espera 15 min, então o bônus decide sozinho e o envelhecimento se comporta igual a "prioritária primeiro" (as linhas são idênticas).</li>
+<li><b>Em dia pesado a regra só redistribui.</b> A espera média geral fica entre 9,8 e 10,1 min em todas: o trabalho total é o mesmo. O que muda é quem paga.</li>
+<li><b>Prioridade absoluta</b> dá 2 min para a prioritária, mas deixa uma normal 42 min na cadeira e 53% das normais acima de 20 min.</li>
+<li><b>Envelhecimento</b> mantém a prioritária em ~5 min (parecido com a alternância 2:1) e corta a pior espera normal de 42 para 30 min.</li>
+<li><b>Onde ele não ganha:</b> a prioritária espera mais do que na regra absoluta (4,9 contra 2,0) e a fração de normais acima de 20 min (47%) fica entre a alternância (44%) e a absoluta (53%). O FIFO tem o menor "pior caso", mas não cumpre a lei.</li>
+<li><b>Nenhuma regra resolve sobrecarga.</b> Se chega mais gente do que 3 guichês atendem, a fila cresce em qualquer regra. É para isso que existe o alerta do gestor: a resposta certa é abrir guichê, não trocar a regra.</li>
+</ul>
+<div class="box rosa"><h4>🗣 Para falar</h4><p>"A simulação nos surpreendeu. Esperávamos que o envelhecimento ganhasse em tudo. Ele segura a pior espera da fila comum e cobra pouco das prioritárias, mas num dia pesado nenhuma regra salva o lugar de abrir outro guichê."</p></div><div class="cmd">cd api &amp;&amp; node scripts/simular.js</div></section><section class="quebra" id="p2"><div class="parte p2"><span class="n">2</span><span class="k">Parte 2</span><h1>Como fizemos o trabalho</h1><p>As cinco etapas pedidas, as decisões e os motivos, e como os documentos saíram.</p></div><h2 id="s9">9 As cinco etapas e as decisões</h2><p>O professor pediu para não começar programando. A sequência foi: entender o problema → modelar → projetar o algoritmo → implementar e testar → fechar e apresentar. Cada etapa virou um documento:</p><table class="t" style="--th:#7c3aed"><tr><th>#</th><th>Entrega</th><th class=num>Peso</th><th class=num>Págs</th><th>O que tem</th></tr><tr><td>1</td><td>Definição do problema</td><td class=num>10%</td><td class=num>16</td><td>contexto, lei, objetivos, quadros de entradas e saídas, escopo, critérios de sucesso</td></tr><tr><td>2</td><td>Modelagem da solução</td><td class=num>20%</td><td class=num>21</td><td>decomposição em módulos, dados e tipos, regras com exemplos numéricos, estados, casos de erro, 3 diagramas</td></tr><tr><td>3</td><td>Projeto do algoritmo</td><td class=num>20%</td><td class=num>21</td><td>6 pseudocódigos em Portugol (VisuAlg), 4 fluxogramas ISO 5807, teste de mesa, plano de testes</td></tr><tr><td>4</td><td>Implementação e testes</td><td class=num>25%</td><td class=num>27</td><td>do pseudocódigo ao código, rotas, 20 cenários de teste, 25/25, sessão curl, problemas corrigidos</td></tr><tr><td>5</td><td>Solução final</td><td class=num>25%</td><td class=num>28</td><td>telas, roteiro de demo, algoritmo para leigo e programador, simulação, limitações, melhorias</td></tr><tr><td>5</td><td>Slides</td><td class=num>—</td><td class=num>13</td><td>apresentação com notas do apresentador em cada slide</td></tr></table>
+<h3>9.1 As decisões e os motivos</h3>
+<table class="t" style="--th:#7c3aed"><tr><th>Decisão</th><th>Por quê</th></tr><tr><td>API em Node/Express + front em React/Vite</td><td>duas peças separadas que o enunciado pedia (front e API); JavaScript dos dois lados; roda em qualquer máquina com Node</td></tr><tr><td>Estado em memória + arquivo JSON</td><td>escopo de um dia e um estabelecimento; zero instalação; limitação declarada</td></tr><tr><td>Bônus de 15 min (envelhecimento)</td><td>cumpre a lei sem travar a fila comum; é um parâmetro, não um número fixo no código</td></tr><tr><td>SSE em vez de WebSocket</td><td>só o servidor precisa falar; o navegador reconecta sozinho; é HTTP puro</td></tr><tr><td>Regras puras num módulo sem Express</td><td>testar sem subir servidor; relógio injetável</td></tr><tr><td>Dez temas em CSS</td><td>o mesmo sistema serve clínica, banco, lotérica; muda só variável CSS</td></tr><tr><td>Repositório público</td><td>o professor abre o código; o deploy gratuito lê de lá</td></tr></table>
+<h3>9.2 A especificação como fonte única</h3>
+<p>Antes de qualquer código escrevemos <code>docs/ESPECIFICACAO.md</code>: entidades, regras com fórmulas, rotas, telas, constantes e os 11 cenários de teste. Código, documentos e telas foram feitos a partir dela. Quando algo mudou (por exemplo, o painel separar "atual" de "histórico"), a mudança foi registrada na entrega 4 como decisão de implementação.</p>
+<h3>9.3 Estrutura de pastas</h3>
+<div class="term"><div class="rot">árvore do projeto</div>A3-FilaZero/
+  api/            servidor Express
+    src/          config, fila, app, eventos, estado, relatorio, servidor
+    test/         fila.test.js, api.test.js
+    scripts/      simular.js
+    data/         estado.json (gerado; fora do git)
+  web/            React + Vite
+    src/          api.js, rota.js, voz.js, temas.js, util.js
+    src/telas/    Inicio, Totem, Celular, Painel, Guiche, Gestor
+    src/componentes/  Cabecalho, SeletorTema, CartaoSenha, Botao
+  docs/           especificação, estilo, fluxogramas, capturas,
+                  geradores dos documentos e dos slides, este guia
+  entrega/        os 5 documentos (docx+pdf), slides, LEIA-ME
+  render.yaml, .github/workflows/pages.yml   (hospedagem gratuita)</div>
+<h3>9.4 Como os documentos saíram</h3>
+<p>Nenhum documento foi escrito no Word. Cada entrega é um script Node (<code>docs/gerar_entregas.js</code> + <code>docs/entregas/e1.js … e5.js</code>) que monta o DOCX no padrão ABNT (capa, folha de rosto, sumário com números de página certos em duas passadas, quadros, tabelas, figuras) e converte em PDF com o LibreOffice. Os fluxogramas são texto Graphviz (<code>docs/fluxogramas/*.dot</code>) renderizados em PNG com a simbologia ISO 5807 (terminal, entrada/saída, processo, decisão). Os slides saem de <code>docs/gerar_slides.js</code> com a biblioteca pptxgenjs. Vantagem: mudou um número, roda o script e tudo é regerado coerente.</p>
+<p>O texto segue um guia de estilo próprio (<code>docs/ESTILO.md</code>): frases curtas, números concretos no lugar de adjetivos, decisões na primeira pessoa do plural, limitações ditas de forma direta, nada de "é importante ressaltar".</p>
+<div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>Como dividiram o trabalho?</b></p><p>Pedro ficou com a especificação, a API e os testes; Israel com o front, as telas e as entregas de documento. As decisões de regra (bônus, média móvel, SSE) foram tomadas em conjunto, discutindo em cima do teste de mesa. Ajuste essa resposta para o que foi combinado entre vocês.</p></div></section><section class="quebra" id="p3"><div class="parte p3"><span class="n">3</span><span class="k">Parte 3</span><h1>O código, arquivo por arquivo</h1><p>Para cada arquivo: o que faz, um trecho real e o que responder se perguntarem.</p></div><h2 id="s10">10 A API (pasta api/src)</h2><figure><img src="img/modulos.png" style="width:105mm"><figcaption>Módulos do sistema (figura da entrega 2).</figcaption></figure><h3>10.1 config.js: as constantes</h3><p>Tudo o que é "número de decisão" está aqui, para ser achado e trocado num lugar só.</p><div class="term"><div class="rot">api/src/config.js (resumido)</div>// Render e outras hospedagens definem PORT; localmente fica 3200.
+export const PORTA = Number(process.env.PORT || process.env.PORTA) || 3200;
+export const BONUS_PRIORIDADE_MIN = 15;   // prioritária &quot;chegou 15 min antes&quot;
+export const LIMITE_ESPERA_MIN = 20;      // acima disso o gestor recebe alerta
+export const ALFA = 0.3;                  // peso do atendimento mais recente
+export const MAX_CHAMADAS = 3;
+export const SERVICOS_PADRAO = [
+  { id: &#x27;caixa&#x27;, nome: &#x27;Caixa&#x27;, letra: &#x27;C&#x27;, tempoMedioMin: 5 },
+  { id: &#x27;atendimento&#x27;, nome: &#x27;Atendimento&#x27;, letra: &#x27;A&#x27;, tempoMedioMin: 8 },
+  { id: &#x27;informacoes&#x27;, nome: &#x27;Informações&#x27;, letra: &#x27;I&#x27;, tempoMedioMin: 3 },
+];</div><p>Os guichês padrão: g1 e g2 atendem Caixa; g3 atende Atendimento e Informações; g4 atende tudo.</p><div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>Como mudo o bônus?</b></p><p>Troco o 15 em config.js e reinicio a API. Nada mais depende do número.</p></div><h3>10.2 fila.js: as regras puras</h3><p>Não importa Express nem arquivo. Recebe senhas, guichê e uma data; devolve decisões. É o arquivo que o teste de mesa descreve.</p><div class="term"><div class="rot">api/src/fila.js</div>// Maior pontuação primeiro; no empate, quem chegou antes.
+export function ordenarFila(senhas, agora) {
+  return senhas
+    .map((senha) =&gt; ({ senha, pontuacao: calcularPontuacao(senha, agora) }))
+    .sort((a, b) =&gt; b.pontuacao - a.pontuacao
+                 || a.senha.criadaEm.localeCompare(b.senha.criadaEm));
+}
+
+export function candidatasDoGuiche(senhas, guiche) {
+  return senhas.filter((s) =&gt; s.status === &#x27;aguardando&#x27;
+                           &amp;&amp; guiche.servicos.includes(s.servicoId));
+}
+
+export function escolherProxima(senhas, guiche, agora) {
+  const fila = ordenarFila(candidatasDoGuiche(senhas, guiche), agora);
+  return fila.length ? fila[0].senha : null;
+}</div>
+<p>Leia de baixo para cima: <code>escolherProxima</code> filtra as candidatas (aguardando e de um serviço que o guichê atende), ordena por pontuação e pega a primeira. O <code>||</code> no <code>sort</code> é o desempate: se a diferença de pontuação é 0, compara o horário de criação.</p>
+<p>O pseudocódigo da entrega 3 faz uma varredura guardando "a melhor até agora"; aqui ordenamos a lista, porque a rota <code>/fila</code> precisa da lista inteira ordenada para mostrar no guichê. Mesmo resultado, O(n log n) em vez de O(n); com dezenas de senhas é indiferente.</p>
+<div class="term"><div class="rot">api/src/fila.js</div>export function proximoCodigo(estado, servico, tipo) {
+  const chave = `${servico.id}:${tipo}`;
+  const n = (estado.sequencias[chave] ?? 0) + 1;
+  estado.sequencias[chave] = n;
+  const letraTipo = tipo === &#x27;prioritaria&#x27; ? &#x27;P&#x27; : &#x27;N&#x27;;
+  return `${servico.letra}${letraTipo}-${String(n).padStart(3, &#x27;0&#x27;)}`;
+}</div><p>Uma sequência por serviço+tipo (<code>"caixa:normal"</code>, <code>"caixa:prioritaria"</code>), então CN e CP contam separados: CN-001, CN-002, CP-001.</p><div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>Qual a complexidade de chamar a próxima?</b></p><p>Filtrar é O(n) e ordenar é O(n log n) no número de senhas aguardando. Com algumas dezenas é instantâneo. Um heap daria O(log n) por chamada, mas a pontuação muda com o tempo, então o heap teria que ser refeito de qualquer forma.</p></div><h3>10.3 app.js: as rotas</h3><p>É o único arquivo que conhece o Express. Cria o app com estado e relógio injetáveis, define as rotas e, a cada mudança, grava e emite o evento.</p><div class="term"><div class="rot">api/src/app.js</div>export function criarApp({ estado, agora = () =&gt; new Date(),
+                           aoSalvar = () =&gt; {} }) {
+  const app = express();
+  const barramento = criarBarramento();
+  app.use(cors());
+  app.use(express.json());
+  ...
+  function mudou(evento, dados) {
+    aoSalvar(estado);
+    barramento.emitir(evento, { ...dados, painel: visaoPainel() });
+  }</div><p>As sete ações de guichê têm a mesma forma, então existe um ajudante <code>acaoDeGuiche(rota, executar)</code>: acha o guichê (404 se não existe), roda a função e traduz <code>{ erro: [409, "fila vazia"] }</code> em resposta HTTP. A rota de chamar fica assim:</p><div class="term"><div class="rot">api/src/app.js</div>acaoDeGuiche(&#x27;chamar&#x27;, (guiche) =&gt; {
+  if (guiche.status === &#x27;fechado&#x27;)
+    return { erro: [409, &#x27;guichê fechado; abra antes de chamar&#x27;] };
+  if (guiche.status !== &#x27;livre&#x27;)
+    return { erro: [409, &#x27;o guichê já está com uma senha; ...&#x27;] };
+  const senha = escolherProxima(estado.senhas, guiche, agora());
+  if (!senha) return { erro: [409, &#x27;fila vazia&#x27;] };
+
+  senha.status = &#x27;chamada&#x27;;
+  senha.chamadaEm = agora().toISOString();
+  senha.guicheId = guiche.id;
+  senha.chamadas = 1;
+  guiche.status = &#x27;chamando&#x27;;
+  guiche.senhaAtualId = senha.id;
+  registrarChamada(senha, guiche);
+  mudou(&#x27;senha_chamada&#x27;, { senha: visaoSenha(senha),
+                           guiche: visaoGuiche(guiche) });
+  return { corpo: { guiche: visaoGuiche(guiche),
+                    senha: visaoSenha(senha) } };
+});</div><table class="t" style="--th:#059669"><tr><th>Método</th><th>Rota</th><th>Faz</th></tr><tr><td>GET</td><td>/api/saude</td><td>ok, versão, dia</td></tr><tr><td>GET</td><td>/api/servicos</td><td>serviços com aguardando, média e guichês abertos</td></tr><tr><td>GET</td><td>/api/guiches</td><td>guichês com a senha atual</td></tr><tr><td>POST</td><td>/api/guiches/:id/abrir</td><td>abre com { atendente }</td></tr><tr><td>POST</td><td>/api/guiches/:id/chamar | rechamar | iniciar | finalizar | ausente | fechar</td><td>as ações do ciclo</td></tr><tr><td>GET</td><td>/api/guiches/:id/fila</td><td>quem esse guichê pode chamar, já ordenado, com pontuação</td></tr><tr><td>POST</td><td>/api/senhas</td><td>cria { servicoId, tipo, origem } → 201 com posição e previsão</td></tr><tr><td>GET</td><td>/api/senhas/:id</td><td>a senha com posição, previsão, guichê</td></tr><tr><td>GET</td><td>/api/painel</td><td>chamada atual, histórico, aguardando por serviço</td></tr><tr><td>GET</td><td>/api/relatorio</td><td>totais, por serviço, por guichê, por tipo, alertas</td></tr><tr><td>GET</td><td>/api/eventos</td><td>SSE</td></tr><tr><td>POST</td><td>/api/reset</td><td>zera o dia</td></tr></table><div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>Por que o relógio é injetado?</b></p><p>Para o teste controlar o tempo. Em produção <code>agora</code> é <code>() => new Date()</code>; no teste é um relógio de mentira que avança 20 minutos numa linha.</p></div><h3>10.4 eventos.js: o SSE</h3><div class="term"><div class="rot">api/src/eventos.js</div>function conectar(req, res, estadoInicial) {
+  res.writeHead(200, {
+    &#x27;Content-Type&#x27;: &#x27;text/event-stream; charset=utf-8&#x27;,
+    &#x27;Cache-Control&#x27;: &#x27;no-cache&#x27;,
+    Connection: &#x27;keep-alive&#x27;,
+    &#x27;Access-Control-Allow-Origin&#x27;: &#x27;*&#x27;,
+  });
+  res.write(`event: estado\ndata: ${JSON.stringify(estadoInicial)}\n\n`);
+  clientes.add(res);
+  req.on(&#x27;close&#x27;, () =&gt; clientes.delete(res));
+}
+function emitir(nome, dados) {
+  const mensagem = `event: ${nome}\ndata: ${JSON.stringify(dados)}\n\n`;
+  for (const res of clientes) res.write(mensagem);
+}</div><p>Um <code>Set</code> de conexões abertas. Conectar = responder 200 com o tipo <code>text/event-stream</code> e nunca fechar a resposta. Emitir = escrever a mesma mensagem em todas. Quando o navegador fecha a aba, o evento <code>close</code> tira a conexão do conjunto. O ping de 25 s mantém a conexão viva.</p><h3>10.5 estado.js, relatorio.js e servidor.js</h3>
+<p><b>estado.js</b>: <code>criarEstadoInicial(dia)</code> monta o objeto do dia com os serviços e guichês padrão; <code>carregarEstado(arquivo)</code> lê o JSON e decide entre continuar, virar o dia ou começar limpo; <code>resetarEstado</code>; <code>criarPersistencia(arquivo)</code> devolve o <code>salvar</code> com debounce (seção 6).</p>
+<p><b>relatorio.js</b>: as contas do gestor. Espera média = média de (chamadaEm − criadaEm) das chamadas; atendimento médio = média de (fimEm − inicioEm) das finalizadas; e o alerta:</p>
+<div class="term"><div class="rot">api/src/relatorio.js</div>const alertas = porServico
+  .filter((p) =&gt; p.maiorEsperaAtualMin &gt; LIMITE_ESPERA_MIN)
+  .map((p) =&gt; ({ servicoId: p.servicoId, servicoNome: p.nome,
+                 esperandoHa: p.maiorEsperaAtualMin,
+                 sugestao: `Abra outro guichê para ${p.nome}` }));</div>
+<p><b>servidor.js</b>: 20 linhas. Carrega o estado do arquivo, cria a persistência, cria o app com <code>aoSalvar: persistencia.salvar</code>, ouve na porta e, ao receber Ctrl+C (SIGINT), grava o estado na hora antes de sair.</p>
+<div class="box roxo"><h4>❓ Se perguntarem</h4><p><b>Por que o relatório conta "chamada" como em atendimento?</b></p><p>Para a identidade fechar sempre: emitidas = finalizadas + ausentes + aguardando + no guichê. Uma senha chamada já saiu da fila e ainda não terminou; ela está no guichê.</p></div><h2 id="s11">11 O front (pasta web/src)</h2><h3>11.1 api.js: falar com a API e ouvir o SSE</h3><div class="term"><div class="rot">web/src/api.js</div>// Sem variável de ambiente, a API é procurada no mesmo endereço
+// do front, porta 3200. É isso que faz o celular na mesma rede
+// Wi-Fi achar a API pelo IP do notebook.
+export const BASE = import.meta.env.VITE_API_URL
+  || `http://${location.hostname}:3200`;</div><p>Essa linha é a que importa para rodar no celular e para o deploy: local, o front em <code>192.168.15.22:5200</code> procura a API em <code>192.168.15.22:3200</code>; na internet, <code>VITE_API_URL</code> aponta para o Render.</p><div class="term"><div class="rot">web/src/api.js</div>export function conectarEventos({ aoConectar, aoEvento, aoPerderConexao }) {
+  let polling = null;
+  const fonte = new EventSource(`${BASE}/api/eventos`);
+  fonte.addEventListener(&#x27;estado&#x27;, (ev) =&gt; {
+    pararPolling();
+    aoConectar?.(JSON.parse(ev.data));
+  });
+  for (const nome of EVENTOS) {
+    fonte.addEventListener(nome, (ev) =&gt; aoEvento?.(nome, JSON.parse(ev.data)));
+  }
+  fonte.onerror = () =&gt; {
+    if (polling) return;
+    aoPerderConexao?.();
+    polling = setInterval(() =&gt; aoPerderConexao?.(), 5000);
+  };
+  return () =&gt; { pararPolling(); fonte.close(); };
+}</div><p><code>EventSource</code> é o objeto do navegador que fala SSE e <b>reconecta sozinho</b>. Enquanto está caído, <code>onerror</code> liga o polling de 5 s; quando o evento <code>estado</code> chega de novo, o polling é desligado. O hook <code>useEstadoAoVivo()</code> embrulha isso e entrega <code>{ painel, guiches, servicos, conectado, ultimoEvento }</code> para qualquer tela.</p><h3>11.2 rota.js: a tela pelo hash</h3><div class="term"><div class="rot">web/src/rota.js</div>function lerHash() {
+  const caminho = location.hash.replace(/^#/, &#x27;&#x27;) || &#x27;/&#x27;;
+  const partes = caminho.split(&#x27;/&#x27;).filter(Boolean);
+  return { caminho, tela: partes[0] || &#x27;inicio&#x27;, parametro: partes[1] || null };
+}
+export function useRotaHash() {
+  const [rota, setRota] = useState(lerHash);
+  useEffect(() =&gt; {
+    const aoMudar = () =&gt; setRota(lerHash());
+    window.addEventListener(&#x27;hashchange&#x27;, aoMudar);
+    return () =&gt; window.removeEventListener(&#x27;hashchange&#x27;, aoMudar);
+  }, []);
+  return rota;
+}</div><p><code>#/guiche/g1</code> vira <code>{ tela: "guiche", parametro: "g1" }</code>. O <code>App.jsx</code> escolhe o componente pela <code>tela</code>.</p><h3>11.3 voz.js: bipe e soletrar</h3><div class="term"><div class="rot">web/src/voz.js</div>// &quot;CP-007&quot; vira &quot;C P, zero zero sete&quot; para a voz não ler como palavra.
+function soletrar(codigo) {
+  const [letras = &#x27;&#x27;, numero = &#x27;&#x27;] = codigo.split(&#x27;-&#x27;);
+  const l = letras.split(&#x27;&#x27;).join(&#x27; &#x27;);
+  const n = numero.split(&#x27;&#x27;).map((d) =&gt; DIGITOS[Number(d)] ?? d).join(&#x27; &#x27;);
+  return `${l}, ${n}`;
+}
+export function falarChamada(codigo, guicheNome) {
+  if (!somLigado || !window.speechSynthesis) return;
+  bipe();
+  setTimeout(() =&gt; {
+    const fala = new SpeechSynthesisUtterance(
+      `Senha ${soletrar(codigo)}, ${guicheNome}`);
+    fala.lang = &#x27;pt-BR&#x27;;
+    ...
+    speechSynthesis.speak(fala);
+  }, 250);
+}</div><p>O bipe é um oscilador de 880 Hz por 150 ms (WebAudio), tocado 250 ms antes da fala para chamar atenção. <code>ativarSom()</code> cria o <code>AudioContext</code> dentro do clique do botão, que é o que o navegador exige.</p><h3>11.4 As seis telas</h3><table class="t" style="--th:#059669"><tr><th>Tela (rota)</th><th>Lê</th><th>Escreve</th><th>Detalhe</th></tr><tr><td>Início (#/)</td><td>nada</td><td>nada</td><td>atalhos e o QR code com a URL de #/celular</td></tr><tr><td>Totem (#/totem)</td><td>serviços</td><td>POST /senhas (origem totem)</td><td>3 passos: serviço → tipo → senha gigante por 6 s</td></tr><tr><td>Celular (#/celular)</td><td>GET /senhas/:id + SSE</td><td>POST /senhas (origem celular)</td><td>guarda o id em localStorage; vibra em posição ≤ 2 e na chamada; ?senha=id abre direto</td></tr><tr><td>Painel (#/painel)</td><td>painel + SSE</td><td>nada</td><td>pisca e fala em senha_chamada; botão Ativar som</td></tr><tr><td>Guichê (#/guiche/g1)</td><td>guichês + /fila + SSE</td><td>as ações POST</td><td>botões conforme o estado; cronômetro; fila com pontuação; recarrega a fila a cada 30 s porque a pontuação envelhece sem evento</td></tr><tr><td>Gestor (#/gestor)</td><td>/relatorio a cada 10 s + SSE</td><td>abrir/fechar, reset</td><td>alertas no topo; "Zerar o dia" em duas etapas</td></tr></table>
+<h3>11.5 Temas</h3>
+<p>Dez temas são dez blocos de variáveis CSS (<code>--bg</code>, <code>--fg</code>, <code>--accent</code>, <code>--display</code>, <code>--radius</code>…) em <code>temas.css</code>, ligados por <code>html[data-tema="banco"]</code>. Trocar tema é trocar um atributo; nenhum componente sabe que tema está ativo. A escolha fica em <code>localStorage</code> e <code>?tema=led</code> na URL força um tema (serve para a demo e para as capturas).</p>
+<div class="box rosa"><h4>🗣 Para falar</h4><p>"Os temas são só CSS: dez conjuntos de variáveis. O código das telas é um só. É assim que o mesmo sistema vira clínica, banco ou lotérica."</p></div><h2 id="s12">12 Conceito → onde está no código</h2><table class="t mapa" style="--th:#16324f"><tr><th>Conceito</th><th>Arquivo e função</th></tr><tr><td>pontuação com envelhecimento</td><td><b>api/src/fila.js → calcularPontuacao</b></td></tr><tr><td>escolha da próxima (sem inanição)</td><td><b>api/src/fila.js → ordenarFila, escolherProxima</b></td></tr><tr><td>bônus de 15 min, limite de 20, α = 0,3</td><td><b>api/src/config.js</b></td></tr><tr><td>posição e previsão de espera</td><td><b>api/src/fila.js → calcularPosicaoEPrevisao</b></td></tr><tr><td>média móvel exponencial</td><td><b>api/src/fila.js → atualizarMedia; usada em app.js (finalizar)</b></td></tr><tr><td>numeração CN-001 / CP-001</td><td><b>api/src/fila.js → proximoCodigo</b></td></tr><tr><td>ciclo de estados e erros 409</td><td><b>api/src/app.js → acaoDeGuiche(...)</b></td></tr><tr><td>tempo real (SSE) no servidor</td><td><b>api/src/eventos.js → criarBarramento</b></td></tr><tr><td>tempo real no navegador + polling de reserva</td><td><b>web/src/api.js → conectarEventos, useEstadoAoVivo</b></td></tr><tr><td>persistência, debounce, virada de dia</td><td><b>api/src/estado.js → criarPersistencia, carregarEstado</b></td></tr><tr><td>relatório e alerta do gestor</td><td><b>api/src/relatorio.js → montarRelatorio</b></td></tr><tr><td>validação de entrada (400/404)</td><td><b>api/src/app.js → POST /api/senhas, abrir</b></td></tr><tr><td>teste de mesa automatizado (20 > 19)</td><td><b>api/test/fila.test.js e api.test.js</b></td></tr><tr><td>relógio injetado</td><td><b>api/test/api.test.js → criarRelogio; app.js → criarApp({ agora })</b></td></tr><tr><td>voz e bipe</td><td><b>web/src/voz.js → falarChamada, soletrar</b></td></tr><tr><td>rotas por hash</td><td><b>web/src/rota.js → useRotaHash</b></td></tr><tr><td>temas</td><td><b>web/src/temas.js, temas.css, index.html (?tema=)</b></td></tr><tr><td>QR code</td><td><b>web/src/telas/Inicio.jsx (pacote qrcode)</b></td></tr><tr><td>simulação das quatro regras</td><td><b>api/scripts/simular.js</b></td></tr></table></section><section class="quebra" id="p4"><div class="parte p4"><span class="n">4</span><span class="k">Parte 4</span><h1>Como rodar e como subir</h1><p>No notebook, no celular da mesma rede e na internet de graça.</p></div><h2 id="s13">13 Rodar no notebook e no celular</h2><p>Precisa do Node 20 ou mais novo. Dois terminais:</p><div class="cmd">cd ~/Downloads/A3-FilaZero/api &amp;&amp; npm install &amp;&amp; npm start</div><div class="cmd">cd ~/Downloads/A3-FilaZero/web &amp;&amp; npm install &amp;&amp; npm run dev -- --host</div>
+<p>A API responde em <code>http://localhost:3200/api/saude</code> e o front em <code>http://localhost:5200</code>. O <code>--host</code> faz o Vite aceitar conexões de outros aparelhos da rede. Para saber o IP do notebook:</p>
+<div class="cmd">hostname -I</div>
+<p>O celular precisa estar <b>no mesmo Wi-Fi</b> e abrir <code>http://&lt;IP&gt;:5200</code> (ou ler o QR da tela inicial, que já traz esse endereço; abra o sistema no notebook pelo IP, não por localhost, para o QR sair com o IP). O front no celular procura a API no mesmo IP, porta 3200. Testes e simulação:</p>
+<div class="cmd">cd api &amp;&amp; npm test            # 25 testes
+cd api &amp;&amp; node scripts/simular.js</div><div class="box amarelo"><h4>Plano B: o Wi-Fi da faculdade isola os aparelhos</h4><p>Muitas redes de universidade bloqueiam um aparelho de enxergar o outro ("isolamento de cliente"). Aí o celular não acha o notebook. Solução: ligue o <b>roteador/hotspot do seu celular</b> e conecte o notebook nele. O celular que cria a rede enxerga todo mundo. Rode <code>hostname -I</code> de novo (o IP muda) e recarregue a tela inicial para o QR atualizar. Teste isso em casa antes.</p></div><div class="box amarelo"><h4>Plano C: sem celular</h4><p>Abra <code>#/celular</code> numa janela separada do próprio notebook (ou no modo de dispositivo móvel do Chrome, F12 → ícone de celular). Perde a vibração, mas mostra tudo o mais. Plano D: as capturas de tela em <code>docs/capturas/</code>.</p></div><div class="box verm"><h4>⚠ Cuidado</h4><p>Para derrubar os servidores: <code>Ctrl+C</code> em cada terminal (a API grava o estado antes de sair). Se ficarem rodando de uma sessão anterior: <code>pkill -f "node src/servidor.js"; pkill -f vite</code>.</p></div><h2 id="s14">14 Subir na internet de graça</h2>
+<p>Por que subir: com o sistema na internet, o celular acessa por 4G e o problema do Wi-Fi some. E dá para mostrar para quem não está na sala. O repositório já vem preparado com dois arquivos: <code>render.yaml</code> (API) e <code>.github/workflows/pages.yml</code> (front). Recomendação: <b>API no Render + front no GitHub Pages</b>, os dois gratuitos e os dois com login pelo GitHub, que você já tem.</p>
+<h3>14.1 API no Render (plano free)</h3>
+<div class="term"><div class="rot">render.yaml (o &quot;Blueprint&quot;)</div>services:
+  - type: web
+    name: filazero-api
+    runtime: node
+    rootDir: api
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/saude</div><div class="passo" style="--c:#ea580c"><span class="bol">1</span><h4>Crie a conta</h4><p>Em <b>render.com</b>, "Get started" → entrar com o GitHub. Autorize o acesso ao repositório <code>filazero</code>.</p></div><div class="passo" style="--c:#ea580c"><span class="bol">2</span><h4>New → Blueprint</h4><p>No painel, botão <b>New</b> → <b>Blueprint</b>. Escolha o repositório <code>PedroAugustokkkk/filazero</code>. Ele lê o <code>render.yaml</code> e mostra o serviço <code>filazero-api</code>. Confirme (<b>Apply</b>).</p></div><div class="passo" style="--c:#ea580c"><span class="bol">3</span><h4>Espere o deploy</h4><p>Uns 2 a 4 minutos: ele roda <code>npm install</code> e <code>npm start</code>. O log aparece na tela. O Render define a porta na variável <code>PORT</code> e a API já lê essa variável (<code>config.js</code>), então não precisa configurar nada em <b>Environment</b>. Quando aparecer <i>Live</i>, abra a URL com <code>/api/saude</code> no fim.</p></div><div class="passo" style="--c:#ea580c"><span class="bol">4</span><h4>Copie a URL</h4><p>Algo como <code>https://filazero-api-xxxx.onrender.com</code>. Abra <code>/api/saude</code> nela: tem que responder <code>{"ok":true,...}</code>.</p></div><div class="box verm"><h4>⚠ Cuidado</h4><p>No plano gratuito o serviço <b>dorme após 15 minutos sem uso</b> e leva cerca de um minuto para acordar no primeiro pedido. Abra a URL uns 3 minutos antes de apresentar. Se quiser que nunca durma: cadastre um ping gratuito em <b>cron-job.org</b> batendo em <code>/api/saude</code> a cada 10 minutos (o mês tem 744 h e o plano dá 750 h de serviço ligado). O disco é apagado a cada deploy ou reinício: o <code>estado.json</code> zera, o que para a demo é até bom.</p></div><h3>14.2 Front no GitHub Pages</h3><div class="term"><div class="rot">.github/workflows/pages.yml (trecho)</div>- run: npm run build
+  env:
+    VITE_BASE: /filazero/
+    VITE_API_URL: ${{ vars.VITE_API_URL }}
+- uses: actions/upload-pages-artifact@v3
+  with:
+    path: web/dist</div><div class="passo" style="--c:#7c3aed"><span class="bol">1</span><h4>Ligue o Pages</h4><p>No repositório: <b>Settings → Pages → Build and deployment → Source: GitHub Actions</b>.</p></div><div class="passo" style="--c:#7c3aed"><span class="bol">2</span><h4>Diga onde está a API</h4><p><b>Settings → Secrets and variables → Actions → aba Variables → New repository variable</b>: nome <code>VITE_API_URL</code>, valor a URL do Render (sem barra no fim).</p></div><div class="passo" style="--c:#7c3aed"><span class="bol">3</span><h4>Rode a publicação</h4><p>Aba <b>Actions → "Publicar front no GitHub Pages" → Run workflow</b>. Ela instala, faz o build com as duas variáveis e publica a pasta <code>dist</code>. Daí em diante todo push na <code>main</code> publica de novo.</p></div><div class="passo" style="--c:#7c3aed"><span class="bol">4</span><h4>Abra</h4><p><code>https://pedroaugustokkkk.github.io/filazero/</code>. A tela inicial já mostra o QR com esse endereço; o celular lê e funciona por 4G.</p></div>
+<p>Como funciona: <code>VITE_BASE=/filazero/</code> entra em <code>vite.config.js</code> (<code>base</code>), porque no Pages o site fica numa subpasta com o nome do repositório. <code>VITE_API_URL</code> entra em <code>api.js</code> na hora do build (<code>import.meta.env</code>): o JavaScript final já sai com a URL do Render escrita nele. Por isso, se a URL do Render mudar, é preciso trocar a variável e rodar a action de novo.</p>
+<h3>14.3 Domínio</h3>
+<table class="t" style="--th:#ea580c"><tr><th>Opção</th><th>Custo</th><th>Como</th><th>Vale?</th></tr><tr><td>github.io + onrender.com</td><td>grátis</td><td>já vem; nada a fazer</td><td>sim, para a apresentação</td></tr><tr><td>is-a.dev (filazero.is-a.dev)</td><td>grátis</td><td>pull request num repositório do GitHub com um JSON; aprovação leva dias</td><td>só se sobrar tempo</td></tr><tr><td>DuckDNS (filazero.duckdns.org)</td><td>grátis</td><td>subdomínio que aponta para um IP; serve para VPS, não para Pages</td><td>só com VPS</td></tr><tr><td>Registro.br (.com.br)</td><td>~R$ 40/ano</td><td>registra, cria um CNAME <code>www</code> → <code>pedroaugustokkkk.github.io</code> e outro <code>api</code> → o host do Render; nos dois painéis adiciona o domínio e o HTTPS sai sozinho</td><td>se quiser deixar bonito</td></tr></table>
+<h3>14.4 A alternativa "VPS de verdade": Oracle Cloud Always Free</h3>
+<p>A Oracle dá uma máquina Linux grátis para sempre (ARM, até 4 núcleos e 24 GB), mas pede cartão no cadastro e às vezes recusa a conta. Se conseguir, é um servidor normal: não dorme, o arquivo persiste e você controla tudo. O roteiro, numa Ubuntu nova:</p>
+<div class="term"><div class="rot">no VPS (uma linha por vez)</div>sudo apt update &amp;&amp; sudo apt install -y nginx git
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+git clone https://github.com/PedroAugustokkkk/filazero.git
+cd filazero/api &amp;&amp; npm install
+sudo npm i -g pm2 &amp;&amp; pm2 start src/servidor.js --name filazero-api
+pm2 save &amp;&amp; pm2 startup           # API volta sozinha ao reiniciar
+cd ../web &amp;&amp; npm install
+VITE_API_URL=https://filazero.duckdns.org npm run build
+sudo cp -r dist/* /var/www/html/  # nginx serve o front na raiz</div><div class="term"><div class="rot">/etc/nginx/sites-available/default (trecho)</div>server {
+  server_name filazero.duckdns.org;
+  root /var/www/html;
+  location /api/ {
+    proxy_pass http://127.0.0.1:3200;
+    proxy_buffering off;          # obrigatório para o SSE passar
+    proxy_set_header Connection &#x27;&#x27;;
+    proxy_http_version 1.1;
+  }
+}</div><p>Depois: DuckDNS apontando para o IP da máquina, <code>sudo certbot --nginx</code> para o HTTPS, e liberar as portas 80/443 no painel da Oracle. Com o front e a API no mesmo domínio, <code>VITE_API_URL</code> é o próprio domínio e o nginx repassa <code>/api/</code> para a porta 3200.</p><div class="box verde"><h4>Recomendação</h4><p>Para hoje: Render + GitHub Pages (meia hora, sem cartão). Domínio próprio e VPS só se sobrar tempo; não mudam nada na nota.</p></div></section><section class="quebra" id="p5"><div class="parte p5"><span class="n">5</span><span class="k">Parte 5</span><h1>Modelo de apresentação</h1><p>Nove minutos, dois apresentadores, o notebook e um celular. O que dizer e o que clicar.</p></div><h2 id="s15">15 Roteiro, checklist e plano B</h2><p>A regra do roteiro: <b>falar pouco, mostrar muito</b>. O professor já tem os documentos; o que ele não tem é o sistema na mão. Quem fala está marcado como P (Pedro) e I (Israel); troque à vontade.</p><div class="slot" style="--c:#ca8a04"><span class="tempo">0:00</span><span class="quem">P</span>Boa noite. Somos a Equipe 10, tema sistema de atendimento e senhas. Demos o nome de FilaZero porque a ideia é tirar a pessoa da fila física: a senha fica no celular e ela só volta quando estiver perto de ser chamada.<span class="clique">Slide 1 (capa) no projetor.</span></div><div class="slot" style="--c:#ca8a04"><span class="tempo">0:40</span><span class="quem">P</span>O problema: senha de papel, painel mudo, ninguém sabe quanto vai esperar. E a lei manda atender prioritário antes, mas "prioritário sempre primeiro" trava a fila comum em dia cheio. Quem gerencia não enxerga nada disso.<span class="clique">Slide 2.</span></div><div class="slot" style="--c:#ca8a04"><span class="tempo">1:30</span><span class="quem">I</span>A regra que escolhemos: cada senha tem uma pontuação, que é o tempo de espera mais 15 minutos se for prioritária. O guichê chama a maior. Prioritária passa na frente, mas uma normal com 20 minutos passa de uma prioritária com 4: vinte contra dezenove. É o envelhecimento dos escalonadores de sistema operacional, só que com gente.<span class="clique">Slide 5 (algoritmo). Apontar o 20 > 19.</span></div><div class="slot demo" style="--c:#059669"><span class="tempo">2:30</span><span class="quem">I</span>Agora o sistema. Este é o painel que fica na TV da sala.<span class="clique">Abrir #/painel em tela cheia (F11). Clicar em "Ativar som".</span></div><div class="slot demo" style="--c:#059669"><span class="tempo">2:50</span><span class="quem">P</span>Eu sou o atendente do guichê 1. Abro com meu nome.<span class="clique">Em outra janela, #/guiche/g1 → digitar o nome → Abrir guichê.</span></div><div class="slot demo" style="--c:#059669"><span class="tempo">3:10</span><span class="quem">P</span>Chegou um cliente comum. Ele tira a senha no totem: Caixa, Normal.<span class="clique">#/totem → Caixa → Normal. Mostrar a senha gigante com posição e previsão.</span></div><div class="slot demo" style="--c:#059669"><span class="tempo">3:40</span><span class="quem">I</span>Chegou uma gestante. Ela não precisa do totem: lê o QR da entrada com o celular e tira uma senha prioritária. Olha: posição 1, previsão 5 minutos.<span class="clique">Celular: ler o QR da tela inicial (ou abrir o endereço) → Caixa → Prioritária → Pegar minha senha. Mostrar a tela do celular para a sala.</span></div><div class="slot demo" style="--c:#059669"><span class="tempo">4:20</span><span class="quem">P</span>O guichê 1 está livre. Chamar próxima.<span class="clique">Guichê → "Chamar próxima". O painel pisca e FALA "Senha C P zero zero um, guichê 1". O celular vibra e muda para "Vá ao Guichê 1".</span></div><div class="slot demo" style="--c:#059669"><span class="tempo">4:50</span><span class="quem">I</span>A prioritária passou na frente do cliente comum porque ele estava esperando há menos de 15 minutos. Vejam a fila do guichê: cada senha com a pontuação.<span class="clique">Mostrar "Próximas na fila" no guichê (CN-001 com a pontuação em minutos).</span></div><div class="slot demo" style="--c:#059669"><span class="tempo">5:20</span><span class="quem">P</span>A pessoa chegou. Iniciar atendimento… terminou. Finalizar. Chamo de novo: agora vem o cliente comum.<span class="clique">Iniciar atendimento → Finalizar → Chamar próxima (CN-001). Painel fala de novo.</span></div><div class="slot demo" style="--c:#059669"><span class="tempo">5:50</span><span class="quem">I</span>O gestor vê tudo isso em números: senhas emitidas, espera média, tempo de atendimento por guichê, e um alerta se alguém passar de 20 minutos.<span class="clique">#/gestor. Apontar os cartões e a área de alertas.</span></div><div class="slot demo" style="--c:#059669"><span class="tempo">6:20</span><span class="quem">I</span>E como o sistema não é de um lugar só, a aparência troca na hora: banco, lotérica, serviço público.<span class="clique">No painel, ícone de paleta → Banco → LED → voltar para Clínica.</span></div><div class="slot" style="--c:#ca8a04"><span class="tempo">6:50</span><span class="quem">P</span>Resultados: 25 testes automatizados passando. E uma simulação de uma manhã pesada com as mesmas chegadas em quatro regras: prioridade absoluta deixa uma senha normal 42 minutos na cadeira; o envelhecimento corta para 30, mantendo a prioritária em 5.<span class="clique">Slide 11 (simulação). Apontar a coluna "pior espera normal".</span></div><div class="slot" style="--c:#ca8a04"><span class="tempo">7:50</span><span class="quem">I</span>Limitações: sem login, dados em arquivo JSON, um estabelecimento e um dia por vez, celular precisa de rede. Melhorias: login por perfil, banco com histórico, agendamento, notificação por WhatsApp. O código está público no GitHub. Obrigado.<span class="clique">Slide 12 e 13.</span></div>
+<h3>15.1 Checklist dos 10 minutos antes</h3>
+<ul class="check">
+<li>Notebook na tomada; celular com bateria e com o navegador aberto no endereço do sistema.</li>
+<li>Rede decidida: hotspot do celular ligado e notebook conectado nele (ou o sistema na internet, já acordado no Render).</li>
+<li>API e front rodando; <code>http://&lt;IP&gt;:5200</code> abre no notebook <b>e</b> no celular.</li>
+<li>Gestor → "Zerar o dia", para a demo começar com CN-001 e CP-001.</li>
+<li>Painel aberto em tela cheia, <b>som ativado e testado</b> (volume do notebook alto; se tiver caixa de som na sala, melhor).</li>
+<li>Guichê 1 ainda <b>fechado</b> (abrir ao vivo é parte da demo).</li>
+<li>Slides abertos na capa; janelas organizadas: painel, guichê, totem, gestor em abas que você sabe a ordem.</li>
+<li>Tema em Clínica.</li>
+</ul>
+<h3>15.2 Se algo falhar</h3>
+<table class="t" style="--th:#ca8a04"><tr><th>Sintoma</th><th>Causa provável</th><th>Faça</th></tr><tr><td>painel não fala</td><td>não clicou em Ativar som / volume baixo</td><td>clicar de novo; se seguir mudo, falar você mesmo o que o painel diria e seguir</td></tr><tr><td>celular não abre a página</td><td>Wi-Fi isolando ou IP errado</td><td>hotspot do celular; ou abrir #/celular no próprio notebook (plano C)</td></tr><tr><td>"Sem conexão com a API"</td><td>API caiu ou dormiu (Render)</td><td>recarregar; no Render esperar 1 min; local: subir a API de novo</td></tr><tr><td>Chamar próxima dá "fila vazia"</td><td>ninguém tirou senha ou senha de outro serviço</td><td>tirar uma senha do Caixa; lembrar que g1 só atende Caixa</td></tr><tr><td>Guichê não deixa chamar</td><td>ainda tem senha chamada/atendendo</td><td>finalizar ou marcar ausente antes</td></tr><tr><td>tudo falhou</td><td>—</td><td>capturas em docs/capturas e os slides 8 e 9 mostram cada tela; explicar em cima delas</td></tr></table><div class="box rosa"><h4>🗣 Para falar</h4><p>"Se der algum problema técnico, vocês vão ver a gente resolver na hora. Faz parte: o sistema é real."</p></div></section><section class="quebra" id="p6"><div class="parte p6"><span class="n">6</span><span class="k">Parte 6</span><h1>Perguntas prováveis</h1><p>Vinte perguntas que o professor pode fazer, com a resposta curta.</p></div><h2 id="s16">16 Vinte perguntas com resposta curta</h2><div class="qa"><div class="q">1. Por que 15 minutos de bônus?</div><div class="r"><p>É o quanto uma prioritária "fura" na frente de quem já espera. Testamos 10 e 20 no teste de mesa: 10 derruba a prioritária cedo demais; 25 trava a fila comum em dia cheio. É uma constante em config.js e cada estabelecimento pode ajustar.</p></div></div><div class="qa"><div class="q">2. Por que não usaram banco de dados?</div><div class="r"><p>Escopo: um estabelecimento, um dia, centenas de senhas. Um objeto na memória resolve e o arquivo JSON dá sobrevivência a quedas. Sem banco, roda em qualquer máquina só com o Node. Dois estabelecimentos ou histórico mensal pediriam um banco; está nas melhorias.</p></div></div><div class="qa"><div class="q">3. O que é SSE?</div><div class="r"><p>Server-Sent Events: a tela abre uma conexão HTTP e o servidor empurra eventos de texto por ela ("event: senha_chamada"). O navegador tem o EventSource, que reconecta sozinho. É mais simples que WebSocket porque só o servidor fala.</p></div></div><div class="qa"><div class="q">4. O que acontece se a conexão cair?</div><div class="r"><p>O EventSource tenta reconectar; enquanto isso a tela entra em polling a cada 5 s. Quando volta, o evento "estado" chega e o polling é desligado. No celular, a senha fica guardada no localStorage, então recarregar a página não perde nada.</p></div></div><div class="qa"><div class="q">5. Como vocês evitam inanição?</div><div class="r"><p>A pontuação cresce com a espera para todo mundo. O bônus da prioritária é fixo (15), então qualquer normal que esperar 15 minutos a mais que uma prioritária passa na frente dela. Ninguém fica preso.</p></div></div><div class="qa"><div class="q">6. Qual a complexidade do algoritmo?</div><div class="r"><p>Por chamada: filtrar O(n) e ordenar O(n log n) nas senhas aguardando. Com dezenas de senhas é instantâneo. Um heap não ajudaria porque a pontuação muda com o tempo.</p></div></div><div class="qa"><div class="q">7. Por que separar API e front?</div><div class="r"><p>Porque são responsabilidades diferentes: regra e estado num lugar, telas em outro. Dá para trocar o front (um app nativo, por exemplo) sem mexer na regra, e dá para testar a API sem navegador. O enunciado pedia os dois separados.</p></div></div><div class="qa"><div class="q">8. O que é a média móvel?</div><div class="r"><p>Um jeito de a média acompanhar o dia: nova média = 0,3 × último atendimento + 0,7 × média anterior. Reage em poucos atendimentos e não precisa guardar histórico. Exemplo: 5 min vira 6,5 depois de um atendimento de 10.</p></div></div><div class="qa"><div class="q">9. Por que a prioritária às vezes espera mais que na regra absoluta?</div><div class="r"><p>Porque o envelhecimento não dá prioridade infinita: dá 15 minutos. Na simulação pesada ela foi de 2,0 para 4,9 min de espera média. É o preço de a pior espera da fila comum cair de 42 para 30 min. Foi uma escolha, e está escrita.</p></div></div><div class="qa"><div class="q">10. Como testam "20 minutos" sem esperar 20 minutos?</div><div class="r"><p>A função que diz as horas é injetada no app. No teste, é um relógio falso com um método avancar(min). O teste cria a senha, avança 20, cria outra e chama.</p></div></div><div class="qa"><div class="q">11. O que é o erro 409?</div><div class="r"><p>Conflito: o pedido está bem formado, mas o estado atual não permite. Chamar com fila vazia, chamar com guichê fechado ou ocupado, rechamar pela 4ª vez, fechar com senha em andamento.</p></div></div><div class="qa"><div class="q">12. E a segurança? Qualquer um abre o guichê?</div><div class="r"><p>Sim, não há login; é a primeira limitação listada. Num uso real, perfis de atendente e gestor seriam a primeira melhoria. Para o escopo do trabalho, a regra da fila era o foco.</p></div></div><div class="qa"><div class="q">13. Como escala para dois estabelecimentos?</div><div class="r"><p>Hoje não escala: um estado, um arquivo. Seria preciso um identificador de estabelecimento em cada entidade e um banco. A regra da fila, por outro lado, não muda nada.</p></div></div><div class="qa"><div class="q">14. Onde está o conteúdo da disciplina nisso?</div><div class="r"><p>Tipos de dados nos quadros da entrega 2 e nos campos das entidades; estruturas de decisão e repetição no pseudocódigo (se/senão, para, enquanto) que viraram if, filter e sort; funções e modularização (fila.js não conhece o Express); listas/vetores (senhas, guichês, chamadas); teste de mesa feito à mão e depois automatizado.</p></div></div><div class="qa"><div class="q">15. Por que SSE e não só polling?</div><div class="r"><p>Polling atrasa (a tela só descobre no próximo ciclo) e gasta pedido à toa. Com SSE o painel fala no mesmo segundo em que o guichê clica. O polling ficou como reserva.</p></div></div><div class="qa"><div class="q">16. O que é "debounce"?</div><div class="r"><p>Juntar várias chamadas seguidas numa só. Cada pedido de gravação cancela o anterior e agenda um novo em 200 ms; só o último de uma rajada grava o arquivo.</p></div></div><div class="qa"><div class="q">17. O que acontece à meia-noite?</div><div class="r"><p>A troca de dia só é verificada quando a API sobe. Ligada atravessando a meia-noite, ela não zera sozinha; é limitação declarada. O gestor tem o "Zerar o dia".</p></div></div><div class="qa"><div class="q">18. A previsão é confiável?</div><div class="r"><p>É uma estimativa: posição × média ÷ guichês abertos. Supõe ritmo igual entre guichês e não prevê prioritárias que ainda vão chegar. É recalculada a cada evento, então melhora conforme o dia anda.</p></div></div><div class="qa"><div class="q">19. Como foi dividido o trabalho?</div><div class="r"><p>Pedro: especificação, API e testes. Israel: front, telas e documentos. Regras e decisões em conjunto, em cima do teste de mesa. (Ajuste para o combinado real.)</p></div></div><div class="qa"><div class="q">20. O que fariam diferente?</div><div class="r"><p>Começaríamos a simulação antes de escolher o bônus, porque ela mostrou coisas que o teste de mesa não mostra (o preço para a prioritária). E faríamos o login desde o início, mesmo simples.</p></div></div></section><section class="quebra" id="p7"><div class="parte p7"><span class="n">7</span><span class="k">Parte 7</span><h1>Quiz e glossário</h1><p>Quinze questões para conferir se ficou, com gabarito comentado, e os termos em ordem alfabética.</p></div><h2 id="s17">17 Quiz de fixação</h2><ol class="quiz"><li>Uma senha normal esperando há 12 min e uma prioritária esperando há 2 min disputam o mesmo guichê. Quem é chamada?<ol class="alt"><li>a normal (12 > 2)</li><li>a prioritária (2 + 15 = 17 > 12)</li><li>empate, a mais antiga</li><li>depende do serviço</li></ol></li><li>Qual a pontuação de uma prioritária que esperou 9 minutos?<ol class="alt"><li>9</li><li>15</li><li>24</li><li>27</li></ol></li><li>A média do Caixa está em 8 min e o atendimento acabou de durar 4 min. Nova média (α = 0,3)?<ol class="alt"><li>6,0</li><li>6,8</li><li>7,2</li><li>4,0</li></ol></li><li>Você é o 5º da fila, a média do serviço é 4 min e há 2 guichês abertos. Previsão?<ol class="alt"><li>20 min</li><li>10 min</li><li>8 min</li><li>5 min</li></ol></li><li>Qual código HTTP a API devolve ao chamar com a fila vazia?<ol class="alt"><li>400</li><li>404</li><li>409</li><li>500</li></ol></li><li>Por que o painel tem o botão "Ativar som"?<ol class="alt"><li>para economizar bateria</li><li>porque o navegador só toca som depois de um clique do usuário</li><li>porque a API precisa saber quem está ouvindo</li><li>para escolher a voz</li></ol></li><li>O que o SSE faz que o polling não faz?<ol class="alt"><li>mão dupla</li><li>o servidor empurra o evento na hora em que acontece</li><li>criptografia</li><li>nada; é igual</li></ol></li><li>Em qual arquivo está calcularPontuacao?<ol class="alt"><li>api/src/app.js</li><li>api/src/fila.js</li><li>web/src/api.js</li><li>api/src/estado.js</li></ol></li><li>O que acontece ao rechamar uma senha pela 4ª vez?<ol class="alt"><li>vira ausente sozinha</li><li>a API devolve 409 e sugere marcar ausente</li><li>o guichê fecha</li><li>volta para aguardando</li></ol></li><li>Qual é a sequência de estados de uma senha atendida com sucesso?<ol class="alt"><li>aguardando → em_atendimento → finalizada</li><li>aguardando → chamada → em_atendimento → finalizada</li><li>chamada → aguardando → finalizada</li><li>aguardando → chamada → finalizada</li></ol></li><li>Para que serve o relógio injetado nos testes?<ol class="alt"><li>medir a velocidade da API</li><li>simular a passagem do tempo sem esperar</li><li>sincronizar com o celular</li><li>gravar o horário no arquivo</li></ol></li><li>Na simulação pesada, qual regra deixou mais senhas normais acima de 20 min?<ol class="alt"><li>FIFO</li><li>envelhecimento</li><li>prioritária sempre primeiro</li><li>alternância 2:1</li></ol></li><li>Como o celular na mesma rede acha a API?<ol class="alt"><li>pelo QR code</li><li>pelo mesmo hostname da página, porta 3200</li><li>pelo localStorage</li><li>pelo Render</li></ol></li><li>O que a variável VITE_API_URL faz no deploy?<ol class="alt"><li>define a porta da API</li><li>escreve a URL da API dentro do JavaScript do front na hora do build</li><li>cria o domínio</li><li>liga o SSE</li></ol></li><li>Em um dia leve (ninguém espera 15 min), o envelhecimento se comporta como…<ol class="alt"><li>FIFO</li><li>prioritária sempre primeiro</li><li>alternância 2:1</li><li>aleatório</li></ol></li></ol><h2 id="s18" class="quebra">18 Gabarito comentado</h2><div class="gab"><p><b>1. b)</b> Prioritária: 2 + 15 = 17; normal: 12. 17 > 12.</p><p><b>2. c)</b> 9 + 15 = 24.</p><p><b>3. b)</b> 0,3 × 4 + 0,7 × 8 = 1,2 + 5,6 = 6,8.</p><p><b>4. b)</b> 5 × 4 ÷ 2 = 10.</p><p><b>5. c)</b> 409 é conflito com o estado atual: a fila está vazia.</p><p><b>6. b)</b> Política dos navegadores contra som automático; o AudioContext é criado dentro do clique.</p><p><b>7. b)</b> No polling a tela pergunta de tempos em tempos; no SSE o servidor avisa.</p><p><b>8. b)</b> fila.js guarda as regras puras.</p><p><b>9. b)</b> MAX_CHAMADAS = 3; a 4ª tentativa dá 409.</p><p><b>10. b)</b> Chamada é o estado entre a fila e o início do atendimento.</p><p><b>11. b)</b> O teste cria senha, avança 20 min no relógio falso e chama.</p><p><b>12. c)</b> 53% das normais acima de 20 min na prioridade absoluta (alternância 44%, envelhecimento 47%, FIFO 7%).</p><p><b>13. b)</b> BASE = http://{location.hostname}:3200 quando não há VITE_API_URL.</p><p><b>14. b)</b> import.meta.env.VITE_API_URL é substituído no build; mudou a URL, roda o build de novo.</p><p><b>15. b)</b> Sem ninguém com 15 min de espera, o bônus decide sempre; as linhas da simulação ficaram idênticas.</p></div><h2 id="s19">19 Glossário</h2><div class="termo" style="--c:#16324f"><h4>Aging (envelhecimento)</h4><p>técnica de escalonamento em que a prioridade de quem espera cresce com o tempo, para evitar inanição.</p></div><div class="termo" style="--c:#16324f"><h4>API</h4><p>programa que responde pedidos de outros programas (sem tela). A do FilaZero é REST em JSON.</p></div><div class="termo" style="--c:#16324f"><h4>Bônus de prioridade</h4><p>os 15 minutos somados à espera de uma senha prioritária (BONUS_PRIORIDADE_MIN).</p></div><div class="termo" style="--c:#16324f"><h4>CORS</h4><p>permissão que o servidor dá para páginas de outra origem (porta/domínio) chamarem a API.</p></div><div class="termo" style="--c:#16324f"><h4>Debounce</h4><p>juntar chamadas seguidas numa só, esperando um intervalo curto (200 ms na gravação).</p></div><div class="termo" style="--c:#16324f"><h4>EventSource</h4><p>objeto do navegador que recebe SSE e reconecta sozinho.</p></div><div class="termo" style="--c:#16324f"><h4>Express</h4><p>biblioteca do Node para definir rotas HTTP.</p></div><div class="termo" style="--c:#16324f"><h4>FIFO</h4><p>first in, first out; ordem de chegada.</p></div><div class="termo" style="--c:#16324f"><h4>Fila com prioridade</h4><p>estrutura em que sai primeiro o item de maior prioridade, não o mais antigo.</p></div><div class="termo" style="--c:#16324f"><h4>GitHub Pages</h4><p>hospedagem gratuita de sites estáticos a partir de um repositório.</p></div><div class="termo" style="--c:#16324f"><h4>Hash (rota por)</h4><p>a parte da URL depois do #, usada para escolher a tela sem recarregar.</p></div><div class="termo" style="--c:#16324f"><h4>Hook</h4><p>função do React que começa com "use" e dá estado ou efeitos a um componente.</p></div><div class="termo" style="--c:#16324f"><h4>Inanição (starvation)</h4><p>quando um item de prioridade baixa nunca é atendido.</p></div><div class="termo" style="--c:#16324f"><h4>JSON</h4><p>formato de texto para dados: { "codigo": "CP-007" }.</p></div><div class="termo" style="--c:#16324f"><h4>localStorage</h4><p>memória do navegador que sobrevive a recarregar a página.</p></div><div class="termo" style="--c:#16324f"><h4>Média móvel exponencial</h4><p>média que dá peso α ao valor novo e (1 − α) à média antiga.</p></div><div class="termo" style="--c:#16324f"><h4>Node.js</h4><p>ambiente que roda JavaScript fora do navegador.</p></div><div class="termo" style="--c:#16324f"><h4>Polling</h4><p>perguntar ao servidor de tempos em tempos se algo mudou.</p></div><div class="termo" style="--c:#16324f"><h4>Pontuação</h4><p>espera em minutos + bônus; decide quem é chamado.</p></div><div class="termo" style="--c:#16324f"><h4>Render</h4><p>plataforma de hospedagem com plano gratuito para APIs em Node.</p></div><div class="termo" style="--c:#16324f"><h4>REST</h4><p>estilo de API com rotas e verbos HTTP (GET lê, POST age).</p></div><div class="termo" style="--c:#16324f"><h4>SPA</h4><p>single page application: uma página que troca o conteúdo por JavaScript.</p></div><div class="termo" style="--c:#16324f"><h4>SSE</h4><p>Server-Sent Events: o servidor empurra eventos de texto por uma conexão HTTP aberta.</p></div><div class="termo" style="--c:#16324f"><h4>Teste de mesa</h4><p>executar o algoritmo à mão, linha a linha, numa tabela.</p></div><div class="termo" style="--c:#16324f"><h4>Vite</h4><p>ferramenta que roda e empacota o front.</p></div><div class="termo" style="--c:#16324f"><h4>Web Speech API</h4><p>API do navegador que sintetiza voz (speechSynthesis).</p></div><div class="termo" style="--c:#16324f"><h4>409 Conflict</h4><p>resposta HTTP para "o estado atual não permite esta ação".</p></div><div class="frase">Última frase para levar: prioritário passa na frente; quem já esperou muito sobe sozinho; e a pessoa sabe disso no próprio celular.</div></section></body></html>
