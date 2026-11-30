@@ -76,6 +76,8 @@ export function criarApp({ estado, agora = () => new Date(), aoSalvar = () => {}
   }
 
   // ---------------------------------------------------------------- push no celular
+  const inscricaoValida = (i) => typeof i?.endpoint === 'string' && !!i.keys?.p256dh && !!i.keys?.auth;
+
   // Os mesmos dois avisos da tela do celular: "faltam 2" e "sua vez".
   function avisarQuemEstaPerto() {
     if (!notificador?.inscritos) return;
@@ -172,14 +174,25 @@ export function criarApp({ estado, agora = () => new Date(), aoSalvar = () => {}
     res.json({ chave: notificador.chavePublica });
   });
 
+  app.get('/api/push/status', (req, res) => {
+    if (!notificador) return erro(res, 503, 'notificações desligadas');
+    res.json({ inscritos: notificador.inscritos, envios: notificador.historico });
+  });
+
+  app.post('/api/push/teste', async (req, res) => {
+    if (!notificador) return erro(res, 503, 'notificações desligadas');
+    const inscricao = req.body?.inscricao;
+    if (!inscricaoValida(inscricao)) return erro(res, 400, 'inscrição inválida');
+    const r = await notificador.testar(inscricao);
+    res.status(r.ok ? 200 : 502).json(r);
+  });
+
   app.post('/api/senhas/:id/push', (req, res) => {
     if (!notificador) return erro(res, 503, 'notificações desligadas');
     const senha = senhaPorId(req.params.id);
     if (!senha) return erro(res, 404, 'senha não encontrada');
     const inscricao = req.body?.inscricao;
-    if (typeof inscricao?.endpoint !== 'string' || !inscricao.keys?.p256dh || !inscricao.keys?.auth) {
-      return erro(res, 400, 'inscrição inválida');
-    }
+    if (!inscricaoValida(inscricao)) return erro(res, 400, 'inscrição inválida');
     notificador.inscrever(senha.id, inscricao);
     avisarQuemEstaPerto();
     res.status(201).json({ ok: true });

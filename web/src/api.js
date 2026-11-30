@@ -27,6 +27,7 @@ export const api = {
   senha: (id) => pedir(`/api/senhas/${id}`),
   chavePush: () => pedir('/api/push/chave'),
   inscreverPush: (id, inscricao) => pedir(`/api/senhas/${id}/push`, { method: 'POST', body: { inscricao } }),
+  testarPush: (inscricao) => pedir('/api/push/teste', { method: 'POST', body: { inscricao } }),
   reset: () => pedir('/api/reset', { method: 'POST' }),
 };
 

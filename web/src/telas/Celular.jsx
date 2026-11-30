@@ -4,7 +4,7 @@ import Botao from '../componentes/Botao.jsx';
 import CartaoSenha from '../componentes/CartaoSenha.jsx';
 import { api, useEstadoAoVivo } from '../api.js';
 import { formatarHora, ordinal } from '../util.js';
-import { ativarPush, ehIphone, instalado, pedirPermissao, permissaoAtual } from '../notificacoes.js';
+import { ativarPush, ehIphone, instalado, pedirPermissao, permissaoAtual, testarPush } from '../notificacoes.js';
 
 const CHAVE = 'filazero.senha';
 
@@ -204,8 +204,26 @@ export default function Celular() {
 }
 
 function AvisoPush({ estado, aoAtivar }) {
+  const [teste, setTeste] = useState(null);
+  async function testar() {
+    setTeste('Enviando…');
+    try {
+      await testarPush();
+      setTeste('Enviada. Se não apareceu, confira as notificações do Chrome nas configurações do celular.');
+    } catch (e) {
+      setTeste(`Não foi: ${e.message}`);
+    }
+  }
   if (estado === 'ativo') {
-    return <div className="faixa ok">Notificação ligada: avisamos mesmo com o navegador fechado.</div>;
+    return (
+      <>
+        <div className="faixa ok faixa-acao">
+          <span>Notificação ligada: avisamos mesmo com o navegador fechado.</span>
+          <Botao variante="secundario" onClick={testar}>Testar</Botao>
+        </div>
+        {teste && <p className="apagado pequeno" style={{ margin: 0 }}>{teste}</p>}
+      </>
+    );
   }
   if (estado === 'default' || estado === 'granted') {
     return <Botao largo variante="secundario" onClick={aoAtivar}>Avisar por notificação, mesmo com o navegador fechado</Botao>;

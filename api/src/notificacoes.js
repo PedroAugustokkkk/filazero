@@ -8,6 +8,7 @@ export class Notificador {
   #enviadas = new Set();     // `${senhaId}:${motivo}`, para não repetir o mesmo aviso
   #chaves;
   #enviar;
+  #historico = [];           // últimos envios, para diagnóstico (sem o endereço do celular)
 
   // Sem chaves no ambiente, gera um par na subida. As inscrições também vivem só
   // na memória, então as duas coisas somem juntas quando a API reinicia, e o
@@ -40,20 +41,41 @@ export class Notificador {
     this.#inscricoes.delete(senhaId);
   }
 
+  get historico() {
+    return [...this.#historico];
+  }
+
+  // Manda direto para uma inscrição e devolve o resultado do serviço de push.
+  async #mandar(inscricao, mensagem, motivo, senhaId = null) {
+    const registro = { motivo, senhaId, em: new Date().toISOString(), ok: false, status: null, erro: null };
+    try {
+      const r = await this.#enviar(inscricao, JSON.stringify({ ...mensagem, senhaId }), { TTL: 300, urgency: 'high' });
+      registro.ok = true;
+      registro.status = r?.statusCode ?? 201;
+    } catch (e) {
+      registro.status = e?.statusCode ?? null;
+      registro.erro = String(e?.body || e?.message || e).slice(0, 200);
+      console.warn(`push (${motivo}) falhou:`, registro.status, registro.erro);
+    }
+    this.#historico.unshift(registro);
+    this.#historico.length = Math.min(this.#historico.length, 20);
+    return registro;
+  }
+
   // Envia uma vez por motivo (a rechamada tem motivo próprio, por isso toca de novo).
   async avisar(senhaId, motivo, mensagem) {
     const inscricao = this.#inscricoes.get(senhaId);
     const chave = `${senhaId}:${motivo}`;
     if (!inscricao || this.#enviadas.has(chave)) return false;
     this.#enviadas.add(chave);
-    try {
-      await this.#enviar(inscricao, JSON.stringify({ ...mensagem, senhaId }), { TTL: 300, urgency: 'high' });
-      return true;
-    } catch (e) {
-      // 404/410: o navegador cancelou a inscrição; não adianta tentar de novo
-      if (e?.statusCode === 404 || e?.statusCode === 410) this.esquecer(senhaId);
-      else console.warn(`push para ${senhaId} falhou:`, e?.statusCode ?? e?.message ?? e);
-      return false;
-    }
+    const r = await this.#mandar(inscricao, mensagem, motivo, senhaId);
+    // 404/410: o navegador cancelou a inscrição; não adianta tentar de novo
+    if (r.status === 404 || r.status === 410) this.esquecer(senhaId);
+    return r.ok;
+  }
+
+  // Botão "testar" do celular: não depende de senha nem mexe na fila.
+  testar(inscricao) {
+    return this.#mandar(inscricao, { titulo: 'FilaZero: teste', corpo: 'As notificações estão funcionando neste celular.' }, 'teste');
   }
 }

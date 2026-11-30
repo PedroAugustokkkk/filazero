@@ -288,6 +288,19 @@ describe('9c. notificação no celular (push)', () => {
     const sem = await subir(t);
     assert.equal((await sem.api('GET', '/api/push/chave')).status, 503);
   });
+
+  test('teste de notificação manda direto e fica no histórico, sem mexer na fila', async (t) => {
+    const { notificador, enviados } = notificadorDeTeste();
+    const { api } = await subir(t, { notificador });
+    const r = await api('POST', '/api/push/teste', { inscricao: inscricao(3) });
+    assert.equal(r.status, 200);
+    assert.equal(enviados[0].titulo, 'FilaZero: teste');
+    const st = (await api('GET', '/api/push/status')).corpo;
+    assert.equal(st.inscritos, 0);
+    assert.equal(st.envios[0].motivo, 'teste');
+    assert.equal(st.envios[0].ok, true);
+    assert.equal((await api('GET', '/api/servicos')).corpo.reduce((n, s) => n + s.aguardando, 0), 0);
+  });
 });
 
 describe('10. persistência e reset', () => {

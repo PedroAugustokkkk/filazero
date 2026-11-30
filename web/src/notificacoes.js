@@ -47,3 +47,11 @@ export async function ativarPush(senhaId) {
   await api.inscreverPush(senhaId, inscricao.toJSON());
   return 'ativo';
 }
+
+// Pede para a API mandar uma notificação de teste para este celular.
+export async function testarPush() {
+  const registro = await navigator.serviceWorker.ready;
+  const inscricao = await registro.pushManager.getSubscription();
+  if (!inscricao) throw new Error('este navegador ainda não está inscrito');
+  return api.testarPush(inscricao.toJSON());
+}
