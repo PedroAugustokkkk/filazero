@@ -49,8 +49,13 @@ export default function Guiche({ id }) {
   const atende = guiche.servicos.map(nomeServico).join(', ');
   const escolhidos = marcados ?? guiche.servicos;
   const alternar = (sid) => setMarcados(escolhidos.includes(sid) ? escolhidos.filter((x) => x !== sid) : [...escolhidos, sid]);
-  // senhas esperando num serviço que nenhum guichê aberto atende
-  const semGuiche = servicos.filter((s) => s.aguardando > 0 && s.guichesAbertos === 0 && !guiche.servicos.includes(s.id));
+  // senhas esperando em serviços que este guichê não atende (e quem atende, se houver)
+  const deOutros = servicos
+    .filter((s) => s.aguardando > 0 && !guiche.servicos.includes(s.id))
+    .map((s) => ({
+      ...s,
+      quemAtende: guiches.filter((g) => g.id !== guiche.id && g.status !== 'fechado' && g.servicos.includes(s.id)).map((g) => g.nome),
+    }));
 
   let principal;
   if (guiche.status === 'fechado') {
@@ -95,7 +100,7 @@ export default function Guiche({ id }) {
           ) : (
             <div className="senha-atual vazia">
               <div className="rotulo">Nenhuma senha no guichê</div>
-              <p>{fila.length ? `${fila.length} na fila para você.` : 'A fila está vazia.'}</p>
+              <p>{fila.length ? `${fila.length} na fila para você.` : `Nenhuma senha de ${atende} esperando.`}</p>
             </div>
           )}
           <div className="acoes-guiche">
@@ -139,13 +144,16 @@ export default function Guiche({ id }) {
       <Cabecalho titulo={guiche.nome} subtitulo={`atende ${atende}`} conectado={conectado}
         acoes={<span className={`etiqueta ${guiche.status}`}>{STATUS_GUICHE[guiche.status]}</span>} />
       <main className="conteudo">
-        {erro && <div className="faixa erro">{erro}</div>}
-        {guiche.status !== 'fechado' && semGuiche.map((s) => (
+        {erro && <div className="faixa erro">{erro === 'fila vazia' ? `Fila vazia para ${atende}.` : erro}</div>}
+        {guiche.status !== 'fechado' && deOutros.map((s) => (
           <div className="faixa aviso faixa-acao" key={s.id}>
-            <span>{s.aguardando} {s.aguardando === 1 ? 'senha' : 'senhas'} de {s.nome} esperando e nenhum guichê aberto atende esse serviço.</span>
+            <span>
+              {s.aguardando} {s.aguardando === 1 ? 'senha' : 'senhas'} de {s.nome} esperando, mas este guichê só atende {atende}.
+              {' '}{s.quemAtende.length ? `Quem chama é o ${s.quemAtende.join(' ou ')}.` : 'Nenhum guichê aberto atende esse serviço.'}
+            </span>
             <Botao variante="secundario" disabled={ocupado}
               onClick={() => agir('abrir', { atendente: guiche.atendente, servicos: [...guiche.servicos, s.id] })}>
-              Atender {s.nome} aqui
+              Atender {s.nome} aqui também
             </Botao>
           </div>
         ))}

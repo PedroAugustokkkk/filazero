@@ -19,7 +19,7 @@ const lerSenhaSalva = () => {
 };
 
 export default function Celular() {
-  const { servicos, conectado, ultimoEvento } = useEstadoAoVivo();
+  const { servicos, guiches, conectado, ultimoEvento } = useEstadoAoVivo();
   const [senhaId, setSenhaId] = useState(lerSenhaSalva);
   const [senha, setSenha] = useState(null);
   const [servicoId, setServicoId] = useState(null);
@@ -84,6 +84,9 @@ export default function Celular() {
   }
 
   const servicoDaSenha = senha && servicos.find((s) => s.id === senha.servicoId);
+  const guichesDaSenha = senha
+    ? guiches.filter((g) => g.status !== 'fechado' && g.servicos.includes(senha.servicoId)).map((g) => g.nome)
+    : [];
   const totalNaFila = servicoDaSenha?.aguardando ?? 0;
   const progresso = senha?.posicao && totalNaFila ? Math.max(8, ((totalNaFila - senha.posicao + 1) / totalNaFila) * 100) : 100;
 
@@ -129,6 +132,9 @@ export default function Celular() {
         {perto
           ? <div className="faixa aviso">Prepare-se: você é o próximo. Fique perto do guichê.</div>
           : <p className="apagado pequeno" style={{ margin: 0 }}>Avisamos quando faltarem 2 pessoas. Pode esperar fora da sala; a tela atualiza sozinha.</p>}
+        {guichesDaSenha.length > 0 && (
+          <p className="pequeno" style={{ margin: 0 }}>Sua senha é chamada no <b>{guichesDaSenha.join(' ou ')}</b>.</p>
+        )}
         {senha.aviso && <div className="faixa aviso">{senha.aviso}</div>}
         <div className="linha-botoes">
           <Botao variante="secundario" onClick={recarregar}>Atualizar</Botao>
