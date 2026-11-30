@@ -1,0 +1,87 @@
+// ---------------------------------------------------------------------------
+// UNIFACS — Programação de Soluções Computacionais — A3 — Equipe 10 (FilaZero)
+// Fluxograma (a) — Escolher a próxima senha (prioridade com envelhecimento)
+//
+// Renderizar:  dot -Tpng -Gdpi=200 a-escolher-proxima.dot -o ../abnt_assets/flux_a.png
+// Simbologia:  ellipse=terminal | parallelogram=E/S | box=processo
+//              diamond=decisão  | hexagon=preparação (laço com contador)
+// ---------------------------------------------------------------------------
+digraph escolher_proxima {
+
+    graph [
+        rankdir   = TB
+        splines   = ortho
+        nodesep   = 0.70
+        ranksep   = 0.50
+        margin    = 0.20
+        fontname  = "Liberation Sans"
+        fontsize  = 13
+        labelloc  = "t"
+        labeljust = "c"
+        label     = <<B>Fluxograma (a) &#8212; Escolher a próxima senha</B><BR/><BR/><FONT POINT-SIZE="10.5">Percorre as senhas que aguardam, calcula a pontuação de cada uma<BR/>(espera em minutos + 15 se for prioritária) e devolve a de maior pontuação.</FONT><BR/> >
+    ]
+
+    node [
+        fontname  = "Liberation Sans"
+        fontsize  = 11
+        penwidth  = 1.2
+        color     = black
+        fontcolor = black
+        margin    = "0.16,0.07"
+    ]
+
+    edge [
+        fontname  = "Liberation Sans"
+        fontsize  = 10
+        penwidth  = 1.2
+        color     = black
+        fontcolor = black
+        arrowsize = 0.8
+    ]
+
+    ini  [group=main, shape=ellipse,       label="Início"]
+    e1   [group=main, shape=parallelogram, label="Ler AGORA, SERVICOS do guichê\ne FILA (senhas aguardando)"]
+    p0   [group=main, shape=box,           label="MELHOR ← nulo\nMAIOR ← -1"]
+    h1   [group=main, shape=hexagon,       label="Para cada SENHA em FILA"]
+    d1   [group=main, shape=diamond,       label="SENHA.servico\nestá em SERVICOS ?"]
+    d2   [group=main, shape=diamond,       label="SENHA.tipo =\n\"prioritaria\" ?"]
+    p1   [shape=box,           label="BONUS ← 15"]
+    p2   [shape=box,           label="BONUS ← 0"]
+    p3   [group=main, shape=box,           label="ESPERA ← minutos(AGORA − SENHA.criadaEm)\nPONT ← ESPERA + BONUS"]
+    d3   [group=main, shape=diamond,       label="PONT > MAIOR  ou\nempate com SENHA mais antiga ?"]
+    p4   [group=main, shape=box,           label="MELHOR ← SENHA\nMAIOR ← PONT"]
+    d4   [shape=diamond,       label="MELHOR = nulo ?"]
+    s1   [shape=parallelogram, label="Exibir \"fila vazia\""]
+    s2   [shape=parallelogram, label="Retornar MELHOR"]
+    fim1 [shape=ellipse,       label="Fim"]
+    fim2 [shape=ellipse,       label="Fim"]
+    j1   [shape=point, width=0.03]     // canto do retorno do laço
+    j2   [shape=point, width=0.03]
+
+    ini:s -> e1:n
+    e1:s  -> p0:n
+    p0:s  -> h1:n
+    h1:s  -> d1:n  [xlabel="próxima  "]
+    h1:e  -> d4:n  [xlabel="  acabou a lista"]
+    d1:s  -> d2:n  [xlabel="Sim  "]
+    d2:w  -> p1:n  [xlabel="Sim  "]
+    d2:e  -> p2:n  [xlabel="  Não"]
+    p1:s  -> p3:n
+    p2:s  -> p3:n
+    p3:s  -> d3:n
+    d3:s  -> p4:n  [xlabel="Sim  "]
+
+    // retorno ao laço: Não do d1, Não do d3 e a saída do p4 voltam para h1
+    j1    -> d1:w  [dir=none, xlabel="Não  "]
+    d3:w  -> j2    [dir=none, xlabel="Não  "]
+    j2    -> p4:w  [dir=none]
+    j2    -> j1    [dir=none]
+    j1:n  -> h1:w  [xlabel="repete  "]
+    { rank=same; j1; d1 }
+    { rank=same; j2; p4 }
+
+    d4:e  -> s1    [xlabel="  Sim"]
+    d4:s  -> s2:n  [xlabel="Não  "]
+    s1:s  -> fim1:n
+    s2:s  -> fim2:n
+}

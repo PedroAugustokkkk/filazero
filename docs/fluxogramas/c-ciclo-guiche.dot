@@ -1,0 +1,89 @@
+// ---------------------------------------------------------------------------
+// UNIFACS — Programação de Soluções Computacionais — A3 — Equipe 10 (FilaZero)
+// Fluxograma (c) — Ciclo do guichê (chamar, iniciar, finalizar, ausente)
+//
+// Renderizar:  dot -Tpng -Gdpi=200 c-ciclo-guiche.dot -o ../abnt_assets/flux_c.png
+// Simbologia:  ellipse=terminal | parallelogram=E/S | box=processo
+//              diamond=decisão  | hexagon=preparação (laço com contador)
+// ---------------------------------------------------------------------------
+digraph ciclo_guiche {
+
+    graph [
+        rankdir   = TB
+        splines   = ortho
+        nodesep   = 0.65
+        ranksep   = 0.50
+        margin    = 0.20
+        fontname  = "Liberation Sans"
+        fontsize  = 13
+        labelloc  = "t"
+        labeljust = "c"
+        label     = <<B>Fluxograma (c) &#8212; Ciclo do guichê</B><BR/><BR/><FONT POINT-SIZE="10.5">Cada clique do atendente chega como uma AÇÃO. A API confere se a ação é permitida<BR/>no estado atual, executa, salva o estado e avisa as outras telas.</FONT><BR/> >
+    ]
+
+    node [
+        fontname  = "Liberation Sans"
+        fontsize  = 11
+        penwidth  = 1.2
+        color     = black
+        fontcolor = black
+        margin    = "0.16,0.07"
+    ]
+
+    edge [
+        fontname  = "Liberation Sans"
+        fontsize  = 10
+        penwidth  = 1.2
+        color     = black
+        fontcolor = black
+        arrowsize = 0.8
+    ]
+
+    ini  [group=main, shape=ellipse,       label="Início"]
+    e1   [group=main, shape=parallelogram, label="Ler GUICHE, ACAO"]
+    d0   [group=main, shape=diamond,       label="ACAO é permitida no\nestado atual do guichê ?"]
+    s0   [shape=parallelogram, label="Exibir o motivo\n(erro 409)"]
+    fim0 [shape=ellipse,       label="Fim"]
+
+    d1   [group=main, shape=diamond,       label="ACAO = \"chamar\" ?"]
+    p1   [group=chamar, shape=box,           label="SENHA ← escolherProxima(GUICHE, AGORA)"]
+    d1c  [group=chamar, shape=diamond,       label="SENHA = nulo ?"]
+    s1   [shape=parallelogram, label="Exibir \"fila vazia\"\n(erro 409)"]
+    fim1 [shape=ellipse,       label="Fim"]
+    p2   [group=chamar, shape=box,           label="SENHA.status ← \"chamada\"\nSENHA.chamadaEm ← AGORA; SENHA.chamadas ← 1\nSENHA.guiche ← GUICHE; GUICHE.status ← \"chamando\"\nRegistrar no histórico do painel"]
+
+    d2   [group=main, shape=diamond,       label="ACAO = \"iniciar\" ?"]
+    p3   [shape=box,           label="SENHA.status ← \"em_atendimento\"\nSENHA.inicioEm ← AGORA\nGUICHE.status ← \"atendendo\""]
+
+    d3   [group=main, shape=diamond,       label="ACAO = \"finalizar\" ?"]
+    p4   [shape=box,           label="SENHA.status ← \"finalizada\"; SENHA.fimEm ← AGORA\nDURACAO ← minutos(fimEm − inicioEm)\nMEDIA[servico] ← atualizarMedia(MEDIA[servico], DURACAO)\nGUICHE.status ← \"livre\""]
+
+    p5   [shape=box,           label="ausente:\nSENHA.status ← \"ausente\"\nGUICHE.status ← \"livre\""]
+
+    pS   [shape=box,           label="Salvar estado em arquivo\nAvisar as telas (evento)"]
+    fim  [shape=ellipse,       label="Fim"]
+
+    ini:s -> e1:n
+    e1:s  -> d0:n
+    d0:e  -> s0     [xlabel="  Não"]
+    s0:s  -> fim0:n
+    d0:s  -> d1:n   [xlabel="Sim  "]
+
+    d1:e  -> p1:n   [xlabel="  Sim"]
+    p1:s  -> d1c:n
+    d1c:e -> s1     [xlabel="  Sim"]
+    s1:s  -> fim1:n
+    d1c:s -> p2:n   [xlabel="Não  "]
+
+    d1:s  -> d2:n   [xlabel="Não  "]
+    d2:e  -> p3:n   [xlabel="  Sim"]
+    d2:s  -> d3:n   [xlabel="Não  "]
+    d3:e  -> p4:n   [xlabel="  Sim"]
+    d3:s  -> p5:n   [xlabel="Não  "]
+
+    p2 -> pS
+    p3 -> pS
+    p4 -> pS
+    p5 -> pS
+    pS:s -> fim:n
+}

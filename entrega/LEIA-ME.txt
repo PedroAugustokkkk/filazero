@@ -1,0 +1,49 @@
+FILAZERO - SISTEMA DE ATENDIMENTO E SENHAS
+A3 de Programacao de Solucoes Computacionais - UNIFACS 2026.2
+Equipe 10 - Tema 4
+Pedro Augusto Santos Magalhaes (RA 12724145237)
+Israel Pereira da Silva Alcantara (RA 12725157590)
+Professores: Enderson Nobre Santos e Robson Silva
+
+ARQUIVOS DESTA PASTA
+  01 - Definicao do problema - Equipe 10   (.docx e .pdf)  peso 10%
+  02 - Modelagem da solucao - Equipe 10    (.docx e .pdf)  peso 20%
+  03 - Projeto do algoritmo - Equipe 10    (.docx e .pdf)  peso 20%
+  04 - Implementacao e testes - Equipe 10  (.docx e .pdf)  peso 25%
+  05 - Solucao final - Equipe 10           (.docx e .pdf)  peso 25%
+  05 - Slides - Equipe 10                  (.pptx e .pdf)  apresentacao, 13 slides com notas
+
+Codigo-fonte completo (API, front, testes, fluxogramas, capturas):
+  https://github.com/PedroAugustokkkk/filazero
+
+COMO RODAR O SISTEMA (precisa de Node 20+)
+  Terminal 1:   cd api  && npm install && npm start            -> API na porta 3200
+  Terminal 2:   cd web  && npm install && npm run dev -- --host -> front na porta 5200
+  Abrir no navegador: http://localhost:5200
+  Testes da API:  cd api && npm test        (25 testes)
+  Simulacao:      cd api && node scripts/simular.js
+
+PARA USAR O CELULAR NA DEMONSTRACAO
+  O celular tem que estar no mesmo Wi-Fi do notebook. Na tela inicial do sistema
+  aparece um QR code com o endereco certo (IP do notebook, porta 5200). Se o QR
+  mostrar "localhost", abra o sistema no notebook pelo IP (ex.: http://192.168.0.10:5200)
+  e o QR passa a usar o IP. Para descobrir o IP: hostname -I
+
+ROTEIRO DA DEMONSTRACAO (uns 6 minutos)
+  1. Abrir #/painel na TV/projetor, clicar em "Ativar som".
+  2. No totem (#/totem), tirar uma senha Normal do Caixa.
+  3. No celular, ler o QR e tirar uma senha Prioritaria do Caixa. Mostrar posicao e previsao.
+  4. Abrir o Guiche 1 (#/guiche/g1) com um nome e clicar "Chamar proxima":
+     a prioritaria e chamada; o painel pisca e fala; o celular muda para "Va ao Guiche 1".
+  5. Mostrar a lista "Proximas na fila" com as pontuacoes.
+  6. Iniciar e finalizar o atendimento. Chamar de novo: agora vem a normal.
+  7. Abrir o Gestor (#/gestor): totais, tempos medios, alerta.
+  8. Trocar o tema no icone de paleta (banco, LED) para mostrar o mesmo sistema em outro lugar.
+
+PERGUNTAS QUE PODEM VIR
+  - Por que 15 minutos de bonus? E um parametro (BONUS_PRIORIDADE_MIN em api/src/config.js).
+    O teste de mesa da entrega 3 e a simulacao da entrega 5 mostram o efeito.
+  - Por que nao banco de dados? Escopo de um estabelecimento e um dia; um arquivo JSON
+    deixa o sistema rodar em qualquer maquina sem instalar nada alem do Node.
+  - E se o celular perder a conexao? O SSE reconecta sozinho; se nao conseguir,
+    a tela consulta a API a cada 5 segundos.

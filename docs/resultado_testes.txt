@@ -1,0 +1,230 @@
+
+> filazero-api@1.0.0 test
+> node --test test/
+
+TAP version 13
+# Subtest: 1. numeração das senhas
+    # Subtest: sequencial por serviço e tipo: CN-001, CN-002, CP-001, AN-001
+    ok 1 - sequencial por serviço e tipo: CN-001, CN-002, CP-001, AN-001
+      ---
+      duration_ms: 53.452793
+      ...
+    # Subtest: serviço inexistente dá 404 e tipo inválido dá 400
+    ok 2 - serviço inexistente dá 404 e tipo inválido dá 400
+      ---
+      duration_ms: 13.567114
+      ...
+    1..2
+ok 1 - 1. numeração das senhas
+  ---
+  duration_ms: 68.028076
+  type: 'suite'
+  ...
+# Subtest: 2 e 3. prioridade com envelhecimento
+    # Subtest: prioritária recém-chegada passa na frente de normal esperando há 5 min
+    ok 1 - prioritária recém-chegada passa na frente de normal esperando há 5 min
+      ---
+      duration_ms: 12.915845
+      ...
+    # Subtest: normal com 20 min passa na frente de prioritária com 4 min (anti-inanição)
+    ok 2 - normal com 20 min passa na frente de prioritária com 4 min (anti-inanição)
+      ---
+      duration_ms: 11.785055
+      ...
+    1..2
+ok 2 - 2 e 3. prioridade com envelhecimento
+  ---
+  duration_ms: 24.972688
+  type: 'suite'
+  ...
+# Subtest: 4, 5 e 6. regras de quem pode chamar
+    # Subtest: guichê só chama serviços que atende
+    ok 1 - guichê só chama serviços que atende
+      ---
+      duration_ms: 13.236481
+      ...
+    # Subtest: fila vazia responde 409
+    ok 2 - fila vazia responde 409
+      ---
+      duration_ms: 5.855671
+      ...
+    # Subtest: guichê fechado ou já ocupado não chama
+    ok 3 - guichê fechado ou já ocupado não chama
+      ---
+      duration_ms: 18.63408
+      ...
+    # Subtest: abrir sem nome do atendente dá 400; guichê inexistente dá 404
+    ok 4 - abrir sem nome do atendente dá 400; guichê inexistente dá 404
+      ---
+      duration_ms: 4.211851
+      ...
+    1..4
+ok 3 - 4, 5 e 6. regras de quem pode chamar
+  ---
+  duration_ms: 42.37119
+  type: 'suite'
+  ...
+# Subtest: 7. ciclo completo no guichê
+    # Subtest: chamar, iniciar e finalizar atualiza a média móvel (5 -> 6,5) e libera o guichê
+    ok 1 - chamar, iniciar e finalizar atualiza a média móvel (5 -> 6,5) e libera o guichê
+      ---
+      duration_ms: 10.991991
+      ...
+    1..1
+ok 4 - 7. ciclo completo no guichê
+  ---
+  duration_ms: 11.129448
+  type: 'suite'
+  ...
+# Subtest: 8. previsão de espera
+    # Subtest: cai pela metade ao abrir o segundo guichê do serviço
+    ok 1 - cai pela metade ao abrir o segundo guichê do serviço
+      ---
+      duration_ms: 7.290116
+      ...
+    1..1
+ok 5 - 8. previsão de espera
+  ---
+  duration_ms: 7.467896
+  type: 'suite'
+  ...
+# Subtest: 9. rechamar e ausente
+    # Subtest: rechama até 3 chamadas; a 4ª dá 409; ausente libera o guichê
+    ok 1 - rechama até 3 chamadas; a 4ª dá 409; ausente libera o guichê
+      ---
+      duration_ms: 9.962944
+      ...
+    1..1
+ok 6 - 9. rechamar e ausente
+  ---
+  duration_ms: 10.16109
+  type: 'suite'
+  ...
+# Subtest: 10. persistência e reset
+    # Subtest: estado gravado em arquivo volta ao recarregar; reset zera tudo
+    ok 1 - estado gravado em arquivo volta ao recarregar; reset zera tudo
+      ---
+      duration_ms: 313.559394
+      ...
+    # Subtest: arquivo inexistente ou corrompido começa um dia limpo
+    ok 2 - arquivo inexistente ou corrompido começa um dia limpo
+      ---
+      duration_ms: 0.539739
+      ...
+    1..2
+ok 7 - 10. persistência e reset
+  ---
+  duration_ms: 314.226652
+  type: 'suite'
+  ...
+# Subtest: 11. relatório e alertas
+    # Subtest: as contas fecham e a espera acima de 20 min gera alerta
+    ok 1 - as contas fecham e a espera acima de 20 min gera alerta
+      ---
+      duration_ms: 14.016341
+      ...
+    1..1
+ok 8 - 11. relatório e alertas
+  ---
+  duration_ms: 14.129885
+  type: 'suite'
+  ...
+# Subtest: eventos em tempo real (SSE)
+    # Subtest: ao conectar recebe o estado; ao criar senha recebe senha_criada
+    ok 1 - ao conectar recebe o estado; ao criar senha recebe senha_criada
+      ---
+      duration_ms: 5.876499
+      ...
+    1..1
+ok 9 - eventos em tempo real (SSE)
+  ---
+  duration_ms: 5.983451
+  type: 'suite'
+  ...
+# Subtest: pontuação com envelhecimento
+    # Subtest: normal vale os minutos de espera; prioritária ganha 15 min de bônus
+    ok 1 - normal vale os minutos de espera; prioritária ganha 15 min de bônus
+      ---
+      duration_ms: 0.920272
+      ...
+    # Subtest: prioritária recém-chegada passa na frente de normal com 5 min
+    ok 2 - prioritária recém-chegada passa na frente de normal com 5 min
+      ---
+      duration_ms: 0.210498
+      ...
+    # Subtest: normal com 20 min passa na frente de prioritária com 4 min (sem inanição)
+    ok 3 - normal com 20 min passa na frente de prioritária com 4 min (sem inanição)
+      ---
+      duration_ms: 0.180044
+      ...
+    # Subtest: empate de pontuação: a mais antiga primeiro
+    ok 4 - empate de pontuação: a mais antiga primeiro
+      ---
+      duration_ms: 5.902145
+      ...
+    # Subtest: guichê só enxerga senhas dos serviços que atende
+    ok 5 - guichê só enxerga senhas dos serviços que atende
+      ---
+      duration_ms: 0.174343
+      ...
+    # Subtest: senha que não está aguardando não entra na escolha
+    ok 6 - senha que não está aguardando não entra na escolha
+      ---
+      duration_ms: 0.145101
+      ...
+    1..6
+ok 10 - pontuação com envelhecimento
+  ---
+  duration_ms: 8.616087
+  type: 'suite'
+  ...
+# Subtest: média móvel do atendimento
+    # Subtest: 5 min com um atendimento de 10 min vira 6,5
+    ok 1 - 5 min com um atendimento de 10 min vira 6,5
+      ---
+      duration_ms: 0.209205
+      ...
+    # Subtest: atendimento de menos de 0,2 min é ignorado
+    ok 2 - atendimento de menos de 0,2 min é ignorado
+      ---
+      duration_ms: 0.120497
+      ...
+    1..2
+ok 11 - média móvel do atendimento
+  ---
+  duration_ms: 0.637674
+  type: 'suite'
+  ...
+# Subtest: códigos das senhas
+    # Subtest: sequência separada por serviço e tipo
+    ok 1 - sequência separada por serviço e tipo
+      ---
+      duration_ms: 0.326206
+      ...
+    1..1
+ok 12 - códigos das senhas
+  ---
+  duration_ms: 0.446331
+  type: 'suite'
+  ...
+# Subtest: posição e previsão
+    # Subtest: posição conta quem tem pontuação maior; previsão divide pelos guichês abertos
+    ok 1 - posição conta quem tem pontuação maior; previsão divide pelos guichês abertos
+      ---
+      duration_ms: 0.36169
+      ...
+    1..1
+ok 13 - posição e previsão
+  ---
+  duration_ms: 1.014852
+  type: 'suite'
+  ...
+1..13
+# tests 25
+# suites 13
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 604.547412

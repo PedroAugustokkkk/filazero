@@ -1,0 +1,37 @@
+// Entrega 2 — Figura: ciclo de estados da senha e do guichê
+// dot -Tpng -Gdpi=200 estados.dot -o ../abnt_assets/estados.png
+digraph estados {
+    graph [rankdir=LR, nodesep=0.45, ranksep=0.7, margin=0.15, fontname="Liberation Sans", fontsize=11]
+    node  [fontname="Liberation Sans", fontsize=10.5, shape=box, style=rounded, penwidth=1.1, color=black, fontcolor=black, margin="0.16,0.08"]
+    edge  [fontname="Liberation Sans", fontsize=9.5, penwidth=1.1, color=black, arrowsize=0.75]
+
+    subgraph cluster_senha {
+        label = <<B>Senha</B>>; fontsize=11; style="rounded"; color=black; margin=14
+        s0 [label="", shape=circle, width=0.16, style=filled, fillcolor=black]
+        s1 [label="aguardando"]
+        s2 [label="chamada"]
+        s3 [label="em_atendimento"]
+        s4 [label="finalizada"]
+        s5 [label="ausente"]
+        s0 -> s1 [label="emitir"]
+        s1 -> s2 [label="chamar"]
+        s2 -> s2 [label="rechamar (até 3)"]
+        s2 -> s3 [label="iniciar"]
+        s3 -> s4 [label="finalizar"]
+        s2 -> s5 [label="ausente"]
+    }
+
+    subgraph cluster_guiche {
+        label = <<B>Guichê</B>>; fontsize=11; style="rounded"; color=black; margin=14
+        g1 [label="fechado"]
+        g2 [label="livre"]
+        g3 [label="chamando"]
+        g4 [label="atendendo"]
+        g1 -> g2 [label="abrir"]
+        g2 -> g1 [label="fechar"]
+        g2 -> g3 [label="chamar"]
+        g3 -> g4 [label="iniciar"]
+        g3 -> g2 [label="ausente"]
+        g4 -> g2 [label="finalizar"]
+    }
+}

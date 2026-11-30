@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="clinica">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>FilaZero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&family=Libre+Baskerville:wght@400;700&family=Nunito+Sans:wght@400;700;800&family=IBM+Plex+Mono:wght@400;600;700&family=Fredoka:wght@500;700&family=Archivo+Black&family=Archivo:wght@400;600&family=Playfair+Display:wght@700;900&family=Manrope:wght@400;600;700&family=Outfit:wght@400;600;700&family=Orbitron:wght@700;900&family=VT323&display=swap" />
+    <script>
+      // aplica o tema antes do React montar, para não piscar; ?tema=banco troca e grava
+      try {
+        var t = new URLSearchParams(location.search).get('tema') || localStorage.getItem('filazero.tema');
+        if (t) { document.documentElement.dataset.tema = t; localStorage.setItem('filazero.tema', t); }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="raiz"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

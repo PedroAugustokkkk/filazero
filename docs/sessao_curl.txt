@@ -1,0 +1,453 @@
+$ curl -s http://localhost:3200/api/saude
+{
+    "ok": true,
+    "versao": "1.0.0",
+    "dia": "2026-11-30"
+}
+
+$ curl -s http://localhost:3200/api/servicos
+[
+    {
+        "id": "caixa",
+        "nome": "Caixa",
+        "letra": "C",
+        "tempoMedioMin": 5,
+        "aguardando": 0,
+        "mediaMin": 5,
+        "guichesAbertos": 0
+    },
+    {
+        "id": "atendimento",
+        "nome": "Atendimento",
+        "letra": "A",
+        "tempoMedioMin": 8,
+        "aguardando": 0,
+        "mediaMin": 8,
+        "guichesAbertos": 0
+    },
+    {
+        "id": "informacoes",
+        "nome": "Informações",
+        "letra": "I",
+        "tempoMedioMin": 3,
+        "aguardando": 0,
+        "mediaMin": 3,
+        "guichesAbertos": 0
+    }
+]
+
+$ curl -s -X POST http://localhost:3200/api/senhas -H 'Content-Type: application/json' -d '{"servicoId":"caixa","tipo":"normal","origem":"totem"}'
+{
+    "id": "c3dce62e",
+    "codigo": "CN-001",
+    "servicoId": "caixa",
+    "tipo": "normal",
+    "origem": "totem",
+    "status": "aguardando",
+    "criadaEm": "2026-11-30T11:56:09.767Z",
+    "chamadaEm": null,
+    "inicioEm": null,
+    "fimEm": null,
+    "guicheId": null,
+    "chamadas": 0,
+    "guicheNome": null,
+    "servicoNome": "Caixa",
+    "posicao": 1,
+    "previsaoMin": 5,
+    "guichesAbertos": 0,
+    "aviso": "nenhum guichê aberto para este serviço"
+}
+
+$ curl -s -X POST http://localhost:3200/api/senhas -H 'Content-Type: application/json' -d '{"servicoId":"caixa","tipo":"prioritaria","origem":"celular"}'
+{
+    "id": "69966b7a",
+    "codigo": "CP-001",
+    "servicoId": "caixa",
+    "tipo": "prioritaria",
+    "origem": "celular",
+    "status": "aguardando",
+    "criadaEm": "2026-11-30T11:56:09.790Z",
+    "chamadaEm": null,
+    "inicioEm": null,
+    "fimEm": null,
+    "guicheId": null,
+    "chamadas": 0,
+    "guicheNome": null,
+    "servicoNome": "Caixa",
+    "posicao": 1,
+    "previsaoMin": 5,
+    "guichesAbertos": 0,
+    "aviso": "nenhum guichê aberto para este serviço"
+}
+
+$ curl -s -X POST http://localhost:3200/api/guiches/g1/abrir -H 'Content-Type: application/json' -d '{"atendente":"Israel"}'
+{
+    "id": "g1",
+    "nome": "Guichê 1",
+    "servicos": [
+        "caixa"
+    ],
+    "status": "livre",
+    "atendente": "Israel",
+    "senhaAtualId": null,
+    "senhaAtual": null
+}
+
+$ curl -s http://localhost:3200/api/guiches/g1/fila
+[
+    {
+        "id": "69966b7a",
+        "codigo": "CP-001",
+        "servicoId": "caixa",
+        "tipo": "prioritaria",
+        "origem": "celular",
+        "status": "aguardando",
+        "criadaEm": "2026-11-30T11:56:09.790Z",
+        "chamadaEm": null,
+        "inicioEm": null,
+        "fimEm": null,
+        "guicheId": null,
+        "chamadas": 0,
+        "servicoNome": "Caixa",
+        "pontuacao": 15,
+        "esperaMin": 0
+    },
+    {
+        "id": "c3dce62e",
+        "codigo": "CN-001",
+        "servicoId": "caixa",
+        "tipo": "normal",
+        "origem": "totem",
+        "status": "aguardando",
+        "criadaEm": "2026-11-30T11:56:09.767Z",
+        "chamadaEm": null,
+        "inicioEm": null,
+        "fimEm": null,
+        "guicheId": null,
+        "chamadas": 0,
+        "servicoNome": "Caixa",
+        "pontuacao": 0,
+        "esperaMin": 0
+    }
+]
+
+$ curl -s -X POST http://localhost:3200/api/guiches/g1/chamar
+{
+    "guiche": {
+        "id": "g1",
+        "nome": "Guichê 1",
+        "servicos": [
+            "caixa"
+        ],
+        "status": "chamando",
+        "atendente": "Israel",
+        "senhaAtualId": "69966b7a",
+        "senhaAtual": {
+            "id": "69966b7a",
+            "codigo": "CP-001",
+            "servicoId": "caixa",
+            "tipo": "prioritaria",
+            "origem": "celular",
+            "status": "chamada",
+            "criadaEm": "2026-11-30T11:56:09.790Z",
+            "chamadaEm": "2026-11-30T11:56:09.869Z",
+            "inicioEm": null,
+            "fimEm": null,
+            "guicheId": "g1",
+            "chamadas": 1
+        }
+    },
+    "senha": {
+        "id": "69966b7a",
+        "codigo": "CP-001",
+        "servicoId": "caixa",
+        "tipo": "prioritaria",
+        "origem": "celular",
+        "status": "chamada",
+        "criadaEm": "2026-11-30T11:56:09.790Z",
+        "chamadaEm": "2026-11-30T11:56:09.869Z",
+        "inicioEm": null,
+        "fimEm": null,
+        "guicheId": "g1",
+        "chamadas": 1,
+        "guicheNome": "Guichê 1",
+        "servicoNome": "Caixa",
+        "posicao": null,
+        "previsaoMin": null,
+        "aviso": null
+    }
+}
+
+$ curl -s -X POST http://localhost:3200/api/guiches/g1/iniciar
+{
+    "guiche": {
+        "id": "g1",
+        "nome": "Guichê 1",
+        "servicos": [
+            "caixa"
+        ],
+        "status": "atendendo",
+        "atendente": "Israel",
+        "senhaAtualId": "69966b7a",
+        "senhaAtual": {
+            "id": "69966b7a",
+            "codigo": "CP-001",
+            "servicoId": "caixa",
+            "tipo": "prioritaria",
+            "origem": "celular",
+            "status": "em_atendimento",
+            "criadaEm": "2026-11-30T11:56:09.790Z",
+            "chamadaEm": "2026-11-30T11:56:09.869Z",
+            "inicioEm": "2026-11-30T11:56:09.895Z",
+            "fimEm": null,
+            "guicheId": "g1",
+            "chamadas": 1
+        }
+    },
+    "senha": {
+        "id": "69966b7a",
+        "codigo": "CP-001",
+        "servicoId": "caixa",
+        "tipo": "prioritaria",
+        "origem": "celular",
+        "status": "em_atendimento",
+        "criadaEm": "2026-11-30T11:56:09.790Z",
+        "chamadaEm": "2026-11-30T11:56:09.869Z",
+        "inicioEm": "2026-11-30T11:56:09.895Z",
+        "fimEm": null,
+        "guicheId": "g1",
+        "chamadas": 1,
+        "guicheNome": "Guichê 1",
+        "servicoNome": "Caixa",
+        "posicao": null,
+        "previsaoMin": null,
+        "aviso": null
+    }
+}
+
+$ curl -s -X POST http://localhost:3200/api/guiches/g1/finalizar
+{
+    "guiche": {
+        "id": "g1",
+        "nome": "Guichê 1",
+        "servicos": [
+            "caixa"
+        ],
+        "status": "livre",
+        "atendente": "Israel",
+        "senhaAtualId": null,
+        "senhaAtual": null
+    },
+    "senha": {
+        "id": "69966b7a",
+        "codigo": "CP-001",
+        "servicoId": "caixa",
+        "tipo": "prioritaria",
+        "origem": "celular",
+        "status": "finalizada",
+        "criadaEm": "2026-11-30T11:56:09.790Z",
+        "chamadaEm": "2026-11-30T11:56:09.869Z",
+        "inicioEm": "2026-11-30T11:56:09.895Z",
+        "fimEm": "2026-11-30T11:56:11.923Z",
+        "guicheId": "g1",
+        "chamadas": 1,
+        "guicheNome": "Guichê 1",
+        "servicoNome": "Caixa",
+        "posicao": null,
+        "previsaoMin": null,
+        "aviso": null
+    },
+    "duracaoMin": 0
+}
+
+$ curl -s -X POST http://localhost:3200/api/guiches/g1/chamar
+{
+    "guiche": {
+        "id": "g1",
+        "nome": "Guichê 1",
+        "servicos": [
+            "caixa"
+        ],
+        "status": "chamando",
+        "atendente": "Israel",
+        "senhaAtualId": "c3dce62e",
+        "senhaAtual": {
+            "id": "c3dce62e",
+            "codigo": "CN-001",
+            "servicoId": "caixa",
+            "tipo": "normal",
+            "origem": "totem",
+            "status": "chamada",
+            "criadaEm": "2026-11-30T11:56:09.767Z",
+            "chamadaEm": "2026-11-30T11:56:11.950Z",
+            "inicioEm": null,
+            "fimEm": null,
+            "guicheId": "g1",
+            "chamadas": 1
+        }
+    },
+    "senha": {
+        "id": "c3dce62e",
+        "codigo": "CN-001",
+        "servicoId": "caixa",
+        "tipo": "normal",
+        "origem": "totem",
+        "status": "chamada",
+        "criadaEm": "2026-11-30T11:56:09.767Z",
+        "chamadaEm": "2026-11-30T11:56:11.950Z",
+        "inicioEm": null,
+        "fimEm": null,
+        "guicheId": "g1",
+        "chamadas": 1,
+        "guicheNome": "Guichê 1",
+        "servicoNome": "Caixa",
+        "posicao": null,
+        "previsaoMin": null,
+        "aviso": null
+    }
+}
+
+$ curl -s -X POST http://localhost:3200/api/guiches/g1/chamar
+{
+    "erro": "o guichê já está com uma senha; finalize ou marque ausente"
+}
+
+$ curl -s http://localhost:3200/api/painel
+{
+    "atual": {
+        "senhaId": "c3dce62e",
+        "codigo": "CN-001",
+        "tipo": "normal",
+        "servicoId": "caixa",
+        "servicoNome": "Caixa",
+        "guicheId": "g1",
+        "guicheNome": "Guichê 1",
+        "horario": "2026-11-30T11:56:11.950Z",
+        "chamadas": 1
+    },
+    "historico": [
+        {
+            "senhaId": "69966b7a",
+            "codigo": "CP-001",
+            "tipo": "prioritaria",
+            "servicoId": "caixa",
+            "servicoNome": "Caixa",
+            "guicheId": "g1",
+            "guicheNome": "Guichê 1",
+            "horario": "2026-11-30T11:56:09.869Z",
+            "chamadas": 1
+        }
+    ],
+    "aguardandoPorServico": [
+        {
+            "servicoId": "caixa",
+            "nome": "Caixa",
+            "letra": "C",
+            "aguardando": 0
+        },
+        {
+            "servicoId": "atendimento",
+            "nome": "Atendimento",
+            "letra": "A",
+            "aguardando": 0
+        },
+        {
+            "servicoId": "informacoes",
+            "nome": "Informações",
+            "letra": "I",
+            "aguardando": 0
+        }
+    ]
+}
+
+$ curl -s http://localhost:3200/api/relatorio
+{
+    "dia": "2026-11-30",
+    "geradoEm": "2026-11-30T11:56:12.030Z",
+    "limiteEsperaMin": 20,
+    "totais": {
+        "emitidas": 2,
+        "finalizadas": 1,
+        "ausentes": 0,
+        "aguardando": 0,
+        "emAtendimento": 1
+    },
+    "porServico": [
+        {
+            "servicoId": "caixa",
+            "nome": "Caixa",
+            "emitidas": 2,
+            "finalizadas": 1,
+            "aguardando": 0,
+            "esperaMediaMin": 0,
+            "atendimentoMedioMin": 0,
+            "maiorEsperaAtualMin": 0
+        },
+        {
+            "servicoId": "atendimento",
+            "nome": "Atendimento",
+            "emitidas": 0,
+            "finalizadas": 0,
+            "aguardando": 0,
+            "esperaMediaMin": 0,
+            "atendimentoMedioMin": 0,
+            "maiorEsperaAtualMin": 0
+        },
+        {
+            "servicoId": "informacoes",
+            "nome": "Informações",
+            "emitidas": 0,
+            "finalizadas": 0,
+            "aguardando": 0,
+            "esperaMediaMin": 0,
+            "atendimentoMedioMin": 0,
+            "maiorEsperaAtualMin": 0
+        }
+    ],
+    "porGuiche": [
+        {
+            "guicheId": "g1",
+            "nome": "Guichê 1",
+            "atendente": "Israel",
+            "finalizadas": 1,
+            "atendimentoMedioMin": 0
+        },
+        {
+            "guicheId": "g2",
+            "nome": "Guichê 2",
+            "atendente": null,
+            "finalizadas": 0,
+            "atendimentoMedioMin": 0
+        },
+        {
+            "guicheId": "g3",
+            "nome": "Guichê 3",
+            "atendente": null,
+            "finalizadas": 0,
+            "atendimentoMedioMin": 0
+        },
+        {
+            "guicheId": "g4",
+            "nome": "Guichê 4",
+            "atendente": null,
+            "finalizadas": 0,
+            "atendimentoMedioMin": 0
+        }
+    ],
+    "porTipo": {
+        "normal": {
+            "emitidas": 1,
+            "esperaMediaMin": 0
+        },
+        "prioritaria": {
+            "emitidas": 1,
+            "esperaMediaMin": 0
+        }
+    },
+    "alertas": []
+}
+
+$ curl -s -N --max-time 2 http://localhost:3200/api/eventos   (primeiros bytes do SSE)
+event: estado
+data: {"painel":{"atual":{"senhaId":"c3dce62e","codigo":"CN-001","tipo":"normal","servicoId":"caixa","servicoNome":"Caixa","guicheId":"g1","guicheNome":"Guichê 1","horario":"2026-11-30T11:56:11.950Z","chamadas":1},"historico":[{"senhaId":"69966b7a","codigo":"CP-001","tipo":"prioritaria","servicoId":"caixa","servicoNome":"Caixa","guicheId":"g1","guicheNome":"Guichê 1","horario":"202
+...

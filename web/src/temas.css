@@ -1,0 +1,170 @@
+/* Os dez temas. Cada um só redefine as variáveis; o resto do CSS lê delas.
+   Troca em tempo real por document.documentElement.dataset.tema. */
+
+:root,
+:root[data-tema="clinica"] {
+  color-scheme: light;
+  --bg: #f3f7fa; --card: #ffffff; --fg: #16324f; --muted: #6b7f93;
+  --accent: #0b7285; --accent2: #22b8cf; --line: #dce6ee; --onaccent: #ffffff;
+  --display: "Source Sans 3", system-ui, sans-serif; --body: "Source Sans 3", system-ui, sans-serif;
+  --radius: 14px; --border: 1px solid #dce6ee; --track: 0;
+  --cab-bg: #ffffff; --cab-fg: #16324f;
+  --ok: #15803d; --ok-bg: #e6f6ea; --aviso: #b45309; --aviso-bg: #fff4e0; --perigo: #b91c1c; --perigo-bg: #fdecec;
+  --sombra: 0 6px 20px rgba(22, 50, 79, 0.08);
+  --fundo-input: #ffffff;
+}
+
+:root[data-tema="contraste"] {
+  color-scheme: dark;
+  --bg: #0a0a0a; --card: #141414; --fg: #ffffff; --muted: #a3a3a3;
+  --accent: #ffd60a; --accent2: #ffd60a; --line: #2a2a2a; --onaccent: #111111;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Barlow", system-ui, sans-serif;
+  --radius: 4px; --border: 1px solid #262626; --track: 0.02em;
+  --cab-bg: #000000; --cab-fg: #ffffff;
+  --ok: #4ade80; --ok-bg: #0f2a18; --aviso: #fbbf24; --aviso-bg: #2a1f05; --perigo: #f87171; --perigo-bg: #2a0f0f;
+  --sombra: none; --fundo-input: #000000;
+}
+
+:root[data-tema="banco"] {
+  color-scheme: dark;
+  --bg: #0b1f3a; --card: #112b4f; --fg: #f1f5f9; --muted: #9fb0c8;
+  --accent: #d4af37; --accent2: #d4af37; --line: #1f3d66; --onaccent: #0b1f3a;
+  --display: "Libre Baskerville", Georgia, serif; --body: "Source Sans 3", system-ui, sans-serif;
+  --radius: 6px; --border: 1px solid #27497a; --track: 0;
+  --cab-bg: #081831; --cab-fg: #f1f5f9;
+  --ok: #4ade80; --ok-bg: #0f2a2a; --aviso: #fbbf24; --aviso-bg: #2a2410; --perigo: #f87171; --perigo-bg: #2a1020;
+  --sombra: none; --fundo-input: #0b1f3a;
+}
+
+:root[data-tema="publico"] {
+  color-scheme: light;
+  --bg: #ffffff; --card: #f8f8f8; --fg: #071d41; --muted: #555555;
+  --accent: #1351b4; --accent2: #168821; --line: #cccccc; --onaccent: #ffffff;
+  --display: "Nunito Sans", system-ui, sans-serif; --body: "Nunito Sans", system-ui, sans-serif;
+  --radius: 8px; --border: 2px solid #071d41; --track: 0;
+  --cab-bg: #071d41; --cab-fg: #ffffff;
+  --ok: #168821; --ok-bg: #e3f3e6; --aviso: #9a5b00; --aviso-bg: #fff3cd; --perigo: #b00020; --perigo-bg: #fde8ea;
+  --sombra: none; --fundo-input: #ffffff;
+}
+
+:root[data-tema="aeroporto"] {
+  color-scheme: dark;
+  --bg: #1b1e23; --card: #24282f; --fg: #e8e8e8; --muted: #8a9099;
+  --accent: #ffb000; --accent2: #ffb000; --line: #363b44; --onaccent: #1b1e23;
+  --display: "IBM Plex Mono", ui-monospace, monospace; --body: "IBM Plex Mono", ui-monospace, monospace;
+  --radius: 0; --border: 1px solid #3a3f48; --track: 0.06em;
+  --cab-bg: #15171b; --cab-fg: #e8e8e8;
+  --ok: #4ade80; --ok-bg: #122418; --aviso: #ffb000; --aviso-bg: #2a2208; --perigo: #f87171; --perigo-bg: #2a1212;
+  --sombra: none; --fundo-input: #15171b;
+}
+
+:root[data-tema="pastel"] {
+  color-scheme: light;
+  --bg: #fdf6f0; --card: #ffffff; --fg: #4a3f55; --muted: #8e8498;
+  --accent: #8e7cc3; --accent2: #7fd1b9; --line: #efe4de; --onaccent: #ffffff;
+  --display: "Fredoka", system-ui, sans-serif; --body: "Nunito Sans", system-ui, sans-serif;
+  --radius: 22px; --border: 1px solid #efe4de; --track: 0;
+  --cab-bg: #ffffff; --cab-fg: #4a3f55;
+  --ok: #2f9e6e; --ok-bg: #e3f6f0; --aviso: #b26a00; --aviso-bg: #fdecd9; --perigo: #c0392b; --perigo-bg: #fde4e1;
+  --sombra: 0 8px 24px rgba(74, 63, 85, 0.08); --fundo-input: #ffffff;
+}
+
+:root[data-tema="industrial"] {
+  color-scheme: dark;
+  --bg: #2b2d31; --card: #35383e; --fg: #f4f4f4; --muted: #b0b4bb;
+  --accent: #ffcc00; --accent2: #ffcc00; --line: #4a4e56; --onaccent: #1a1a1a;
+  --display: "Archivo Black", "Arial Black", sans-serif; --body: "Archivo", system-ui, sans-serif;
+  --radius: 2px; --border: 1px solid #4a4e56; --track: 0;
+  --cab-bg: #1f2024; --cab-fg: #f4f4f4;
+  --ok: #4ade80; --ok-bg: #1e2f22; --aviso: #ffcc00; --aviso-bg: #3a3310; --perigo: #ff6b6b; --perigo-bg: #3a1f1f;
+  --sombra: none; --fundo-input: #1f2024;
+}
+
+:root[data-tema="editorial"] {
+  color-scheme: light;
+  --bg: #ffffff; --card: #ffffff; --fg: #111111; --muted: #6a6a6a;
+  --accent: #d8261c; --accent2: #111111; --line: #e2e2e2; --onaccent: #ffffff;
+  --display: "Playfair Display", Georgia, serif; --body: "Manrope", system-ui, sans-serif;
+  --radius: 0; --border: 1px solid #111111; --track: 0;
+  --cab-bg: #ffffff; --cab-fg: #111111;
+  --ok: #1b7f3b; --ok-bg: #eaf5ec; --aviso: #9a5b00; --aviso-bg: #fff4dd; --perigo: #d8261c; --perigo-bg: #fdeceb;
+  --sombra: none; --fundo-input: #ffffff;
+}
+
+:root[data-tema="noite"] {
+  color-scheme: dark;
+  --bg: linear-gradient(140deg, #0f172a, #1e1b4b 70%, #312e81); --card: rgba(255, 255, 255, 0.08); --fg: #e2e8f0; --muted: #a5b4d4;
+  --accent: #38bdf8; --accent2: #a78bfa; --line: rgba(255, 255, 255, 0.14); --onaccent: #0f172a;
+  --display: "Outfit", system-ui, sans-serif; --body: "Outfit", system-ui, sans-serif;
+  --radius: 18px; --border: 1px solid rgba(255, 255, 255, 0.16); --track: 0;
+  --cab-bg: rgba(255, 255, 255, 0.04); --cab-fg: #e2e8f0;
+  --ok: #4ade80; --ok-bg: rgba(74, 222, 128, 0.12); --aviso: #fbbf24; --aviso-bg: rgba(251, 191, 36, 0.12); --perigo: #f87171; --perigo-bg: rgba(248, 113, 113, 0.14);
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.3); --fundo-input: rgba(0, 0, 0, 0.25);
+}
+
+:root[data-tema="led"] {
+  color-scheme: dark;
+  --bg: #000000; --card: #0a0a0a; --fg: #ff3b30; --muted: #8a2a25;
+  --accent: #ff3b30; --accent2: #ff3b30; --line: #2a0f0d; --onaccent: #000000;
+  --display: "Orbitron", system-ui, sans-serif; --body: "VT323", ui-monospace, monospace;
+  --radius: 3px; --border: 1px solid #3a1512; --track: 0.08em;
+  --cab-bg: #000000; --cab-fg: #ff3b30;
+  --ok: #ff3b30; --ok-bg: #1a0806; --aviso: #ff8a30; --aviso-bg: #1a0e06; --perigo: #ff3b30; --perigo-bg: #2a0f0d;
+  --sombra: none; --fundo-input: #000000;
+}
+
+/* --- peculiaridades de cada tema --- */
+:root[data-tema="contraste"] .codigo-grande,
+:root[data-tema="aeroporto"] .codigo-grande,
+:root[data-tema="industrial"] .codigo-grande,
+:root[data-tema="led"] .codigo-grande { text-transform: uppercase; }
+
+:root[data-tema="contraste"] .chamada-atual { background: #000000; border-left: 10px solid var(--accent); }
+
+:root[data-tema="aeroporto"] .cabecalho,
+:root[data-tema="aeroporto"] .rotulo,
+:root[data-tema="aeroporto"] .botao { text-transform: uppercase; }
+:root[data-tema="aeroporto"] .codigo-grande {
+  display: inline-block; padding: 0.08em 0.18em; border-radius: 0.08em;
+  background: linear-gradient(#000 0 49%, #0d0d0d 51% 100%);
+}
+
+:root[data-tema="industrial"] .cabecalho {
+  border-top: 10px solid;
+  border-image: repeating-linear-gradient(135deg, #ffcc00 0 12px, #1a1a1a 12px 24px) 1;
+}
+
+:root[data-tema="editorial"] .cartao { box-shadow: none; }
+
+:root[data-tema="noite"] .cartao,
+:root[data-tema="noite"] .cabecalho { backdrop-filter: blur(10px); }
+:root[data-tema="noite"] .codigo-grande {
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+:root[data-tema="led"] body {
+  background-image: radial-gradient(rgba(255, 59, 48, 0.09) 1px, transparent 1.3px);
+  background-size: 10px 10px;
+}
+:root[data-tema="led"] body { font-size: 1.2rem; }
+:root[data-tema="led"] .codigo-grande,
+:root[data-tema="led"] .guiche-grande { text-shadow: 0 0 0.12em rgba(255, 59, 48, 0.8); }
+
+/* fontes largas (Orbitron, serifadas) precisam de senha menor para caber */
+:root[data-tema="led"] .chamada-atual .codigo-grande,
+:root[data-tema="led"] .chamada-atual .guiche-grande { font-size: clamp(3rem, 12cqw, 11rem); }
+:root[data-tema="banco"] .chamada-atual .codigo-grande,
+:root[data-tema="banco"] .chamada-atual .guiche-grande,
+:root[data-tema="editorial"] .chamada-atual .codigo-grande,
+:root[data-tema="editorial"] .chamada-atual .guiche-grande { font-size: clamp(3.2rem, 14.5cqw, 13rem); }
+:root[data-tema="led"] .cartao-senha .codigo-grande,
+:root[data-tema="led"] .celular-chamada .codigo-grande { font-size: clamp(2.4rem, 13vw, 4.5rem); }
+:root[data-tema="led"] .totem-senha .codigo-grande,
+:root[data-tema="led"] .senha-atual .codigo-grande { font-size: clamp(3rem, 14vw, 11rem); }
+:root[data-tema="led"] .botao.primario { box-shadow: 0 0 12px rgba(255, 59, 48, 0.5); }
+
+:root[data-tema="publico"] .marca::after {
+  content: ""; display: inline-block; width: 26px; height: 6px; margin-left: 8px; vertical-align: middle;
+  background: linear-gradient(90deg, #168821 50%, #ffcd07 50%);
+}

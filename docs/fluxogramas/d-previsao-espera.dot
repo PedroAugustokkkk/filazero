@@ -1,0 +1,83 @@
+// ---------------------------------------------------------------------------
+// UNIFACS — Programação de Soluções Computacionais — A3 — Equipe 10 (FilaZero)
+// Fluxograma (d) — Posição na fila e previsão de espera (tela do celular)
+//
+// Renderizar:  dot -Tpng -Gdpi=200 d-previsao-espera.dot -o ../abnt_assets/flux_d.png
+// Simbologia:  ellipse=terminal | parallelogram=E/S | box=processo
+//              diamond=decisão  | hexagon=preparação (laço com contador)
+// ---------------------------------------------------------------------------
+digraph previsao_espera {
+
+    graph [
+        rankdir   = TB
+        splines   = ortho
+        nodesep   = 0.70
+        ranksep   = 0.50
+        margin    = 0.20
+        fontname  = "Liberation Sans"
+        fontsize  = 13
+        labelloc  = "t"
+        labeljust = "c"
+        label     = <<B>Fluxograma (d) &#8212; Posição e previsão de espera</B><BR/><BR/><FONT POINT-SIZE="10.5">Conta quantas senhas do mesmo serviço estão na frente (pontuação maior)<BR/>e multiplica pela média de atendimento, dividindo pelos guichês abertos.</FONT><BR/> >
+    ]
+
+    node [
+        fontname  = "Liberation Sans"
+        fontsize  = 11
+        penwidth  = 1.2
+        color     = black
+        fontcolor = black
+        margin    = "0.16,0.07"
+    ]
+
+    edge [
+        fontname  = "Liberation Sans"
+        fontsize  = 10
+        penwidth  = 1.2
+        color     = black
+        fontcolor = black
+        arrowsize = 0.8
+    ]
+
+    ini  [group=main, shape=ellipse,       label="Início"]
+    e1   [group=main, shape=parallelogram, label="Ler SENHA, AGORA"]
+    d1   [group=main, shape=diamond,       label="SENHA.status =\n\"aguardando\" ?"]
+    s0   [shape=parallelogram, label="Exibir\n\"senha já foi chamada\""]
+    fim0 [shape=ellipse,       label="Fim"]
+    p1   [group=main, shape=box,           label="MINHA ← calcularPontuacao(SENHA, AGORA)\nPOS ← 1; AVISO ← \"\""]
+    h1   [group=main, shape=hexagon,       label="Para cada OUTRA aguardando\ndo mesmo serviço"]
+    d2   [group=main, shape=diamond,       label="OUTRA está na frente de SENHA ?\n(pontuação maior, ou igual\ne OUTRA mais antiga)"]
+    p2   [group=main, shape=box,           label="POS ← POS + 1"]
+    p3   [group=saida, shape=box,           label="ABERTOS ← nº de guichês não fechados\nque atendem SENHA.servico"]
+    d3   [group=saida, shape=diamond,       label="ABERTOS = 0 ?"]
+    p4   [shape=box,           label="AVISO ← \"nenhum guichê aberto\"\nABERTOS ← 1"]
+    p5   [group=saida, shape=box,           label="PREV ← arredondar(POS × MEDIA[SENHA.servico] / ABERTOS)"]
+    s1   [group=saida, shape=parallelogram, label="Exibir POS, PREV, AVISO"]
+    fim  [group=saida, shape=ellipse,       label="Fim"]
+    j1   [shape=point, width=0.03]
+    j2   [shape=point, width=0.03]
+
+    ini:s -> e1:n
+    e1:s  -> d1:n
+    d1:e  -> s0    [xlabel="  Não"]
+    s0:s  -> fim0:n
+    d1:s  -> p1:n  [xlabel="Sim  "]
+    p1:s  -> h1:n
+    h1:s  -> d2:n  [xlabel="próxima  "]
+    h1:e  -> p3:n  [xlabel="  acabou a lista"]
+    d2:s  -> p2:n  [xlabel="Sim  "]
+
+    j1    -> d2:w  [dir=none, xlabel="Não  "]
+    j2    -> p2:w  [dir=none]
+    j2    -> j1    [dir=none]
+    j1:n  -> h1:w  [xlabel="repete  "]
+    { rank=same; j1; d2 }
+    { rank=same; j2; p2 }
+
+    p3:s  -> d3:n
+    d3:e  -> p4:n  [xlabel="  Sim"]
+    d3:s  -> p5:n  [xlabel="Não  "]
+    p4:s  -> p5:n
+    p5:s  -> s1:n
+    s1:s  -> fim:n
+}

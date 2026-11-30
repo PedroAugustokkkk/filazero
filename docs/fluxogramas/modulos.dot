@@ -1,0 +1,41 @@
+// Entrega 2 — Figura: divisão do sistema em partes (front, API e arquivo)
+// dot -Tpng -Gdpi=200 modulos.dot -o ../abnt_assets/modulos.png
+digraph modulos {
+    graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.6, margin=0.15,
+           fontname="Liberation Sans", fontsize=11, compound=true]
+    node  [fontname="Liberation Sans", fontsize=10.5, shape=box, penwidth=1.1,
+           color=black, fontcolor=black, margin="0.14,0.07"]
+    edge  [fontname="Liberation Sans", fontsize=9.5, penwidth=1.1, color=black, arrowsize=0.75]
+
+    subgraph cluster_front {
+        label = <<B>Front (React, porta 5200)</B> &#8212; uma tela por tipo de usuário>
+        fontname="Liberation Sans"; fontsize=11; style="rounded"; color=black; margin=12
+        totem   [label="Totem\n(emite senha)"]
+        celular [label="Celular\n(emite e acompanha)"]
+        painel  [label="Painel\n(mostra e fala)"]
+        guiche  [label="Guichê\n(chama e atende)"]
+        gestor  [label="Gestor\n(relatório e alerta)"]
+    }
+
+    api [label="API (Node + Express, porta 3200)\nrotas /api/senhas, /api/guiches, /api/painel, /api/relatorio, /api/eventos (SSE)", width=6.4]
+
+    subgraph cluster_regras {
+        label = <<B>Regras</B> &#8212; funções puras, sem Express>
+        fontname="Liberation Sans"; fontsize=11; style="rounded"; color=black; margin=12
+        fila   [label="fila.js\ncalcularPontuacao · escolherProxima\nproximoCodigo · atualizarMedia\ncalcularPosicaoEPrevisao"]
+        estado [label="estado.js\ncarregar · salvar · reset"]
+        ev     [label="eventos.js\nfila de clientes SSE\nemitir(nome, dados)"]
+    }
+
+    arq [label="data/estado.json\n(senhas, guichês, sequências, médias)", shape=cylinder, margin="0.2,0.12"]
+
+    totem   -> api
+    celular -> api
+    painel  -> api
+    guiche  -> api
+    gestor  -> api
+    api -> fila   [label=" chama"]
+    api -> estado [label=" lê e grava"]
+    api -> ev     [label=" avisa"]
+    estado -> arq
+}

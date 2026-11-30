@@ -1,0 +1,16 @@
+{
+  "name": "filazero-api",
+  "version": "1.0.0",
+  "description": "API do FilaZero - sistema de atendimento e senhas (A3, UNIFACS)",
+  "type": "module",
+  "main": "src/servidor.js",
+  "scripts": {
+    "start": "node src/servidor.js",
+    "test": "node --test test/"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

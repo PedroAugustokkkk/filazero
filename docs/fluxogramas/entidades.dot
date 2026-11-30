@@ -1,0 +1,42 @@
+// Entrega 2 — Figura: as informações e como se ligam
+// dot -Tpng -Gdpi=200 entidades.dot -o ../abnt_assets/entidades.png
+digraph entidades {
+    graph [rankdir=TB, nodesep=0.6, ranksep=0.8, margin=0.15, fontname="Liberation Sans", fontsize=11]
+    node  [fontname="Liberation Sans", fontsize=10, shape=plaintext, color=black, fontcolor=black]
+    edge  [fontname="Liberation Sans", fontsize=9.5, penwidth=1.1, color=black, arrowsize=0.75]
+
+    servico [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+        <TR><TD ALIGN="CENTER"><B>Serviço</B></TD></TR>
+        <TR><TD ALIGN="LEFT">id, nome, letra<BR ALIGN="LEFT"/>tempoMedioMin<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>]
+    senha [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+        <TR><TD ALIGN="CENTER"><B>Senha</B></TD></TR>
+        <TR><TD ALIGN="LEFT">id, codigo, tipo, origem, status<BR ALIGN="LEFT"/>criadaEm, chamadaEm, inicioEm, fimEm<BR ALIGN="LEFT"/>chamadas, servicoId, guicheId<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>]
+    guiche [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+        <TR><TD ALIGN="CENTER"><B>Guichê</B></TD></TR>
+        <TR><TD ALIGN="LEFT">id, nome, status, atendente<BR ALIGN="LEFT"/>servicos[ ], senhaAtualId<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>]
+    chamada [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+        <TR><TD ALIGN="CENTER"><B>Chamada (histórico)</B></TD></TR>
+        <TR><TD ALIGN="LEFT">codigo, guicheNome<BR ALIGN="LEFT"/>servicoNome, horario<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>]
+    estado [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">
+        <TR><TD ALIGN="CENTER"><B>Estado (arquivo)</B></TD></TR>
+        <TR><TD ALIGN="LEFT">dia, sequencias[servico][tipo]<BR ALIGN="LEFT"/>mediaServico[servico]<BR ALIGN="LEFT"/>listas de serviços, senhas,<BR ALIGN="LEFT"/>guichês e chamadas<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>]
+
+    { rank=same; servico; guiche }
+    { rank=same; senha; chamada }
+    servico -> senha   [label="1 serviço tem\nN senhas", dir=none]
+    guiche  -> senha   [label="1 guichê chama\nN senhas (uma por vez)", dir=none]
+    guiche  -> servico [label="atende 1 ou mais", dir=none]
+    senha   -> chamada [label="cada chamada\nvira 1 registro", dir=none]
+    estado  -> servico [style=dashed, arrowhead=none]
+    estado  -> guiche  [style=dashed, arrowhead=none]
+}

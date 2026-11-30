@@ -1,0 +1,73 @@
+// ---------------------------------------------------------------------------
+// UNIFACS — Programação de Soluções Computacionais — A3 — Equipe 10 (FilaZero)
+// Fluxograma (b) — Emitir senha (totem ou celular)
+//
+// Renderizar:  dot -Tpng -Gdpi=200 b-emitir-senha.dot -o ../abnt_assets/flux_b.png
+// Simbologia:  ellipse=terminal | parallelogram=E/S | box=processo
+//              diamond=decisão  | hexagon=preparação (laço com contador)
+// ---------------------------------------------------------------------------
+digraph emitir_senha {
+
+    graph [
+        rankdir   = TB
+        splines   = ortho
+        nodesep   = 0.55
+        ranksep   = 0.55
+        margin    = 0.20
+        fontname  = "Liberation Sans"
+        fontsize  = 13
+        labelloc  = "t"
+        labeljust = "c"
+        label     = <<B>Fluxograma (b) &#8212; Emitir senha</B><BR/><BR/><FONT POINT-SIZE="10.5">Entrada: serviço, tipo (normal ou prioritária) e origem (totem ou celular).<BR/>Saída: o código da senha, a posição na fila e a previsão de espera.</FONT><BR/> >
+    ]
+
+    node [
+        fontname  = "Liberation Sans"
+        fontsize  = 11
+        penwidth  = 1.2
+        color     = black
+        fontcolor = black
+        margin    = "0.16,0.07"
+    ]
+
+    edge [
+        fontname  = "Liberation Sans"
+        fontsize  = 10
+        penwidth  = 1.2
+        color     = black
+        fontcolor = black
+        arrowsize = 0.8
+    ]
+
+    ini  [shape=ellipse,       label="Início"]
+    e1   [shape=parallelogram, label="Ler SERVICO, TIPO, ORIGEM"]
+    d1   [shape=diamond,       label="SERVICO existe e\nTIPO é \"normal\" ou \"prioritaria\" ?"]
+    s0   [shape=parallelogram, label="Exibir\n\"dados inválidos\" (erro 400)"]
+    fim0 [shape=ellipse,       label="Fim"]
+    p1   [shape=box,           label="SEQ[SERVICO][TIPO] ← SEQ[SERVICO][TIPO] + 1"]
+    d2   [shape=diamond,       label="TIPO = \"prioritaria\" ?"]
+    p2   [shape=box,           label="SUFIXO ← \"P\""]
+    p3   [shape=box,           label="SUFIXO ← \"N\""]
+    p4   [shape=box,           label="CODIGO ← LETRA(SERVICO) + SUFIXO + \"-\" + SEQ[SERVICO][TIPO] com 3 dígitos"]
+    p5   [shape=box,           label="SENHA ← novo registro\ncodigo ← CODIGO, servico ← SERVICO, tipo ← TIPO, origem ← ORIGEM\nstatus ← \"aguardando\", criadaEm ← AGORA, chamadas ← 0"]
+    p6   [shape=box,           label="Inserir SENHA na lista de senhas\nSalvar estado em arquivo\nAvisar as telas (evento senha_criada)"]
+    p7   [shape=box,           label="POSICAO, PREVISAO ← calcularPosicaoEPrevisao(SENHA, AGORA)"]
+    s1   [shape=parallelogram, label="Exibir CODIGO, POSICAO, PREVISAO"]
+    fim  [shape=ellipse,       label="Fim"]
+
+    ini:s -> e1:n
+    e1:s  -> d1:n
+    d1:e  -> s0:n  [xlabel="  Não"]
+    s0:s  -> fim0:n
+    d1:s  -> p1:n  [xlabel="Sim  "]
+    p1:s  -> d2:n
+    d2:w  -> p2:n  [xlabel="Sim  "]
+    d2:e  -> p3:n  [xlabel="  Não"]
+    p2:s  -> p4:n
+    p3:s  -> p4:n
+    p4:s  -> p5:n
+    p5:s  -> p6:n
+    p6:s  -> p7:n
+    p7:s  -> s1:n
+    s1:s  -> fim:n
+}

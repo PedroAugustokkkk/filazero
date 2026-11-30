@@ -1,0 +1,7 @@
+node_modules/
+dist/
+api/data/estado.json
+*.log
+.DS_Store
+docs/build/
+entrega/~$*
