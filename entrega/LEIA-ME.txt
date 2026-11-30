@@ -16,7 +16,13 @@ ARQUIVOS DESTA PASTA
 Codigo-fonte completo (API, front, testes, fluxogramas, capturas):
   https://github.com/PedroAugustokkkk/filazero
 
-COMO RODAR O SISTEMA (precisa de Node 20+)
+VERSAO ONLINE (nao precisa instalar nada; celular funciona em qualquer rede)
+  Sistema: https://pedroaugustokkkk.github.io/filazero/
+  API:     https://filazero-niuq.onrender.com/api/saude
+  Aviso: a API gratuita dorme apos 15 min sem uso e leva ~1 min para acordar.
+  Abra a URL da API uns 2 minutos antes de apresentar.
+
+COMO RODAR O SISTEMA NO COMPUTADOR (precisa de Node 20+)
   Terminal 1:   cd api  && npm install && npm start            -> API na porta 3200
   Terminal 2:   cd web  && npm install && npm run dev -- --host -> front na porta 5200
   Abrir no navegador: http://localhost:5200
