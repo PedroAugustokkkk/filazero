@@ -49,10 +49,16 @@ export function criarApp({ estado, agora = () => new Date(), aoSalvar = () => {}
     return { ...base, ...calcularPosicaoEPrevisao(senha, estado, agora()) };
   }
 
+  // Em destaque só fica a chamada mais recente cuja senha ainda está no guichê;
+  // finalizada ou ausente sai do destaque e vai para o histórico (uma linha por senha).
   function visaoPainel() {
+    const vistas = new Set();
+    const unicas = estado.chamadas.filter((c) => !vistas.has(c.senhaId) && vistas.add(c.senhaId));
+    const ativa = (c) => ['chamada', 'em_atendimento'].includes(senhaPorId(c.senhaId)?.status);
+    const atual = unicas.find(ativa) ?? null;
     return {
-      atual: estado.chamadas[0] ?? null,
-      historico: estado.chamadas.slice(1),
+      atual,
+      historico: unicas.filter((c) => c !== atual),
       aguardandoPorServico: estado.servicos.map((s) => ({
         servicoId: s.id,
         nome: s.nome,

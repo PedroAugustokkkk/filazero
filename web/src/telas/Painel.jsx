@@ -50,7 +50,9 @@ export default function Painel() {
             </div>
           </section>
         ) : (
-          <section className="cartao chamada-atual vazia">Aguardando a primeira chamada do dia</section>
+          <section className="cartao chamada-atual vazia">
+            {historico.length ? 'Aguardando a próxima chamada' : 'Aguardando a primeira chamada do dia'}
+          </section>
         )}
         <aside className="cartao historico">
           <div className="rotulo">Últimas chamadas</div>

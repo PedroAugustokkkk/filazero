@@ -181,9 +181,33 @@ describe('9. rechamar e ausente', () => {
     assert.equal((await acao('g1', 'ausente')).status, 409);
 
     const painel = (await api('GET', '/api/painel')).corpo;
+    assert.equal(painel.atual, null);
+    assert.equal(painel.historico.length, 1);
+    assert.equal(painel.historico[0].codigo, 'CN-001');
+    assert.equal(painel.historico[0].chamadas, 3);
+  });
+
+  test('senha finalizada sai do destaque do painel; volta a chamada ativa de outro guichê', async (t) => {
+    const { senha, abrir, acao, api } = await subir(t);
+    await abrir('g1');
+    await abrir('g2', 'Bia');
+    await senha('caixa');
+    await senha('caixa');
+    await acao('g1', 'chamar');
+    await acao('g2', 'chamar');
+    assert.equal((await api('GET', '/api/painel')).corpo.atual.codigo, 'CN-002');
+
+    await acao('g2', 'iniciar');
+    await acao('g2', 'finalizar');
+    let painel = (await api('GET', '/api/painel')).corpo;
     assert.equal(painel.atual.codigo, 'CN-001');
-    assert.equal(painel.atual.chamadas, 3);
-    assert.equal(painel.historico.length, 2);
+    assert.deepEqual(painel.historico.map((c) => c.codigo), ['CN-002']);
+
+    await acao('g1', 'iniciar');
+    await acao('g1', 'finalizar');
+    painel = (await api('GET', '/api/painel')).corpo;
+    assert.equal(painel.atual, null);
+    assert.deepEqual(painel.historico.map((c) => c.codigo), ['CN-002', 'CN-001']);
   });
 });
 
