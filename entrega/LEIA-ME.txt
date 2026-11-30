@@ -46,6 +46,15 @@ ROTEIRO DA DEMONSTRACAO (uns 6 minutos)
   7. Abrir o Gestor (#/gestor): totais, tempos medios, alerta.
   8. Trocar o tema no icone de paleta (banco, LED) para mostrar o mesmo sistema em outro lugar.
 
+NOTIFICACAO NO CELULAR (MESMO COM O NAVEGADOR FECHADO)
+  Ao tirar a senha pelo celular, o navegador pede permissao para notificar.
+  Com ela, o celular recebe "Prepare-se" quando faltam 2 pessoas e "Sua vez!"
+  quando a senha e chamada, mesmo com a pagina fechada.
+  - Android (Chrome): funciona direto.
+  - iPhone (iOS 16.4+): so depois de "Compartilhar > Adicionar a Tela de Inicio";
+    a senha tem que ser tirada pelo icone instalado.
+  - Precisa de HTTPS: use a versao online (no notebook pelo IP local nao funciona).
+
 PERGUNTAS QUE PODEM VIR
   - Por que 15 minutos de bonus? E um parametro (BONUS_PRIORIDADE_MIN em api/src/config.js).
     O teste de mesa da entrega 3 e a simulacao da entrega 5 mostram o efeito.

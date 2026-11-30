@@ -4,6 +4,7 @@ import Botao from '../componentes/Botao.jsx';
 import CartaoSenha from '../componentes/CartaoSenha.jsx';
 import { api, useEstadoAoVivo } from '../api.js';
 import { formatarHora, ordinal } from '../util.js';
+import { ativarPush, ehIphone, instalado, pedirPermissao, permissaoAtual } from '../notificacoes.js';
 
 const CHAVE = 'filazero.senha';
 
@@ -27,6 +28,25 @@ export default function Celular() {
   const [erro, setErro] = useState(null);
   const [enviando, setEnviando] = useState(false);
   const avisou = useRef({ perto: false, chamada: false });
+  const [push, setPush] = useState(permissaoAtual);   // 'ativo', 'default', 'denied', 'sem-suporte', 'erro'
+
+  async function ligarPush(id) {
+    try {
+      setPush(await ativarPush(id));
+    } catch {
+      setPush('erro');
+    }
+  }
+
+  // Com permissão já dada, inscreve sozinho ao abrir e a cada reconexão
+  // (se a API reiniciou, ela esqueceu as inscrições).
+  useEffect(() => {
+    if (senhaId && conectado && permissaoAtual() === 'granted') ligarPush(senhaId);
+  }, [senhaId, conectado]);
+
+  function avisarComNotificacao() {
+    pedirPermissao().then(() => ligarPush(senhaId));
+  }
 
   function esquecer() {
     try { localStorage.removeItem(CHAVE); } catch { /* sem localStorage */ }
@@ -68,6 +88,7 @@ export default function Celular() {
 
   async function pegarSenha() {
     if (!servicoId) return;
+    const permissao = pedirPermissao();   // no clique, antes de qualquer await
     setEnviando(true);
     setErro(null);
     try {
@@ -76,6 +97,7 @@ export default function Celular() {
       avisou.current = { perto: false, chamada: false };
       setSenhaId(nova.id);
       setSenha(nova);
+      permissao.then(() => ligarPush(nova.id));
     } catch (e) {
       setErro(e.message);
     } finally {
@@ -136,6 +158,7 @@ export default function Celular() {
           <p className="pequeno" style={{ margin: 0 }}>Sua senha é chamada no <b>{guichesDaSenha.join(' ou ')}</b>.</p>
         )}
         {senha.aviso && <div className="faixa aviso">{senha.aviso}</div>}
+        <AvisoPush estado={push} aoAtivar={avisarComNotificacao} />
         <div className="linha-botoes">
           <Botao variante="secundario" onClick={recarregar}>Atualizar</Botao>
           <Botao variante="secundario" onClick={esquecer}>Desistir da senha</Botao>
@@ -178,4 +201,23 @@ export default function Celular() {
       </main>
     </div>
   );
+}
+
+function AvisoPush({ estado, aoAtivar }) {
+  if (estado === 'ativo') {
+    return <div className="faixa ok">Notificação ligada: avisamos mesmo com o navegador fechado.</div>;
+  }
+  if (estado === 'default' || estado === 'granted') {
+    return <Botao largo variante="secundario" onClick={aoAtivar}>Avisar por notificação, mesmo com o navegador fechado</Botao>;
+  }
+  if (estado === 'denied') {
+    return <p className="apagado pequeno" style={{ margin: 0 }}>Notificações bloqueadas neste navegador. Libere nas configurações do site para receber o aviso com a página fechada.</p>;
+  }
+  if (estado === 'sem-suporte' && ehIphone() && !instalado()) {
+    return <p className="apagado pequeno" style={{ margin: 0 }}>No iPhone, toque em Compartilhar e em “Adicionar à Tela de Início”. Abrindo o FilaZero por lá, dá para receber o aviso com o app fechado.</p>;
+  }
+  if (estado === 'erro') {
+    return <p className="apagado pequeno" style={{ margin: 0 }}>Não consegui ligar a notificação. Deixe esta página aberta para ver a sua vez.</p>;
+  }
+  return null;
 }

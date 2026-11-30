@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { criarApp } from '../src/app.js';
 import { carregarEstado, criarEstadoInicial, criarPersistencia, diaDe } from '../src/estado.js';
+import { Notificador } from '../src/notificacoes.js';
 
 // Relógio de mentira: os testes avançam o tempo em vez de esperar.
 function criarRelogio(inicio = '2026-11-30T09:00:00') {
@@ -12,10 +13,10 @@ function criarRelogio(inicio = '2026-11-30T09:00:00') {
   return { agora: () => new Date(t), avancar: (min) => { t += min * 60000; } };
 }
 
-async function subir(t, { aoSalvar, estado } = {}) {
+async function subir(t, { aoSalvar, estado, notificador } = {}) {
   const relogio = criarRelogio();
   estado ??= criarEstadoInicial(diaDe(relogio.agora()));
-  const app = criarApp({ estado, agora: relogio.agora, aoSalvar });
+  const app = criarApp({ estado, agora: relogio.agora, aoSalvar, notificador });
   const servidor = await new Promise((ok) => { const s = app.listen(0, '127.0.0.1', () => ok(s)); });
   const base = `http://127.0.0.1:${servidor.address().port}`;
   t.after(() => new Promise((ok) => { app.locals.barramento.fechar(); servidor.close(ok); }));
@@ -231,6 +232,61 @@ describe('9b. serviços do guichê', () => {
     const { api } = await subir(t);
     assert.equal((await api('POST', '/api/guiches/g1/abrir', { atendente: 'Ana', servicos: [] })).status, 400);
     assert.equal((await api('POST', '/api/guiches/g1/abrir', { atendente: 'Ana', servicos: ['rx'] })).status, 400);
+  });
+});
+
+describe('9c. notificação no celular (push)', () => {
+  // envio de mentira: guarda o que seria mandado ao serviço de push
+  function notificadorDeTeste() {
+    const enviados = [];
+    const notificador = new Notificador({ enviar: async (inscricao, corpo) => { enviados.push({ para: inscricao.endpoint, ...JSON.parse(corpo) }); } });
+    return { notificador, enviados };
+  }
+  const inscricao = (n) => ({ endpoint: `https://push.exemplo/${n}`, keys: { p256dh: 'p', auth: 'a' } });
+  const esperar = () => new Promise((ok) => setImmediate(ok));
+
+  test('avisa quando chega perto e quando é chamada, uma vez cada', async (t) => {
+    const { notificador, enviados } = notificadorDeTeste();
+    const { senha, abrir, acao, api } = await subir(t, { notificador });
+    assert.ok((await api('GET', '/api/push/chave')).corpo.chave);
+
+    await senha('caixa'); await senha('caixa');
+    const minha = (await senha('caixa', 'normal', 'celular')).corpo;     // 3ª da fila
+    assert.equal((await api('POST', `/api/senhas/${minha.id}/push`, { inscricao: inscricao(1) })).status, 201);
+    await abrir('g1');
+    await esperar();
+    assert.equal(enviados.length, 0);                                     // 3º não é "perto"
+
+    await acao('g1', 'chamar');                                           // agora é a 2ª
+    await esperar();
+    assert.equal(enviados.length, 1);
+    assert.match(enviados[0].titulo, /Prepare-se/);
+    assert.match(enviados[0].corpo, /Falta 1 pessoa/);
+
+    await acao('g1', 'iniciar'); await acao('g1', 'finalizar');
+    await acao('g1', 'chamar'); await acao('g1', 'iniciar'); await acao('g1', 'finalizar');
+    await esperar();
+    assert.equal(enviados.length, 1);                                     // "perto" não repete
+
+    await acao('g1', 'chamar');
+    await acao('g1', 'rechamar');
+    await esperar();
+    assert.equal(enviados.length, 3);
+    assert.equal(enviados[1].titulo, `Sua vez! ${minha.codigo}`);
+    assert.match(enviados[1].corpo, /Guichê 1/);
+    assert.match(enviados[2].corpo, /2ª chamada/);
+    assert.ok(enviados.every((e) => e.para === 'https://push.exemplo/1' && e.senhaId === minha.id));
+  });
+
+  test('inscrição inválida dá 400, senha inexistente 404 e sem notificador 503', async (t) => {
+    const { notificador } = notificadorDeTeste();
+    const { senha, api } = await subir(t, { notificador });
+    const s = (await senha('caixa')).corpo;
+    assert.equal((await api('POST', `/api/senhas/${s.id}/push`, { inscricao: { endpoint: 'x' } })).status, 400);
+    assert.equal((await api('POST', '/api/senhas/nada/push', { inscricao: inscricao(2) })).status, 404);
+
+    const sem = await subir(t);
+    assert.equal((await sem.api('GET', '/api/push/chave')).status, 503);
   });
 });
 

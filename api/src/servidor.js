@@ -1,11 +1,17 @@
 import { ARQUIVO_ESTADO, PORTA } from './config.js';
 import { carregarEstado, criarPersistencia } from './estado.js';
 import { criarApp } from './app.js';
+import { Notificador } from './notificacoes.js';
 
 const agora = () => new Date();
 const estado = carregarEstado(ARQUIVO_ESTADO, agora);
 const persistencia = criarPersistencia(ARQUIVO_ESTADO);
-const app = criarApp({ estado, agora, aoSalvar: persistencia.salvar });
+const notificador = new Notificador({
+  publica: process.env.VAPID_PUBLICA,
+  privada: process.env.VAPID_PRIVADA,
+  contato: process.env.VAPID_CONTATO,
+});
+const app = criarApp({ estado, agora, aoSalvar: persistencia.salvar, notificador });
 
 const servidor = app.listen(PORTA, () => {
   console.log(`FilaZero API ouvindo em http://localhost:${PORTA} (dia ${estado.dia}, ${estado.senhas.length} senhas carregadas)`);

@@ -25,6 +25,8 @@ export const api = {
   acaoGuiche: (id, acao, corpo = {}) => pedir(`/api/guiches/${id}/${acao}`, { method: 'POST', body: corpo }),
   emitirSenha: (servicoId, tipo, origem) => pedir('/api/senhas', { method: 'POST', body: { servicoId, tipo, origem } }),
   senha: (id) => pedir(`/api/senhas/${id}`),
+  chavePush: () => pedir('/api/push/chave'),
+  inscreverPush: (id, inscricao) => pedir(`/api/senhas/${id}/push`, { method: 'POST', body: { inscricao } }),
   reset: () => pedir('/api/reset', { method: 'POST' }),
 };
 

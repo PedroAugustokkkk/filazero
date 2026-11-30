@@ -16,7 +16,8 @@ const arred = (n) => Math.round(n * 10) / 10;
 
 // `agora` é injetável para os testes simularem a passagem do tempo.
 // `aoSalvar` recebe o estado a cada alteração (na produção, grava em arquivo).
-export function criarApp({ estado, agora = () => new Date(), aoSalvar = () => {} }) {
+// `notificador` (opcional) manda push para o celular; sem ele, as rotas de push respondem 503.
+export function criarApp({ estado, agora = () => new Date(), aoSalvar = () => {}, notificador = null }) {
   const app = express();
   const barramento = criarBarramento();
   app.use(cors());
@@ -71,6 +72,35 @@ export function criarApp({ estado, agora = () => new Date(), aoSalvar = () => {}
   function mudou(evento, dados) {
     aoSalvar(estado);
     barramento.emitir(evento, { ...dados, painel: visaoPainel() });
+    avisarPorPush(evento, dados);
+  }
+
+  // ---------------------------------------------------------------- push no celular
+  // Os mesmos dois avisos da tela do celular: "faltam 2" e "sua vez".
+  function avisarQuemEstaPerto() {
+    if (!notificador?.inscritos) return;
+    for (const senha of estado.senhas) {
+      if (senha.status !== 'aguardando' || !notificador.temInscricao(senha.id)) continue;
+      const { posicao, guichesAbertos } = calcularPosicaoEPrevisao(senha, estado, agora());
+      if (posicao > 2 || guichesAbertos === 0) continue;
+      void notificador.avisar(senha.id, 'perto', {
+        titulo: `Prepare-se: ${senha.codigo}`,
+        corpo: posicao === 1 ? 'Você é o próximo. Fique perto do guichê.' : 'Falta 1 pessoa antes de você. Fique perto do guichê.',
+      });
+    }
+  }
+
+  function avisarPorPush(evento, dados) {
+    if (!notificador) return;
+    const senha = dados.senha;
+    if (evento === 'senha_chamada' && senha) {
+      void notificador.avisar(senha.id, `chamada:${senha.chamadas}`, {
+        titulo: `Sua vez! ${senha.codigo}`,
+        corpo: senha.chamadas > 1 ? `Vá ao ${senha.guicheNome}. Esta é a ${senha.chamadas}ª chamada.` : `Vá ao ${senha.guicheNome}.`,
+      });
+    }
+    if (senha && (senha.status === 'finalizada' || senha.status === 'ausente')) notificador.esquecer(senha.id);
+    avisarQuemEstaPerto();
   }
 
   function registrarChamada(senha, guiche) {
@@ -135,6 +165,24 @@ export function criarApp({ estado, agora = () => new Date(), aoSalvar = () => {}
     const saida = visaoSenha(senha);
     mudou('senha_criada', { senha: saida });
     res.status(201).json(saida);
+  });
+
+  app.get('/api/push/chave', (req, res) => {
+    if (!notificador) return erro(res, 503, 'notificações desligadas');
+    res.json({ chave: notificador.chavePublica });
+  });
+
+  app.post('/api/senhas/:id/push', (req, res) => {
+    if (!notificador) return erro(res, 503, 'notificações desligadas');
+    const senha = senhaPorId(req.params.id);
+    if (!senha) return erro(res, 404, 'senha não encontrada');
+    const inscricao = req.body?.inscricao;
+    if (typeof inscricao?.endpoint !== 'string' || !inscricao.keys?.p256dh || !inscricao.keys?.auth) {
+      return erro(res, 400, 'inscrição inválida');
+    }
+    notificador.inscrever(senha.id, inscricao);
+    avisarQuemEstaPerto();
+    res.status(201).json({ ok: true });
   });
 
   app.get('/api/senhas/:id', (req, res) => {
